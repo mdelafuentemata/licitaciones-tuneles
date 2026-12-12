@@ -412,12 +412,15 @@ function render() {
     const el = document.getElementById(s.listId);
     el.innerHTML = items.length ? items.map(cardHtml).join('') : `<div class="empty">${s.empty}</div>`;
     const sec = document.getElementById(s.secId);
-    // El bloque de revisión se oculta entero si no aplica o está vacío; los 4 apartados siempre se ven salvo filtro contrario
+    // Con un filtro o una búsqueda activos, un apartado vacío (p. ej. las cerradas al mirar "En plazo",
+    // o la ingeniería al filtrar "Obra") se oculta entero. Solo en la vista "Todas" sin búsqueda se
+    // mantienen los cuatro apartados como referencia, aunque alguno esté vacío.
+    const pristine = (f === 'all' && !q);
     if (s.key === 'review') {
       const hide = items.length === 0 || f === 'obra' || f === 'ingenieria';
       sec.style.display = hide ? 'none' : '';
     } else {
-      sec.style.display = '';
+      sec.style.display = (items.length === 0 && !pristine) ? 'none' : '';
     }
   });
 }
