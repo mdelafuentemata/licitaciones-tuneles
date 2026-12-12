@@ -1,5 +1,5 @@
 {
-  "lastUpdate": "2026-12-07T22:39:53+00:00",
+  "lastUpdate": "2026-12-12T23:45:54+00:00",
   "tenders": [
     {
       "id": "boe-2026-3253",
@@ -1015,6 +1015,46 @@
       "historical": false,
       "confidence": "baja",
       "boeUrl": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39925",
+      "placspUrl": "https://contrataciondelestado.es/wps/portal/licRecientes"
+    },
+    {
+      "id": "boe-b-2026-40520",
+      "type": "revisar",
+      "title": "Anuncio de formalización de contratos de: Jefatura de Asuntos Económicos del CG de la Comandancia Gral. de Melilla. Objeto: Adquisición de materiales de obra para la construcción por el Regimiento de Ingenieros nº 8 de una instalación subterránea para instrucción y adiestramiento, de combate en subsuelo para el Acuartelamiento Millán Astray, Melilla. Expediente: 2026/ETSAE0287/00000669E.",
+      "org": "Ministerio de Defensa",
+      "orgGroup": "",
+      "expediente": "de",
+      "location": "",
+      "deadline": "2026-10-20T09:00:00",
+      "deadlineText": "20 oct 2026, 09:00",
+      "importe": null,
+      "duracion": "",
+      "proc": "Abierto",
+      "cpv": "44190000",
+      "obj": "Anuncio de formalización de contratos de: Jefatura de Asuntos Económicos del CG de la Comandancia Gral. de Melilla. Objeto: Adquisición de materiales de obra para la construcción por el Regimiento de Ingenieros nº 8 de una instalación subterránea para instrucción y adiestramiento, de combate en subsuelo para el Acuartelamiento Millán Astray, Melilla. Expediente: 2026/ETSAE0287/00000669E.",
+      "historical": false,
+      "confidence": "baja",
+      "boeUrl": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-40520",
+      "placspUrl": "https://contrataciondelestado.es/wps/portal/licRecientes"
+    },
+    {
+      "id": "boe-b-2026-40305",
+      "type": "revisar",
+      "title": "Anuncio de formalización de contratos de: Jefatura de Asuntos Económicos del CG de la Comandancia Gral. de Melilla. Objeto: Adquisición de materiales de obra para la construcción por el Regimiento de Ingenieros nº 8 de una instalación subterránea para instrucción y adiestramiento, de combate en subsuelo para el Acuartelamiento Millán Astray, Melilla. Expediente: 2026/ETSAE0287/00000669E.",
+      "org": "Ministerio de Defensa",
+      "orgGroup": "",
+      "expediente": "de",
+      "location": "",
+      "deadline": "2026-10-20T09:00:00",
+      "deadlineText": "20 oct 2026, 09:00",
+      "importe": null,
+      "duracion": "",
+      "proc": "Abierto",
+      "cpv": "44190000",
+      "obj": "Anuncio de formalización de contratos de: Jefatura de Asuntos Económicos del CG de la Comandancia Gral. de Melilla. Objeto: Adquisición de materiales de obra para la construcción por el Regimiento de Ingenieros nº 8 de una instalación subterránea para instrucción y adiestramiento, de combate en subsuelo para el Acuartelamiento Millán Astray, Melilla. Expediente: 2026/ETSAE0287/00000669E.",
+      "historical": false,
+      "confidence": "baja",
+      "boeUrl": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-40305",
       "placspUrl": "https://contrataciondelestado.es/wps/portal/licRecientes"
     }
   ]
