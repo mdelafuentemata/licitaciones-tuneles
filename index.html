@@ -4,106 +4,262 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Licitaciones de túneles · obra civil e ingeniería</title>
+<meta name="claude:search" content="Tablero de seguimiento de licitaciones públicas de túneles en España, con obra civil e ingeniería. Clasifica los anuncios en obra en plazo, ingeniería en plazo, obra cerrada e ingeniería cerrada, más un bloque de revisión manual. Incluye buscador, filtros, KPIs y modo claro/oscuro. Datos del BOE y la PLACSP." />
 <meta name="description" content="Licitaciones de túneles en España: obra civil e ingeniería. Datos del BOE y la PLACSP, actualizados semanalmente." />
 <style>
-  :root { color-scheme: light; }
+  :root {
+    color-scheme: light;
+    --plane: #f9f9f9;
+    --surface: #ffffff;
+    --surface-2: #fbfcfd;
+    --ink: #191919;
+    --ink-2: #666666;
+    --line: #e7e7e7;
+    --line-strong: #c2c2c2;
+    --border: rgba(11,11,11,0.10);
+    --shadow: 0 1px 2px rgba(11,11,11,0.04), 0 2px 6px rgba(11,11,11,0.05);
+    --shadow-hover: 0 2px 4px rgba(11,11,11,0.06), 0 8px 20px rgba(11,11,11,0.08);
+    --obra: #257de0;
+    --ing: #f47230;
+    --good: #0aac23;
+    --warn: #fbb315;
+    --serious: #f18a59;
+    --crit: #dc3c3d;
+    --violet: #6a4ce2;
+    --closed: #8a909a;
+    --tint: rgba(11,11,11,0.04);
+    --accent: #257de0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --plane: #0b0b0b;
+      --surface: #191919;
+      --surface-2: #1f1f1f;
+      --ink: #efefef;
+      --ink-2: #9c9c9c;
+      --line: #303030;
+      --line-strong: #474747;
+      --border: rgba(255,255,255,0.10);
+      --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 2px 8px rgba(0,0,0,0.3);
+      --shadow-hover: 0 2px 6px rgba(0,0,0,0.5), 0 10px 24px rgba(0,0,0,0.45);
+      --obra: #338ced;
+      --ing: #e76624;
+      --violet: #9887ef;
+      --closed: #9c9c9c;
+      --tint: rgba(255,255,255,0.05);
+      --accent: #338ced;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --plane: #0b0b0b;
+    --surface: #191919;
+    --surface-2: #1f1f1f;
+    --ink: #efefef;
+    --ink-2: #9c9c9c;
+    --line: #303030;
+    --line-strong: #474747;
+    --border: rgba(255,255,255,0.10);
+    --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 2px 8px rgba(0,0,0,0.3);
+    --shadow-hover: 0 2px 6px rgba(0,0,0,0.5), 0 10px 24px rgba(0,0,0,0.45);
+    --obra: #338ced;
+    --ing: #e76624;
+    --violet: #9887ef;
+    --closed: #9c9c9c;
+    --tint: rgba(255,255,255,0.05);
+    --accent: #338ced;
+  }
+
   * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: #ffffff;
-    color: #1a1d21;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--plane);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     font-size: 14px;
-    line-height: 1.45;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 18px 18px 60px; }
-  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
-  h2 { font-size: 15px; margin: 24px 0 10px; letter-spacing: -0.005em; padding-bottom: 6px; border-bottom: 1px solid #e3e6eb; }
-  h2 .count { color: #6b7280; font-weight: 400; font-size: 13px; margin-left: 6px; }
-  .sub { color: #5b6470; font-size: 13px; margin-bottom: 18px; }
-  .lastupd { font-size: 12px; color: #6b7280; margin-bottom: 14px; }
-  .lastupd b { color: #1a1d21; }
-  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
-  .kpi { border: 1px solid #e3e6eb; border-radius: 10px; padding: 12px 14px; background: #fbfcfd; }
-  .kpi .v { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
-  .kpi .l { font-size: 11px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
-  .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-  .chip { border: 1px solid #d6dae0; background: #ffffff; color: #1a1d21; padding: 5px 11px; border-radius: 999px; font-size: 12px; cursor: pointer; transition: all 0.12s; user-select: none; }
-  .chip:hover { background: #f3f5f8; }
-  .chip.active { background: #1a1d21; color: #ffffff; border-color: #1a1d21; }
-  .search { width: 100%; border: 1px solid #d6dae0; border-radius: 8px; padding: 9px 12px; font-size: 13px; font-family: inherit; margin-bottom: 12px; }
-  .search:focus { outline: 2px solid #4f8df7; outline-offset: -1px; border-color: transparent; }
-  .card { border: 1px solid #e3e6eb; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; background: #ffffff; transition: border-color 0.12s; }
-  .card:hover { border-color: #b9c0cb; }
-  .card .title { font-size: 14px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.005em; }
-  .card .meta { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12px; color: #6b7280; margin-bottom: 8px; }
-  .card .meta b { color: #1a1d21; font-weight: 500; }
-  .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
-  .badge { font-size: 10.5px; padding: 2px 8px; border-radius: 4px; font-weight: 500; letter-spacing: 0.02em; }
-  .badge.open { background: #dcf5e3; color: #14542a; }
-  .badge.soon { background: #fff2d4; color: #7c4a00; }
-  .badge.closed { background: #ededed; color: #5b6470; }
-  .badge.awarded { background: #e8e3f5; color: #4a2c8a; }
-  .badge.obra { background: #e0e9ff; color: #1d3fa3; }
-  .badge.ing { background: #ffe7d4; color: #8a4a1f; }
-  .badge.org { background: #f3f4f6; color: #374151; border: 1px solid #e3e6eb; }
-  .links { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; margin-top: 4px; }
-  .links a { color: #1d4ed8; text-decoration: none; border-bottom: 1px solid transparent; }
-  .links a:hover { border-bottom-color: #1d4ed8; }
-  .obj { font-size: 12.5px; color: #2c3340; margin: 4px 0 8px; line-height: 1.45; }
-  .empty { border: 1px dashed #d6dae0; border-radius: 10px; text-align: center; color: #6b7280; padding: 22px 16px; font-size: 13px; background: #fbfcfd; }
-  .footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid #e3e6eb; font-size: 12px; color: #5b6470; }
-  .footer p { margin: 6px 0; }
-  .footer a { color: #1d4ed8; }
-  .section-intro { font-size: 12.5px; color: #5b6470; margin: 0 0 12px; }
-  @media (max-width: 640px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 28px 22px 72px; }
+
+  /* Header */
+  .topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+  h1 { font-size: 24px; margin: 0 0 6px; letter-spacing: -0.02em; font-weight: 650; }
+  .sub { color: var(--ink-2); font-size: 13.5px; max-width: 760px; }
+  .lastupd { font-size: 12.5px; color: var(--ink-2); margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .lastupd b { color: var(--ink); font-weight: 600; }
+  .lastupd a { color: var(--accent); text-decoration: none; }
+  .lastupd a:hover { text-decoration: underline; }
+  .dot-sep { width: 3px; height: 3px; border-radius: 50%; background: var(--line-strong); display: inline-block; }
+
+  .theme-toggle {
+    flex: none; display: inline-flex; align-items: center; gap: 7px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
+    border-radius: 999px; padding: 7px 13px; font-size: 12.5px; font-family: inherit;
+    cursor: pointer; transition: all 0.15s; box-shadow: var(--shadow); white-space: nowrap;
+  }
+  .theme-toggle:hover { color: var(--ink); border-color: var(--line-strong); }
+  .theme-toggle svg { width: 15px; height: 15px; }
+
+  /* KPIs */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+  .kpi {
+    position: relative; border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px 18px; background: var(--surface); box-shadow: var(--shadow); overflow: hidden;
+  }
+  .kpi::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--kc, var(--line-strong)); }
+  .kpi .v { font-size: 27px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.1; }
+  .kpi .l { font-size: 11px; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 5px; font-weight: 500; }
+
+  /* Controls */
+  .controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 26px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
+    padding: 6px 13px; border-radius: 999px; font-size: 12.5px; cursor: pointer;
+    transition: all 0.13s; user-select: none; font-weight: 500;
+  }
+  .chip:hover { background: var(--tint); color: var(--ink); }
+  .chip.active { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  .search {
+    width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px;
+    font-size: 13.5px; font-family: inherit; background: var(--surface); color: var(--ink);
+    box-shadow: var(--shadow); transition: border-color 0.13s;
+  }
+  .search::placeholder { color: var(--ink-2); }
+  .search:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+
+  /* Sections */
+  .section { margin-bottom: 30px; }
+  .section-head { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; padding-bottom: 9px; border-bottom: 1px solid var(--line); }
+  .section-head .marker { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .section-head h2 { font-size: 15.5px; margin: 0; letter-spacing: -0.01em; font-weight: 620; }
+  .section-head .count {
+    margin-left: auto; font-size: 12px; font-weight: 600; color: var(--ink-2);
+    background: var(--tint); border-radius: 999px; padding: 2px 10px; min-width: 26px; text-align: center;
+  }
+  .section-intro { font-size: 12.5px; color: var(--ink-2); margin: 10px 0 14px; }
+
+  /* Cards */
+  .card {
+    position: relative; border: 1px solid var(--border); border-radius: 14px;
+    padding: 15px 17px 15px 20px; margin-bottom: 11px; background: var(--surface);
+    box-shadow: var(--shadow); transition: box-shadow 0.15s, transform 0.15s, border-color 0.15s;
+  }
+  .card:hover { box-shadow: var(--shadow-hover); transform: translateY(-1px); border-color: var(--line-strong); }
+  .card::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: var(--sc, var(--closed)); }
+  .card .title { font-size: 14.5px; font-weight: 620; margin: 0 0 7px; letter-spacing: -0.01em; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 11px; padding: 3px 9px;
+    border-radius: 6px; font-weight: 550; letter-spacing: 0.01em; background: var(--tint); color: var(--ink);
+    border: 1px solid var(--border);
+  }
+  .badge .bdot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--bc, var(--closed)); }
+  .badge.org { color: var(--ink-2); }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--ink-2); margin-bottom: 9px; }
+  .meta b { color: var(--ink); font-weight: 550; }
+  .obj { font-size: 12.5px; color: var(--ink); opacity: 0.88; margin: 2px 0 10px; line-height: 1.5; }
+  .cpv { font-size: 11.5px; color: var(--ink-2); margin-bottom: 9px; }
+  .links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; }
+  .links a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  .links a:hover { text-decoration: underline; }
+
+  .empty {
+    border: 1px dashed var(--line-strong); border-radius: 12px; text-align: center;
+    color: var(--ink-2); padding: 20px 16px; font-size: 13px; background: var(--surface-2);
+  }
+
+  /* Review block */
+  .review { margin-top: 40px; padding-top: 4px; }
+  .review .section-head { border-bottom-style: dashed; }
+  .review-note { font-size: 12.5px; color: var(--ink-2); margin: 10px 0 14px; }
+
+  .footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-2); }
+  .footer p { margin: 7px 0; }
+  .footer a { color: var(--accent); text-decoration: none; }
+  .footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 20px 16px 56px; }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    h1 { font-size: 21px; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <h1>Licitaciones de túneles · obra civil e ingeniería</h1>
-  <div class="sub">
-    Plataforma de Contratación del Sector Público (PLACSP) y BOE Sección V·A. Obra civil de la galería e ingeniería asociada. Excluida edificación e instalaciones electromecánicas.
-  </div>
-  <div class="lastupd">
-    <b>Última actualización:</b> <span id="lastUpd">—</span> &middot;
-    <a href="https://github.com/" id="repoLink" target="_blank" rel="noopener">Ver el código fuente y los datos en GitHub</a>
+  <div class="topbar">
+    <div>
+      <h1>Licitaciones de túneles</h1>
+      <div class="sub">
+        Obra civil de la galería e ingeniería asociada. Datos de la Plataforma de Contratación del Sector Público (PLACSP) y del BOE Sección V·A. Excluidas edificación e instalaciones electromecánicas.
+      </div>
+      <div class="lastupd">
+        <span><b>Última actualización:</b> <span id="lastUpd">—</span></span>
+        <span class="dot-sep"></span>
+        <a href="https://github.com/mdelafuentemata/licitaciones-tuneles" target="_blank" rel="noopener">Código y datos en GitHub</a>
+      </div>
+    </div>
+    <button class="theme-toggle" id="themeBtn" type="button" aria-label="Cambiar tema">
+      <span id="themeIcon"></span><span id="themeLabel">Auto</span>
+    </button>
   </div>
 
   <div class="kpis">
-    <div class="kpi"><div class="v" id="kpiObrasOpen">—</div><div class="l">Obras en plazo</div></div>
-    <div class="kpi"><div class="v" id="kpiIngOpen">—</div><div class="l">Ingeniería en plazo</div></div>
-    <div class="kpi"><div class="v" id="kpiSum">—</div><div class="l">Importe total visible</div></div>
-    <div class="kpi"><div class="v" id="kpiTotal">—</div><div class="l">Total registrado</div></div>
+    <div class="kpi" style="--kc: var(--obra)"><div class="v" id="kpiObra">—</div><div class="l">Obra en plazo</div></div>
+    <div class="kpi" style="--kc: var(--ing)"><div class="v" id="kpiIng">—</div><div class="l">Ingeniería en plazo</div></div>
+    <div class="kpi" style="--kc: var(--good)"><div class="v" id="kpiImporte">—</div><div class="l">Importe en plazo</div></div>
+    <div class="kpi" style="--kc: var(--line-strong)"><div class="v" id="kpiTotal">—</div><div class="l">Total visible</div></div>
   </div>
 
-  <div class="filters" id="filters">
-    <span class="chip active" data-filter="all">Todas</span>
-    <span class="chip" data-filter="open">Solo en plazo</span>
-    <span class="chip" data-filter="obra">Solo obra</span>
-    <span class="chip" data-filter="ingenieria">Solo ingeniería</span>
-    <span class="chip" data-filter="adif">ADIF / ADIF AV</span>
+  <div class="controls">
+    <div class="filters" id="filters">
+      <span class="chip active" data-filter="all">Todas</span>
+      <span class="chip" data-filter="open">En plazo</span>
+      <span class="chip" data-filter="closed">Cerradas</span>
+      <span class="chip" data-filter="obra">Obra</span>
+      <span class="chip" data-filter="ingenieria">Ingeniería</span>
+      <span class="chip" data-filter="adif">ADIF / ADIF AV</span>
+    </div>
+    <input id="q" class="search" placeholder="Buscar por título, expediente, ubicación, órgano, CPV…" />
   </div>
 
-  <input id="q" class="search" placeholder="Buscar por título, expediente, ubicación, órgano…" />
+  <div class="section" id="sec-obra-open">
+    <div class="section-head"><span class="marker" style="background: var(--obra)"></span><h2>Obra en plazo</h2><span class="count" id="cnt-obra-open">0</span></div>
+    <p class="section-intro">Ejecución material sobre la galería con el plazo de presentación abierto: excavación, sostenimiento, revestimiento, drenaje, impermeabilización, rehabilitación, emboquilles.</p>
+    <div id="list-obra-open"></div>
+  </div>
 
-  <h2>Obra civil de túnel <span class="count" id="cntObra"></span></h2>
-  <p class="section-intro">Ejecución material sobre la galería: excavación, sostenimiento, revestimiento, drenaje, impermeabilización, rehabilitación estructural, emboquilles.</p>
-  <div id="listObra"></div>
+  <div class="section" id="sec-ing-open">
+    <div class="section-head"><span class="marker" style="background: var(--ing)"></span><h2>Ingeniería en plazo</h2><span class="count" id="cnt-ing-open">0</span></div>
+    <p class="section-intro">Servicios técnicos con el plazo abierto: redacción de proyectos, dirección facultativa, asistencia técnica, control y vigilancia.</p>
+    <div id="list-ing-open"></div>
+  </div>
 
-  <h2>Ingeniería de túnel <span class="count" id="cntIng"></span></h2>
-  <p class="section-intro">Servicios técnicos: redacción de proyectos, dirección facultativa, asistencia técnica, control y vigilancia.</p>
-  <div id="listIng"></div>
+  <div class="section" id="sec-obra-closed">
+    <div class="section-head"><span class="marker" style="background: var(--obra); opacity: 0.45"></span><h2>Obra cerrada</h2><span class="count" id="cnt-obra-closed">0</span></div>
+    <p class="section-intro">Obra civil con el plazo ya vencido o adjudicada. Referencias de obra tipo. Se ocultan automáticamente las cerradas hace más de 365 días.</p>
+    <div id="list-obra-closed"></div>
+  </div>
 
-  <h2>Para revisión manual <span class="count" id="cntRev"></span></h2>
-  <p class="section-intro">Casos en los que el scraper duda — el objeto menciona túnel pero el CPV es atípico. Revísalos y decide si encajan.</p>
-  <div id="listRev"></div>
+  <div class="section" id="sec-ing-closed">
+    <div class="section-head"><span class="marker" style="background: var(--ing); opacity: 0.45"></span><h2>Ingeniería cerrada</h2><span class="count" id="cnt-ing-closed">0</span></div>
+    <p class="section-intro">Servicios de ingeniería con el plazo ya vencido o adjudicados. Se ocultan automáticamente los cerrados hace más de 365 días.</p>
+    <div id="list-ing-closed"></div>
+  </div>
+
+  <div class="section review" id="sec-review">
+    <div class="section-head"><span class="marker" style="background: var(--violet)"></span><h2>Para revisión manual</h2><span class="count" id="cnt-review">0</span></div>
+    <p class="review-note">Casos en los que el scraper duda — el objeto menciona túnel pero el CPV es atípico, así que no entra con seguridad en obra ni en ingeniería. Revísalos y decide. (Bloque aparte de los cuatro apartados.)</p>
+    <div id="list-review"></div>
+  </div>
 
   <div class="footer">
-    <p>
-      Datos extraídos automáticamente del BOE Sección V·A cada lunes 10:00 (hora Madrid) mediante GitHub Actions. El código del scraper está en el repositorio público.
-    </p>
+    <p>Datos extraídos automáticamente del BOE Sección V·A cada lunes a las 10:00 (hora de Madrid) mediante GitHub Actions. El código del scraper está en el repositorio público.</p>
     <p>
       <a href="https://contrataciondelestado.es/wps/portal/licRecientes" target="_blank" rel="noopener">Licitaciones recientes (PLACSP)</a> &middot;
       <a href="https://www.boe.es/buscar/anuncios_contratacion.php" target="_blank" rel="noopener">Buscador BOE</a>
@@ -114,35 +270,85 @@
 
 <script>
 const today = new Date();
+const DAY = 86400000;
+const MAX_CLOSED_DAYS = 365;
 
 function fmtEur(n) {
   if (n == null) return '—';
   return new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
 }
+function fmtEurCompact(n) {
+  if (n == null || n === 0) return '0 €';
+  if (n >= 1e6) return (n / 1e6).toLocaleString('es-ES', { maximumFractionDigits: 1 }) + ' M€';
+  if (n >= 1e3) return Math.round(n / 1e3).toLocaleString('es-ES') + ' k€';
+  return fmtEur(n);
+}
 
-function statusFor(item) {
-  if (item.awarded) return 'awarded';
-  if (!item.deadline) return 'closed';
-  const d = new Date(item.deadline);
-  const diff = (d - today) / (1000 * 60 * 60 * 24);
+// --- Clasificación ---
+function statusOf(it) {
+  if (it.awarded) return 'awarded';
+  if (!it.deadline) return 'closed';
+  const diff = (new Date(it.deadline) - today) / DAY;
   if (diff < 0) return 'closed';
   if (diff <= 7) return 'soon';
   return 'open';
 }
+function isOpen(it) { const s = statusOf(it); return s === 'open' || s === 'soon'; }
+function daysUntil(it) { return it.deadline ? Math.ceil((new Date(it.deadline) - today) / DAY) : null; }
+function daysClosed(it) {
+  if (!it.deadline) return null;
+  const d = Math.floor((today - new Date(it.deadline)) / DAY);
+  return d > 0 ? d : 0;
+}
+// Regla 365 días: ocultar las cerradas hace más de un año (si no se puede datar, se mantiene)
+function isVisible(it) {
+  if (isOpen(it)) return true;
+  const dc = daysClosed(it);
+  if (dc == null) return true;
+  return dc <= MAX_CLOSED_DAYS;
+}
+function bucketOf(it) {
+  if (it.type === 'revisar') return 'review';
+  const open = isOpen(it);
+  if (it.type === 'obra') return open ? 'obra-open' : 'obra-closed';
+  if (it.type === 'ingenieria') return open ? 'ing-open' : 'ing-closed';
+  return 'review';
+}
+
+const STATUS_META = {
+  open:    { label: 'En plazo',     color: 'var(--good)' },
+  soon:    { label: 'Cierra pronto', color: 'var(--warn)' },
+  closed:  { label: 'Cerrada',       color: 'var(--closed)' },
+  awarded: { label: 'Adjudicada',    color: 'var(--violet)' },
+};
+
+function statusBadge(it) {
+  const st = statusOf(it);
+  const m = STATUS_META[st];
+  let label = m.label;
+  if (st === 'open' || st === 'soon') {
+    const d = daysUntil(it);
+    if (d != null) label += ' · ' + (d <= 0 ? 'hoy' : d + ' d');
+  } else if (st === 'closed') {
+    const d = daysClosed(it);
+    if (d != null) label += ' · hace ' + d + ' d';
+  }
+  return `<span class="badge" style="--bc:${m.color}"><span class="bdot"></span>${label}</span>`;
+}
 
 function cardHtml(it) {
-  const st = statusFor(it);
-  const stLabel = st === 'open' ? 'En plazo' : st === 'soon' ? 'Cierra pronto' : st === 'awarded' ? 'Adjudicada' : 'Cerrada';
-  const typeLabel = it.type === 'obra' ? 'Obra' : it.type === 'ingenieria' ? 'Ingeniería' : 'Revisar';
-  const typeClass = it.type === 'obra' ? 'obra' : 'ing';
+  const st = statusOf(it);
+  const sc = STATUS_META[st].color;
+  const typeLabel = it.type === 'obra' ? 'Obra' : it.type === 'ingenieria' ? 'Ingeniería' : 'Por clasificar';
+  const typeColor = it.type === 'obra' ? 'var(--obra)' : it.type === 'ingenieria' ? 'var(--ing)' : 'var(--violet)';
   return `
-    <div class="card" data-status="${st}" data-type="${it.type}" data-org="${it.orgGroup || ''}">
+    <div class="card" style="--sc:${sc}" data-bucket="${bucketOf(it)}" data-type="${it.type}" data-org="${it.orgGroup || ''}">
       <div class="badges">
-        <span class="badge ${st}">${stLabel}</span>
-        <span class="badge ${typeClass}">${typeLabel}</span>
+        ${statusBadge(it)}
+        <span class="badge" style="--bc:${typeColor}"><span class="bdot"></span>${typeLabel}</span>
         <span class="badge org">${it.org || '—'}</span>
       </div>
-      <div class="title">${it.title}</div>
+      <div class="title">${it.title || ''}</div>
       <div class="meta">
         <span><b>Plazo:</b> ${it.deadlineText || '—'}</span>
         <span><b>Importe:</b> ${fmtEur(it.importe)}</span>
@@ -150,74 +356,118 @@ function cardHtml(it) {
         <span><b>Ubicación:</b> ${it.location || '—'}</span>
         <span><b>Expediente:</b> ${it.expediente || '—'}</span>
       </div>
-      <div class="obj">${it.obj || ''}</div>
-      <div class="meta" style="margin-top:0;"><span><b>CPV:</b> ${it.cpv || '—'}</span></div>
+      ${it.obj ? `<div class="obj">${it.obj}</div>` : ''}
+      <div class="cpv"><b>CPV:</b> ${it.cpv || '—'}</div>
       <div class="links">
-        <a href="${it.boeUrl}" target="_blank" rel="noopener">Anuncio BOE</a>
-        <a href="${it.placspUrl}" target="_blank" rel="noopener">Detalle PLACSP</a>
+        ${it.boeUrl ? `<a href="${it.boeUrl}" target="_blank" rel="noopener">Anuncio BOE</a>` : ''}
+        ${it.placspUrl ? `<a href="${it.placspUrl}" target="_blank" rel="noopener">Detalle PLACSP</a>` : ''}
       </div>
-    </div>
-  `;
-}
-
-function renderSection(elId, items, emptyMsg) {
-  const el = document.getElementById(elId);
-  if (!items.length) { el.innerHTML = `<div class="empty">${emptyMsg}</div>`; return; }
-  el.innerHTML = items.map(cardHtml).join('');
+    </div>`;
 }
 
 let DATA = [];
 
-function applyFilters() {
-  const activeFilter = document.querySelector('.chip.active').dataset.filter;
+function passesFilter(it, f, q) {
+  const open = isOpen(it);
+  if (f === 'open' && !open) return false;
+  if (f === 'closed' && open) return false;
+  if (f === 'obra' && it.type !== 'obra') return false;
+  if (f === 'ingenieria' && it.type !== 'ingenieria') return false;
+  if (f === 'adif' && it.orgGroup !== 'adif') return false;
+  if (q) {
+    const blob = [it.title, it.org, it.expediente, it.location, it.obj, it.cpv].filter(Boolean).join(' ').toLowerCase();
+    if (!blob.includes(q)) return false;
+  }
+  return true;
+}
+
+function sortItems(items) {
+  return items.slice().sort((a, b) => {
+    const oa = isOpen(a), ob = isOpen(b);
+    if (oa !== ob) return oa ? -1 : 1;
+    if (oa) return (new Date(a.deadline) || 0) - (new Date(b.deadline) || 0); // cierra antes primero
+    return (new Date(b.deadline || 0)) - (new Date(a.deadline || 0));          // cerrada más reciente primero
+  });
+}
+
+const SECTIONS = [
+  { key: 'obra-open',   listId: 'list-obra-open',   cntId: 'cnt-obra-open',   secId: 'sec-obra-open',   empty: 'Ninguna obra de túnel con el plazo abierto ahora mismo.' },
+  { key: 'ing-open',    listId: 'list-ing-open',    cntId: 'cnt-ing-open',    secId: 'sec-ing-open',    empty: 'Ningún servicio de ingeniería con el plazo abierto ahora mismo.' },
+  { key: 'obra-closed', listId: 'list-obra-closed', cntId: 'cnt-obra-closed', secId: 'sec-obra-closed', empty: 'Sin obra cerrada en el último año que coincida con los filtros.' },
+  { key: 'ing-closed',  listId: 'list-ing-closed',  cntId: 'cnt-ing-closed',  secId: 'sec-ing-closed',  empty: 'Sin ingeniería cerrada en el último año que coincida con los filtros.' },
+  { key: 'review',      listId: 'list-review',      cntId: 'cnt-review',      secId: 'sec-review',      empty: 'Sin casos pendientes de revisión manual.' },
+];
+
+function render() {
+  const f = document.querySelector('.chip.active').dataset.filter;
   const q = document.getElementById('q').value.trim().toLowerCase();
-  const filterFn = it => {
-    const st = statusFor(it);
-    if (activeFilter === 'open' && (st === 'closed' || st === 'awarded')) return false;
-    if (activeFilter === 'obra' && it.type !== 'obra') return false;
-    if (activeFilter === 'ingenieria' && it.type !== 'ingenieria') return false;
-    if (activeFilter === 'adif' && it.orgGroup !== 'adif') return false;
-    if (q) {
-      const blob = (it.title + ' ' + (it.org||'') + ' ' + (it.expediente||'') + ' ' + (it.location||'') + ' ' + (it.obj||'') + ' ' + (it.cpv||'')).toLowerCase();
-      if (!blob.includes(q)) return false;
+
+  const pool = DATA.filter(isVisible);
+  const buckets = { 'obra-open': [], 'ing-open': [], 'obra-closed': [], 'ing-closed': [], 'review': [] };
+  pool.forEach(it => { if (passesFilter(it, f, q)) buckets[bucketOf(it)].push(it); });
+
+  SECTIONS.forEach(s => {
+    const items = sortItems(buckets[s.key]);
+    document.getElementById(s.cntId).textContent = items.length;
+    const el = document.getElementById(s.listId);
+    el.innerHTML = items.length ? items.map(cardHtml).join('') : `<div class="empty">${s.empty}</div>`;
+    const sec = document.getElementById(s.secId);
+    // El bloque de revisión se oculta entero si no aplica o está vacío; los 4 apartados siempre se ven salvo filtro contrario
+    if (s.key === 'review') {
+      const hide = items.length === 0 || f === 'obra' || f === 'ingenieria';
+      sec.style.display = hide ? 'none' : '';
+    } else {
+      sec.style.display = '';
     }
-    return true;
-  };
-  const rank = { open: 0, soon: 1, closed: 2, awarded: 3 };
-  const sortFn = (a, b) => {
-    const ra = rank[statusFor(a)], rb = rank[statusFor(b)];
-    if (ra !== rb) return ra - rb;
-    return new Date(a.deadline) - new Date(b.deadline);
-  };
-  const obras = DATA.filter(it => it.type === 'obra').filter(filterFn).sort(sortFn);
-  const ings  = DATA.filter(it => it.type === 'ingenieria').filter(filterFn).sort(sortFn);
-  const revs  = DATA.filter(it => it.type === 'revisar').filter(filterFn).sort(sortFn);
-  document.getElementById('cntObra').textContent = `(${obras.length})`;
-  document.getElementById('cntIng').textContent  = `(${ings.length})`;
-  document.getElementById('cntRev').textContent  = `(${revs.length})`;
-  renderSection('listObra', obras, 'Ninguna obra civil de túnel en plazo en este momento.');
-  renderSection('listIng',  ings,  'Ningún servicio de ingeniería de túnel que coincida con los filtros activos.');
-  renderSection('listRev',  revs,  'Sin casos pendientes de revisión manual.');
+  });
 }
 
 function updateKPIs() {
-  const isLive = it => { const s = statusFor(it); return s === 'open' || s === 'soon'; };
-  document.getElementById('kpiObrasOpen').textContent = DATA.filter(it => it.type === 'obra' && isLive(it)).length;
-  document.getElementById('kpiIngOpen').textContent = DATA.filter(it => it.type === 'ingenieria' && isLive(it)).length;
-  const sumImporte = DATA.filter(it => isLive(it) && it.importe != null).reduce((s, it) => s + it.importe, 0);
-  document.getElementById('kpiSum').textContent = fmtEur(sumImporte);
-  document.getElementById('kpiTotal').textContent = DATA.length;
+  const pool = DATA.filter(isVisible);
+  const obraOpen = pool.filter(it => it.type === 'obra' && isOpen(it)).length;
+  const ingOpen = pool.filter(it => it.type === 'ingenieria' && isOpen(it)).length;
+  const importeOpen = pool.filter(it => isOpen(it) && it.importe != null).reduce((s, it) => s + it.importe, 0);
+  document.getElementById('kpiObra').textContent = obraOpen;
+  document.getElementById('kpiIng').textContent = ingOpen;
+  document.getElementById('kpiImporte').textContent = fmtEurCompact(importeOpen);
+  document.getElementById('kpiTotal').textContent = pool.length;
 }
 
+// --- Tema claro/oscuro ---
+const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg>';
+const AUTO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18z" fill="currentColor" stroke="none"/></svg>';
+const THEMES = ['auto', 'light', 'dark'];
+const THEME_UI = { auto: { icon: AUTO, label: 'Auto' }, light: { icon: SUN, label: 'Claro' }, dark: { icon: MOON, label: 'Oscuro' } };
+let themeIdx = 0;
+function applyTheme() {
+  const t = THEMES[themeIdx];
+  if (t === 'auto') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('themeIcon').innerHTML = THEME_UI[t].icon;
+  document.getElementById('themeLabel').textContent = THEME_UI[t].label;
+  try { localStorage.setItem('tunel-theme', t); } catch (e) {}
+}
+try {
+  const saved = localStorage.getItem('tunel-theme');
+  if (saved && THEMES.includes(saved)) themeIdx = THEMES.indexOf(saved);
+} catch (e) {}
+document.getElementById('themeBtn').addEventListener('click', () => {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  applyTheme();
+});
+applyTheme();
+
+// --- Eventos ---
 document.getElementById('filters').addEventListener('click', e => {
   if (!e.target.classList.contains('chip')) return;
   document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
   e.target.classList.add('active');
-  applyFilters();
+  render();
 });
-document.getElementById('q').addEventListener('input', applyFilters);
+document.getElementById('q').addEventListener('input', render);
 
-// Carga inicial de datos
+// --- Carga de datos ---
 fetch('data.json?t=' + Date.now())
   .then(r => r.json())
   .then(json => {
@@ -227,10 +477,10 @@ fetch('data.json?t=' + Date.now())
       document.getElementById('lastUpd').textContent = d.toLocaleString('es-ES', { dateStyle: 'long', timeStyle: 'short' });
     }
     updateKPIs();
-    applyFilters();
+    render();
   })
   .catch(err => {
-    document.getElementById('listObra').innerHTML = '<div class="empty">No se pudieron cargar los datos. Revisa la consola.</div>';
+    document.getElementById('list-obra-open').innerHTML = '<div class="empty">No se pudieron cargar los datos (data.json). Revisa la consola.</div>';
     console.error(err);
   });
 </script>
