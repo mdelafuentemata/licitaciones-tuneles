@@ -106,7 +106,7 @@ TUNNEL_RE = re.compile("|".join([
     r"\bmicrotunel\w*",
     r"\bemboquille\w*",
     r"\bcaverna\w*",
-    r"\bsoterra(miento|mientos|ment|ments)\b",
+    r"\bsoterra\w*( \w+){0,4} (via|vies|vias|ferroc\w*|ferrov\w*|tren|metro|autovia|autopista|avenida|avinguda|trafico|transit|estacio\w*|rodalies|cercanias|a \d+|m \d+)\b",
     r"\bgaleri(a|as|es) (de )?(servicio|servicios|visitable|visitables|evacuacion|emergencia|drenaje|acceso|seguridad|ataque|conduccion|cables|instalaciones|subterranea|subterranees|subterraneas|inspeccion)\b",
     r"\bpozos? de (ataque|ventilacion|emergencia|extraccion)\b",
     r"\bhinca de tub\w*",
@@ -121,6 +121,8 @@ NOT_TUNNEL_RE = re.compile("|".join([
     r"\bgaleria\w* de (tiro|arte|exposicion\w*|experimentacion)\b",
     r"\bsoterra\w*( \w+){0,4} (linea|lineas|linia|linies|electric\w*|tension|tensio|baja|media|cableado|contenedor\w*|contenidor\w*|residuos|residus|telecomunicacion\w*|telefonic\w*|alumbrado)\b",
     r"\bcontenedores? soterrad\w*",
+    r"\btunel\w* (de |del )?(compost\w*)",
+    r"\b(calles?|carrer|carrers|avenida|avinguda) (del |de )?tunel\w*",
 ]))
 
 # Ámbito excluido (instalaciones, suministros, servicios no técnicos)
@@ -135,6 +137,8 @@ EXCLUSION_RE = re.compile(r"\b(" + "|".join([
     r"tren tierra", r"proteccion al tren",
     r"lineas? electric\w*", r"(baja|media|alta) tension", r"avifauna",
     r"pci", r"acometida\w*",
+    r"subministrament\w*", r"senyal\w*", r"senaletica", r"centros? de transformacion", r"centres de transformacio",
+    r"eficiencia energetica", r"gsm r", r"bloqueo telefonico", r"telemando", r"sistemas? de comunicacion\w*", r"trenzados?",
 ]) + r")\b")
 
 PROC_CODES = {
@@ -145,6 +149,9 @@ PROC_CODES = {
     "11": "Derivado de asociación para la innovación", "12": "Basado en sistema dinámico",
     "13": "Licitación con negociación", "100": "Normas internas", "999": "Otros",
 }
+INSTALL_CPV_PREFIXES = {"4531", "4532", "4533", "4534", "4535", "4540", "4541", "4542", "4543", "4544", "4545"}
+# Para 'revisar' por palabra clave de proyecto, el objeto debe hablar de infraestructura
+INFRA_RE = re.compile(r"\b(metro|ferroc\w*|ferrov\w*|linea|linia|estacio\w*|rodalies|cercanias|tren|tramo|variante|subfluvial|bombeo|hidroelectric\w*|autovia|tunel\w*)\b")
 MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 
 
@@ -169,8 +176,18 @@ def http_get(url: str, stream: bool = False, accept: str = "*/*") -> requests.Re
         try:
             r = requests.get(url, headers={"User-Agent": USER_AGENT, "Accept": accept},
                              timeout=(30, 300), stream=stream)
+            if 400 <= r.status_code < 500 and r.status_code != 429:
+                r.raise_for_status()  # error definitivo (p. ej. 404 de un BOE inexistente): sin reintentos
             r.raise_for_status()
             return r
+        except requests.HTTPError as e:
+            if e.response is not None and 400 <= e.response.status_code < 500 and e.response.status_code != 429:
+                raise
+            last = e
+            wait = 15 * (attempt + 1)
+            print(f"  ! {e} en {url[:90]}… reintento en {wait}s", file=sys.stderr)
+            time.sleep(wait)
+            continue
         except Exception as e:  # noqa: BLE001
             last = e
             wait = 15 * (attempt + 1)
@@ -282,12 +299,16 @@ def classify(title: str, cpvs: list[str], kind: str | None) -> dict | None:
     t = norm(title)
     if EXCLUSION_RE.search(t):
         return None
+    if cpvs and cpvs[0][:4] in INSTALL_CPV_PREFIXES:
+        return None  # obras de instalaciones / acabados (electricidad, telecom, fachadas…)
     hit = tunnel_hit(title)
     tcpv = any(c in TUNNEL_CPV for c in cpvs)
     proj = match_project(title)
     # Para 'revisar' (solo coincide la palabra clave del proyecto) exigimos CPV
     # de ingeniería civil o de servicios técnicos: fuera edificación, urbanización
     # menor, cementerios, etc.
+    if proj and not hit and not tcpv and not INFRA_RE.search(t):
+        proj = None
     if proj and not hit and not tcpv:
         if not any(c[:4] in ("4500", "4520", "4522", "4523", "4524", "4525", "4526") or c.startswith("71")
                    for c in cpvs):
@@ -650,7 +671,20 @@ def scrape_boe() -> dict:
 
 def reclassify_legacy(t: dict) -> dict | None:
     """Vuelve a pasar los registros BOE ya guardados por el clasificador actual."""
-    if t.get("historical") or t.get("fuente") == "PLACSP":
+    if t.get("historical"):
+        return t
+    if t.get("fuente") == "PLACSP":
+        cpv = re.findall(r"\d{8}", t.get("cpv") or "")[:1]
+        kind = {"obra": "obra", "ingenieria": "servicios"}.get(t["type"])
+        if kind is None:  # revisar: deducimos del CPV
+            kind = kind_from_cpv(cpv)
+            kind = "servicios" if kind == "servicios" else ("obra" if kind == "obra" else None)
+        if kind == "servicios" and cpv and not cpv[0].startswith("71"):
+            cpv = ["71000000"] + cpv  # el CPV guardado es el principal; era un servicio técnico
+        cls = classify(t.get("title", ""), cpv, kind)
+        if not cls:
+            return None
+        t.update({"type": cls["type"], "confidence": cls["confidence"], "proyecto": cls.get("proyecto")})
         return t
     cpv = re.findall(r"\d{8}", t.get("cpv") or "")
     return boe_record(t["id"], t.get("title", ""), cpv[:1], base=t)
