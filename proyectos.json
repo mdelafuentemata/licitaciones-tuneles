@@ -1,6 +1,6 @@
 {
   "lastUpdate": "2026-12-15",
-  "nota": "Lista curada manualmente de proyectos de túneles y obra subterránea en curso en España. origen='lista' = proyecto de la lista inicial; origen='añadido' = proyecto incorporado tras revisión de fuentes.",
+  "nota": "Lista curada de proyectos de túneles y obra subterránea en curso en España, revisada cada lunes. 'keywords' son los términos distintivos que usa el scraper del BOE para encontrar licitaciones relacionadas con cada proyecto.",
   "categorias": [
     {
       "id": "ferrocarril",
@@ -13,8 +13,16 @@
           "escala": "Tubo de 25 km (bitubo)",
           "estado": "finalizando",
           "descripcion": "La Variante de Pajares está en servicio desde noviembre de 2023. Las actuaciones en curso son complementarias: instalaciones de seguridad y ventilación, adaptación a tercer carril y ERTMS, y obra civil exterior en los emboquilles.",
-          "fuente": { "titulo": "Adif · Variante de Pajares", "url": "https://www.lamoncloa.gob.es/presidente/actividades/Paginas/2023/291123-sanchez-inauguracion-variante-pajares.aspx" },
-          "origen": "lista"
+          "fuente": {
+            "titulo": "Adif · Variante de Pajares",
+            "url": "https://www.lamoncloa.gob.es/presidente/actividades/Paginas/2023/291123-sanchez-inauguracion-variante-pajares.aspx"
+          },
+          "origen": "lista",
+          "keywords": [
+            "pajares",
+            "pola de lena",
+            "la robla"
+          ]
         },
         {
           "nombre": "Renovación integral de los túneles de Villabona (90 I y 90 II)",
@@ -23,8 +31,14 @@
           "escala": "2 túneles ferroviarios",
           "estado": "obra",
           "descripcion": "Renovación integral de los túneles de Villabona en la línea León–Gijón, licitada por ADIF bajo CPV de construcción de túneles de ferrocarril.",
-          "fuente": { "titulo": "TED · Licitación obras Villabona", "url": "https://ted.europa.eu/es/notice/88782-2025/pdf" },
-          "origen": "añadido"
+          "fuente": {
+            "titulo": "TED · Licitación obras Villabona",
+            "url": "https://ted.europa.eu/es/notice/88782-2025/pdf"
+          },
+          "origen": "añadido",
+          "keywords": [
+            "villabona"
+          ]
         },
         {
           "nombre": "Túnel de Rante (Ourense)",
@@ -33,8 +47,16 @@
           "escala": "Monotubo vía doble · 3.410 m",
           "estado": "finalizando",
           "descripcion": "Túnel monotubo de vía doble del tramo Taboadela–Rante de la variante exterior de Ourense (LAV). La excavación concluyó (calado final) en noviembre de 2024; obras en fase de acabados.",
-          "fuente": { "titulo": "Tunnelbuilder · Calado del túnel de Rante", "url": "https://tunnelbuilder.com/News/Final-breakthrough-for-the-Rante-tunnel-on-the-Ourense-LAV-bypass.aspx" },
-          "origen": "lista"
+          "fuente": {
+            "titulo": "Tunnelbuilder · Calado del túnel de Rante",
+            "url": "https://tunnelbuilder.com/News/Final-breakthrough-for-the-Rante-tunnel-on-the-Ourense-LAV-bypass.aspx"
+          },
+          "origen": "lista",
+          "keywords": [
+            "rante",
+            "taboadela",
+            "seixalbo"
+          ]
         },
         {
           "nombre": "Acceso ferroviario al Puerto Exterior de A Coruña (Punta Langosteira)",
@@ -43,8 +65,15 @@
           "escala": "6,7 km (≈5,3 km en túnel) · túnel principal 3.739 m · caverna de bifurcación",
           "estado": "obra",
           "descripcion": "Nuevo acceso ferroviario con cerca del 80% del trazado en túnel. El túnel principal (3,7 km) caló en febrero de 2025. Incluye una caverna de bifurcación que amplía la sección hasta 25 m. Puesta en servicio prevista en 2027.",
-          "fuente": { "titulo": "Mitms · Calado del túnel de acceso al puerto", "url": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/transportes-movilidad-sostenible/paginas/2025/030225-puente-puerto-exterior-a-coruna.aspx" },
-          "origen": "lista"
+          "fuente": {
+            "titulo": "Mitms · Calado del túnel de acceso al puerto",
+            "url": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/transportes-movilidad-sostenible/paginas/2025/030225-puente-puerto-exterior-a-coruna.aspx"
+          },
+          "origen": "lista",
+          "keywords": [
+            "langosteira",
+            "puerto exterior de a coruna"
+          ]
         },
         {
           "nombre": "Túneles urbanos de La Sagrera (Barcelona)",
@@ -53,8 +82,15 @@
           "escala": "Nudo ferroviario soterrado",
           "estado": "obra",
           "descripcion": "El tramo ferroviario soterrado de La Sagrera encara su puesta en servicio, mientras la edificación de la estación de viajeros continuará hasta el entorno de 2032.",
-          "fuente": { "titulo": "Ara · La Sagrera entra en fase decisiva", "url": "https://es.ara.cat/sociedad/barcelona/sagrera-entra-fase-decisiva_130_5655402.html" },
-          "origen": "lista"
+          "fuente": {
+            "titulo": "Ara · La Sagrera entra en fase decisiva",
+            "url": "https://es.ara.cat/sociedad/barcelona/sagrera-entra-fase-decisiva_130_5655402.html"
+          },
+          "origen": "lista",
+          "keywords": [
+            "sagrera",
+            "montcada"
+          ]
         },
         {
           "nombre": "Túnel de Gaintxurizketa (Y vasca)",
@@ -63,8 +99,14 @@
           "escala": "Ampliación y modernización de túnel",
           "estado": "obra",
           "descripcion": "Modernización y ampliación del túnel de Gaintxurizketa, pieza para dar continuidad a la alta velocidad Vitoria–Bilbao–Donostia hasta la frontera francesa y la autopista ferroviaria.",
-          "fuente": { "titulo": "Mitms · Obras del túnel de Gaintxurizketa", "url": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/transportes-movilidad-sostenible/paginas/2025/140225-visita-tunel-alta-velocidad-euskadi-francia.aspx" },
-          "origen": "añadido"
+          "fuente": {
+            "titulo": "Mitms · Obras del túnel de Gaintxurizketa",
+            "url": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/transportes-movilidad-sostenible/paginas/2025/140225-visita-tunel-alta-velocidad-euskadi-francia.aspx"
+          },
+          "origen": "añadido",
+          "keywords": [
+            "gaintxurizketa"
+          ]
         }
       ]
     },
@@ -79,8 +121,15 @@
           "escala": "Doble túnel ≈5 km (bitubo)",
           "estado": "finalizando",
           "descripcion": "Actuación central del cierre del Anillo Insular de Tenerife y túnel interurbano bitubo más largo de España. La excavación concluyó en noviembre de 2024; en fase de instalaciones y acabados, con un modificado que elevó el presupuesto un 8,9%.",
-          "fuente": { "titulo": "RTVE Canarias · Fin de la excavación de Erjos", "url": "https://rtvc.es/finaliza-la-excavacion-del-tunel-de-erjos/" },
-          "origen": "lista"
+          "fuente": {
+            "titulo": "RTVE Canarias · Fin de la excavación de Erjos",
+            "url": "https://rtvc.es/finaliza-la-excavacion-del-tunel-de-erjos/"
+          },
+          "origen": "lista",
+          "keywords": [
+            "erjos",
+            "anillo insular"
+          ]
         },
         {
           "nombre": "Subfluvial de Lamiako (Bilbao)",
@@ -89,8 +138,15 @@
           "escala": "3,2 km de túnel + 2 km de accesos soterrados · 543 M€",
           "estado": "obra",
           "descripcion": "Túnel viario bajo la ría del Nervión que unirá las rotondas de Artatza (Leioa) y Ballonti (Portugalete) como alternativa al puente de Rontegi. Las obras arrancan en el primer semestre de 2026 con el vaciado de Artatza.",
-          "fuente": { "titulo": "Diputación de Bizkaia · Subfluvial de Lamiako", "url": "https://www.bizkaia.eus/es/web/comunicacion/noticias/-/news/detailView/26987" },
-          "origen": "lista"
+          "fuente": {
+            "titulo": "Diputación de Bizkaia · Subfluvial de Lamiako",
+            "url": "https://www.bizkaia.eus/es/web/comunicacion/noticias/-/news/detailView/26987"
+          },
+          "origen": "lista",
+          "keywords": [
+            "lamiako",
+            "subfluvial"
+          ]
         },
         {
           "nombre": "Eje A-23 / Variante de Jaca (Huesca)",
@@ -99,9 +155,18 @@
           "escala": "Tramos Lanave–Sabiñánigo y Variante de Jaca (falso túnel 200 m)",
           "estado": "obra",
           "descripcion": "Los siete túneles de Monrepós ya están en servicio. La obra subterránea viva del corredor es la Variante de Jaca (con un falso túnel de 200 m junto al hospital) y el desdoblamiento Lanave–Sabiñánigo, adjudicado a Sacyr por 102 M€.",
-          "fuente": { "titulo": "Sacyr · Tramo A-23 Lanave–Sabiñánigo", "url": "https://sacyr.com/en/-/construction-a-23-section" },
+          "fuente": {
+            "titulo": "Sacyr · Tramo A-23 Lanave–Sabiñánigo",
+            "url": "https://sacyr.com/en/-/construction-a-23-section"
+          },
           "origen": "lista",
-          "aclaracion": "Monrepós (7 túneles) ya está operativo; se listan las obras de túnel actualmente activas en el mismo eje."
+          "aclaracion": "Monrepós (7 túneles) ya está operativo; se listan las obras de túnel actualmente activas en el mismo eje.",
+          "keywords": [
+            "monrepos",
+            "variante de jaca",
+            "lanave",
+            "sabinanigo"
+          ]
         },
         {
           "nombre": "Nuevo túnel de Vallvidrera (corredor Barcelona–Vallès, FGC)",
@@ -110,9 +175,15 @@
           "escala": "Nuevo túnel ferroviario",
           "estado": "estudio",
           "descripcion": "Los túneles viarios de Vallvidrera están en servicio desde hace décadas. En el mismo corredor se estudia un nuevo túnel ferroviario de FGC para ampliar la capacidad de la línea Barcelona–Vallès; redacción del estudio informativo en licitación.",
-          "fuente": { "titulo": "Govern · Nuevo túnel Barcelona–Vallès", "url": "https://govern.cat/govern/docs/2023/11/24/10/16/a75e4aa0-cb2c-4e22-bbfb-9d1730842645.pdf" },
+          "fuente": {
+            "titulo": "Govern · Nuevo túnel Barcelona–Vallès",
+            "url": "https://govern.cat/govern/docs/2023/11/24/10/16/a75e4aa0-cb2c-4e22-bbfb-9d1730842645.pdf"
+          },
           "origen": "lista",
-          "aclaracion": "Los túneles viarios actuales ya operan; el proyecto nuevo (ferroviario, FGC) está en fase de estudio."
+          "aclaracion": "Los túneles viarios actuales ya operan; el proyecto nuevo (ferroviario, FGC) está en fase de estudio.",
+          "keywords": [
+            "vallvidrera"
+          ]
         }
       ]
     },
@@ -127,8 +198,17 @@
           "escala": "Plaza Elíptica–Conde de Casal 6,7 km (tuneladora Mayrit) + prolongación a Valdebebas Norte 880,6 M€",
           "estado": "obra",
           "descripcion": "Mayor ampliación de metro de la legislatura. El tramo Plaza Elíptica–Conde de Casal, excavado con la tuneladora Mayrit, supera el 50% de ejecución; en julio de 2026 se aprobó además la prolongación hasta Valdebebas Norte.",
-          "fuente": { "titulo": "Comunidad de Madrid · Ampliación L11", "url": "https://www.comunidad.madrid/notas-prensa/2026/01/20/comunidad-madrid-completa-50-obras-ampliacion-linea-11-metro" },
-          "origen": "lista"
+          "fuente": {
+            "titulo": "Comunidad de Madrid · Ampliación L11",
+            "url": "https://www.comunidad.madrid/notas-prensa/2026/01/20/comunidad-madrid-completa-50-obras-ampliacion-linea-11-metro"
+          },
+          "origen": "lista",
+          "keywords": [
+            "linea 11",
+            "valdebebas",
+            "conde de casal",
+            "plaza eliptica"
+          ]
         },
         {
           "nombre": "Metro de Madrid · Línea 5 al Aeropuerto",
@@ -137,8 +217,15 @@
           "escala": "Alameda de Osuna–T1/T2/T3 · ≈3,9 km · ≈209 M€",
           "estado": "obra",
           "descripcion": "Prolongación de la L5 desde Alameda de Osuna hasta las terminales T1-T2-T3 del aeropuerto Adolfo Suárez Madrid-Barajas, con enlace a la L8. Obras iniciadas en mayo de 2025, con finalización prevista en 2028.",
-          "fuente": { "titulo": "Comunidad de Madrid · Inicio obras L5", "url": "https://www.comunidad.madrid/notas-prensa/2025/05/19/comunidad-madrid-inicia-obras-ampliacion-linea-5-metro-aeropuerto-adolfo-suarez-madrid-barajas" },
-          "origen": "lista"
+          "fuente": {
+            "titulo": "Comunidad de Madrid · Inicio obras L5",
+            "url": "https://www.comunidad.madrid/notas-prensa/2025/05/19/comunidad-madrid-inicia-obras-ampliacion-linea-5-metro-aeropuerto-adolfo-suarez-madrid-barajas"
+          },
+          "origen": "lista",
+          "keywords": [
+            "alameda de osuna",
+            "linea 5 de metro"
+          ]
         },
         {
           "nombre": "Metro de Madrid · Línea 1 a Madrid Nuevo Norte",
@@ -147,8 +234,14 @@
           "escala": "Prolongación desde Chamartín · 3 estaciones",
           "estado": "estudio",
           "descripcion": "Prolongación de la L1 hacia el norte desde Chamartín para dar servicio a Madrid Nuevo Norte, con una solución de doble cabecera inédita en la red. En fase de estudio informativo y definición (2026).",
-          "fuente": { "titulo": "CRTM · Ampliación L1 a Madrid Nuevo Norte", "url": "https://crtm.es/comunicacion/sala-de-prensa/noticias/noticias/23072026-la-comunidad-de-madrid-ampliara-la-linea-1-de-metro-hasta-madrid-nuevo-norte-con-la-primera-doble-cabecera-de-la-historia-del-suburbano/?lang=es" },
-          "origen": "lista"
+          "fuente": {
+            "titulo": "CRTM · Ampliación L1 a Madrid Nuevo Norte",
+            "url": "https://crtm.es/comunicacion/sala-de-prensa/noticias/noticias/23072026-la-comunidad-de-madrid-ampliara-la-linea-1-de-metro-hasta-madrid-nuevo-norte-con-la-primera-doble-cabecera-de-la-historia-del-suburbano/?lang=es"
+          },
+          "origen": "lista",
+          "keywords": [
+            "madrid nuevo norte"
+          ]
         },
         {
           "nombre": "Línea 8 de FGC (Barcelona · Plaça Espanya–Gràcia)",
@@ -157,8 +250,16 @@
           "escala": "≈4 km · tuneladora · 13 meses",
           "estado": "obra",
           "descripcion": "Nuevo túnel de FGC entre plaza España y Gràcia. La tuneladora está montada y el grueso de la excavación arranca a comienzos de 2026, con finalización prevista hacia 2028.",
-          "fuente": { "titulo": "Ara · Segunda tuneladora en Barcelona (L8)", "url": "https://es.ara.cat/sociedad/movilidad/segunda-tuneladora-perforara-barcelona-partir-octubre_1_5863278.html" },
-          "origen": "lista"
+          "fuente": {
+            "titulo": "Ara · Segunda tuneladora en Barcelona (L8)",
+            "url": "https://es.ara.cat/sociedad/movilidad/segunda-tuneladora-perforara-barcelona-partir-octubre_1_5863278.html"
+          },
+          "origen": "lista",
+          "keywords": [
+            "placa espanya",
+            "linia 8",
+            "l8 de fgc"
+          ]
         },
         {
           "nombre": "Línea 9/10 de Barcelona · tramo central (TBM)",
@@ -167,8 +268,16 @@
           "escala": "Tramo central con tuneladora",
           "estado": "obra",
           "descripcion": "La tuneladora del tramo central de la L9/L10 reanudó la marcha para completar la excavación del túnel hacia finales del verano de 2026, con coberturas de terreno de hasta 65-80 m.",
-          "fuente": { "titulo": "Govern · Tuneladora L9 tramo central", "url": "https://govern.cat/govern/docs/20250929%20VISITA%20TUNELADORA%20L9%20HC%20PANEQUE%20REPRESA.pdf" },
-          "origen": "lista"
+          "fuente": {
+            "titulo": "Govern · Tuneladora L9 tramo central",
+            "url": "https://govern.cat/govern/docs/20250929%20VISITA%20TUNELADORA%20L9%20HC%20PANEQUE%20REPRESA.pdf"
+          },
+          "origen": "lista",
+          "keywords": [
+            "linia 9",
+            "linea 9 del metro",
+            "l9/l10"
+          ]
         },
         {
           "nombre": "Metro de Bilbao · Línea 5 (Basauri–Galdakao–Hospital de Usansolo)",
@@ -177,8 +286,15 @@
           "escala": "6,3 km · 5 estaciones (dos en caverna)",
           "estado": "obra",
           "descripcion": "Nueva línea que llevará el metro desde Basauri/Etxebarri hasta Galdakao y el Hospital de Usansolo, con dos estaciones tipo caverna. A comienzos de 2026 se excavaban los primeros 1.200 m de túnel.",
-          "fuente": { "titulo": "ETS · Avance de la Línea 5", "url": "https://www.ultimahora.es/noticias/comunidades/2026/01/29/2559299/ets-avanza-construccion-linea-excavacion-primeros-1200-metros-del-tunel-linea.html" },
-          "origen": "lista"
+          "fuente": {
+            "titulo": "ETS · Avance de la Línea 5",
+            "url": "https://www.ultimahora.es/noticias/comunidades/2026/01/29/2559299/ets-avanza-construccion-linea-excavacion-primeros-1200-metros-del-tunel-linea.html"
+          },
+          "origen": "lista",
+          "keywords": [
+            "usansolo",
+            "galdakao"
+          ]
         },
         {
           "nombre": "Metro de Málaga · Línea 2 al Hospital Civil",
@@ -187,8 +303,16 @@
           "escala": "1,8 km · 100% soterrado (cut & cover) · 3 subtramos",
           "estado": "obra",
           "descripcion": "Prolongación soterrada de la L2 desde Guadalmedina hasta el entorno del Hospital Civil, ejecutada con muros pantalla y losa de cubrición. El último tramo (Eugenio Gross–Hospital Civil) se adjudicó a Sando por 48,2 M€; puesta en servicio estimada hacia 2030.",
-          "fuente": { "titulo": "Junta de Andalucía · Metro al Hospital Civil", "url": "https://www.elespanol.com/malaga/malaga-ciudad/20260519/junta-formaliza-sando-contrato-ultimo-tramo-metro-malaga-civil-millones/1003744250835_0.html" },
-          "origen": "lista"
+          "fuente": {
+            "titulo": "Junta de Andalucía · Metro al Hospital Civil",
+            "url": "https://www.elespanol.com/malaga/malaga-ciudad/20260519/junta-formaliza-sando-contrato-ultimo-tramo-metro-malaga-civil-millones/1003744250835_0.html"
+          },
+          "origen": "lista",
+          "keywords": [
+            "hospital civil",
+            "guadalmedina",
+            "metro de malaga"
+          ]
         },
         {
           "nombre": "Metro de Sevilla · Línea 3 Norte (Pino Montano–Prado de San Sebastián)",
@@ -197,8 +321,16 @@
           "escala": "≈7,5 km · doble vía soterrada (cut & cover) · 1.301 M€",
           "estado": "obra",
           "descripcion": "Tramo norte de la L3, en su mayoría subterráneo, financiado al 50% por el Estado. Las obras arrancaron en 2024 y avanzan por subtramos (I a IV); ya hay contratos en marcha en el 77% del trazado.",
-          "fuente": { "titulo": "elDiario · Arranque del tramo norte de la L3", "url": "https://www.eldiario.es/sevilla/arrancan-obras-segundo-tramo-subterraneo-metro-pino-montano-prolongaran-tres-anos_1_11681228.html" },
-          "origen": "lista"
+          "fuente": {
+            "titulo": "elDiario · Arranque del tramo norte de la L3",
+            "url": "https://www.eldiario.es/sevilla/arrancan-obras-segundo-tramo-subterraneo-metro-pino-montano-prolongaran-tres-anos_1_11681228.html"
+          },
+          "origen": "lista",
+          "keywords": [
+            "pino montano",
+            "prado de san sebastian",
+            "metro de sevilla"
+          ]
         },
         {
           "nombre": "Túnel pasante del Topo (Donostia / San Sebastián)",
@@ -207,9 +339,16 @@
           "escala": "4,2 km · 3 estaciones soterradas (una a 40 m)",
           "estado": "inaugurado",
           "descripcion": "Pasante soterrada de Euskotren con tres nuevas estaciones subterráneas (Amara, Kontxa-Zentroa y Bentaberri). Puesta en servicio el 21 de noviembre de 2026 tras nueve años de obras.",
-          "fuente": { "titulo": "Gobierno Vasco · El nuevo Topo entra en servicio", "url": "https://www.euskadi.eus/noticia/2026/el-nuevo-topo-donostialdea-se-pondra-servicio-este-2026-nueva-generacion-sistemas-seguridad-mas-innovacion-y-digitalizacion/web01-ejeduki/es/" },
+          "fuente": {
+            "titulo": "Gobierno Vasco · El nuevo Topo entra en servicio",
+            "url": "https://www.euskadi.eus/noticia/2026/el-nuevo-topo-donostialdea-se-pondra-servicio-este-2026-nueva-generacion-sistemas-seguridad-mas-innovacion-y-digitalizacion/web01-ejeduki/es/"
+          },
           "origen": "lista",
-          "aclaracion": "Recién inaugurado (21/11/2026); se mantiene en la lista como referencia reciente."
+          "aclaracion": "Recién inaugurado (21/11/2026); se mantiene en la lista como referencia reciente.",
+          "keywords": [
+            "euskotren",
+            "pasante soterrada"
+          ]
         }
       ]
     },
@@ -224,8 +363,15 @@
           "escala": "≈3,2 km · 3 carriles por sentido · ≈400 M€",
           "estado": "finalizando",
           "descripcion": "Soterramiento de la A-5 para crear el Paseo Verde del Suroeste. La excavación del túnel finalizó en mayo de 2026 (unión de las dos galerías en enero); apertura al tráfico prevista para finales de 2026, pendiente de instalaciones y conexión con la M-30.",
-          "fuente": { "titulo": "Madrid Informa · Fin de la excavación de la A-5", "url": "https://madridinforma.eldiario.es/?p=57563" },
-          "origen": "lista"
+          "fuente": {
+            "titulo": "Madrid Informa · Fin de la excavación de la A-5",
+            "url": "https://madridinforma.eldiario.es/?p=57563"
+          },
+          "origen": "lista",
+          "keywords": [
+            "soterramiento de la a-5",
+            "paseo verde del suroeste"
+          ]
         },
         {
           "nombre": "Prolongación de la Castellana / Parque Castellana (Madrid Nuevo Norte)",
@@ -234,8 +380,16 @@
           "escala": "Túnel cut & cover bajo la Castellana",
           "estado": "obra",
           "descripcion": "Túnel que soterrará el tráfico del paseo de la Castellana entre Sinesio Delgado y el Nudo Norte para crear el nuevo Parque Castellana, como remate norte de la Castellana en Madrid Nuevo Norte. La segunda fase arrancó en agosto de 2025; túnel previsto para finales de 2026.",
-          "fuente": { "titulo": "Ayto. Madrid · Obras de Parque Castellana", "url": "https://diario.madrid.es/blog/notas-de-prensa/comienzan-las-obras-de-parque-castellana-el-proyecto-de-transformacion-urbana-que-soterrara-esta-via-entre-sinesio-delgado-y-el-nudo-norte/" },
-          "origen": "lista"
+          "fuente": {
+            "titulo": "Ayto. Madrid · Obras de Parque Castellana",
+            "url": "https://diario.madrid.es/blog/notas-de-prensa/comienzan-las-obras-de-parque-castellana-el-proyecto-de-transformacion-urbana-que-soterrara-esta-via-entre-sinesio-delgado-y-el-nudo-norte/"
+          },
+          "origen": "lista",
+          "keywords": [
+            "parque castellana",
+            "prolongacion de la castellana",
+            "nudo norte"
+          ]
         }
       ]
     },
@@ -250,8 +404,15 @@
           "escala": "Línea de 176 km · >514 M€ de inversión global",
           "estado": "obra",
           "descripcion": "Modernización integral de la línea (electrificación, renovación de vía, apartaderos) que incluye la ampliación de sección de 21 túneles para adaptarlos al gálibo de la autopista ferroviaria Algeciras–Zaragoza.",
-          "fuente": { "titulo": "Railmarket · Bobadilla–Algeciras (21 túneles)", "url": "https://railmarket.com/news/infrastructure/57081-db-infrago-starts-right-rhein-corridor-renewal-it-will-be-fully-closed-by-mid-december-2026" },
-          "origen": "lista"
+          "fuente": {
+            "titulo": "Railmarket · Bobadilla–Algeciras (21 túneles)",
+            "url": "https://railmarket.com/news/infrastructure/57081-db-infrago-starts-right-rhein-corridor-renewal-it-will-be-fully-closed-by-mid-december-2026"
+          },
+          "origen": "lista",
+          "keywords": [
+            "bobadilla",
+            "algeciras"
+          ]
         },
         {
           "nombre": "13 túneles Santa Cruz de Mudela–Córdoba/Jaén",
@@ -260,8 +421,15 @@
           "escala": "13 túneles · >3,5 km · 26,55 M€",
           "estado": "obra",
           "descripcion": "Adaptación de gálibo de 13 túneles (el de Andújar, el mayor con 1.024 m) mediante ampliación de sección y rebaje de plataforma, para los servicios de autopista ferroviaria Algeciras–Zaragoza.",
-          "fuente": { "titulo": "Vozpópuli · Adaptación de 13 túneles", "url": "https://www.vozpopuli.com/economia/transporte/transportes-adjudica-por-265-millones-de-euros-las-obras-para-adaptar-13-tuneles-de-ciudad-real-jaen-y-cordoba-sg.html" },
-          "origen": "lista"
+          "fuente": {
+            "titulo": "Vozpópuli · Adaptación de 13 túneles",
+            "url": "https://www.vozpopuli.com/economia/transporte/transportes-adjudica-por-265-millones-de-euros-las-obras-para-adaptar-13-tuneles-de-ciudad-real-jaen-y-cordoba-sg.html"
+          },
+          "origen": "lista",
+          "keywords": [
+            "santa cruz de mudela",
+            "andujar"
+          ]
         },
         {
           "nombre": "Túneles de la línea C-5 de Cercanías de Madrid",
@@ -270,8 +438,15 @@
           "escala": "Plan de modernización ≈1.350 M€",
           "estado": "obra",
           "descripcion": "Plan integral de renovación de la C-5 (Móstoles-El Soto / Fuenlabrada–Humanes), que incluye actuaciones en sus túneles. Presentado en marzo de 2026 y escalonado para no coincidir con el soterramiento de la A-5.",
-          "fuente": { "titulo": "Mitms · Plan de la C-5", "url": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/transportes-movilidad-sostenible/paginas/2026/040326-puente-inversion-c5-cercanias-madrid.aspx" },
-          "origen": "lista"
+          "fuente": {
+            "titulo": "Mitms · Plan de la C-5",
+            "url": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/transportes-movilidad-sostenible/paginas/2026/040326-puente-inversion-c5-cercanias-madrid.aspx"
+          },
+          "origen": "lista",
+          "keywords": [
+            "linea c-5",
+            "cercanias de madrid"
+          ]
         },
         {
           "nombre": "Rehabilitación integral de los túneles de Artxanda (Bilbao)",
@@ -280,8 +455,14 @@
           "escala": "3 túneles viarios (La Salve–Txorierri, Ugasko–Txorierri, Ugasko–La Salve)",
           "estado": "obra",
           "descripcion": "Rehabilitación integral de los túneles de Artxanda y de su galería central de evacuación, con trabajos por fases. La última fase (La Salve–Txorierri) se abordaba tras el verano de 2026.",
-          "fuente": { "titulo": "Diputación de Bizkaia · Túneles de Artxanda", "url": "https://www.bizkaia.eus/es/web/comunicacion/noticias/-/news/detailView/la-rehabilitacion-integral-de-los-tuneles-de-artxanda-llega-a-su-ecuador-con-los-trabajos-en-las-galerias-de-evacuacion-del-tramo-ugaskotxorierri" },
-          "origen": "añadido"
+          "fuente": {
+            "titulo": "Diputación de Bizkaia · Túneles de Artxanda",
+            "url": "https://www.bizkaia.eus/es/web/comunicacion/noticias/-/news/detailView/la-rehabilitacion-integral-de-los-tuneles-de-artxanda-llega-a-su-ecuador-con-los-trabajos-en-las-galerias-de-evacuacion-del-tramo-ugaskotxorierri"
+          },
+          "origen": "añadido",
+          "keywords": [
+            "artxanda"
+          ]
         }
       ]
     },
@@ -296,8 +477,14 @@
           "escala": "Central subterránea · +1.000 MW (≈1.400 MW totales)",
           "estado": "tramitacion",
           "descripcion": "Ampliación de la central reversible de Aguayo con una nueva central subterránea en caverna que multiplicará su potencia. Cuenta con 180 M€ de apoyo de la UE; autorizaciones en 2026 y puesta en marcha prevista hacia 2030.",
-          "fuente": { "titulo": "Híbridos y Eléctricos · Aguayo II", "url": "https://www.hibridosyelectricos.com/energia/900000000-inversion-2000-gwh-ano-mas-800000-hogares-abastecidos-repsol-acelera-su-gran-proyecto-en-cantabria_84903_102.html" },
-          "origen": "lista"
+          "fuente": {
+            "titulo": "Híbridos y Eléctricos · Aguayo II",
+            "url": "https://www.hibridosyelectricos.com/energia/900000000-inversion-2000-gwh-ano-mas-800000-hogares-abastecidos-repsol-acelera-su-gran-proyecto-en-cantabria_84903_102.html"
+          },
+          "origen": "lista",
+          "keywords": [
+            "aguayo"
+          ]
         },
         {
           "nombre": "Central de bombeo reversible Conso II (Galicia)",
@@ -306,9 +493,16 @@
           "escala": "Caverna subterránea · 1.800 MW · ≈1.500 M€",
           "estado": "tramitacion",
           "descripcion": "Gran central hidroeléctrica reversible de bombeo en caverna, sin nuevos embalses, que aspira a ser la mayor instalación de almacenamiento energético de Europa. En tramitación ambiental y de autorizaciones (investigación geotécnica en 2025-2026).",
-          "fuente": { "titulo": "Xataka · Conso II (1.800 MW)", "url": "https://www.xataka.com/energia/caverna-galicia-sera-nuevo-almacen-energia-macroproyecto-1-800-mw-necesidad-construir-nuevos-embalses" },
+          "fuente": {
+            "titulo": "Xataka · Conso II (1.800 MW)",
+            "url": "https://www.xataka.com/energia/caverna-galicia-sera-nuevo-almacen-energia-macroproyecto-1-800-mw-necesidad-construir-nuevos-embalses"
+          },
           "origen": "lista",
-          "aclaracion": "En la lista inicial figuraba como 'Comso II'; el nombre correcto es Conso II."
+          "aclaracion": "En la lista inicial figuraba como 'Comso II'; el nombre correcto es Conso II.",
+          "keywords": [
+            "conso ii",
+            "vilarino de conso"
+          ]
         }
       ]
     }

@@ -48,21 +48,44 @@ KEYWORDS = [
     "trinchera cubierta",
 ]
 
-# Palabras clave sacadas de los TÍTULOS de los grandes proyectos de túnel en
-# curso (topónimos y nombres distintivos). Muchos contratos de ferrocarril y
-# carretera se titulan por el tramo/línea y no mencionan "túnel" en el título,
-# aunque lleven túneles dentro: estos términos permiten pescar también esos
-# anuncios y luego confirmarlos leyendo el cuerpo (palabra clave o CPV de túnel).
-# Se usan tokens poco ambiguos; se evitan nombres de ciudad genéricos.
-PROJECT_KEYWORDS = [
-    "pajares", "padornelo", "villabona", "rante", "taboadela",
-    "langosteira", "sagrera", "montcada", "gaintxurizketa",
-    "erjos", "lamiako", "subfluvial", "monrepos", "vallvidrera",
-    "valdebebas", "nuevo norte", "castellana norte",
-    "pino montano", "guadalmedina", "hospital civil",
-    "usansolo", "galdakao", "bobadilla", "algeciras",
-    "santa cruz de mudela", "andujar", "aguayo", "conso II",
+# Palabras clave de los grandes proyectos de túnel en curso (topónimos y
+# nombres distintivos). Muchos contratos de ferrocarril y carretera se titulan
+# por el tramo/línea y no mencionan "túnel" en el título, aunque lleven túneles
+# dentro: estos términos permiten pescar también esos anuncios y luego
+# confirmarlos leyendo el cuerpo (palabra clave o CPV de túnel).
+#
+# Se leen del campo "keywords" de cada proyecto en proyectos.json, que se
+# revisa cada lunes ANTES de este scraper: así las palabras clave siempre
+# corresponden a la lista de proyectos vigente. La lista fija de abajo es solo
+# un respaldo por si proyectos.json falta o no se puede leer.
+PROYECTOS_JSON = REPO_ROOT / "proyectos.json"
+PROJECT_KEYWORDS_FALLBACK = [
+    "pajares", "padornelo", "villabona", "rante", "langosteira", "sagrera",
+    "erjos", "lamiako", "subfluvial", "monrepos", "vallvidrera", "valdebebas",
+    "pino montano", "hospital civil", "usansolo", "galdakao", "bobadilla",
+    "santa cruz de mudela", "aguayo", "conso ii",
 ]
+
+
+def load_project_keywords() -> list[str]:
+    """Palabras clave de proyectos desde proyectos.json (o el respaldo fijo)."""
+    try:
+        data = json.loads(PROYECTOS_JSON.read_text(encoding="utf-8"))
+        kws = {
+            kw.strip().lower()
+            for cat in data.get("categorias", [])
+            for p in cat.get("proyectos", [])
+            for kw in p.get("keywords", [])
+            if kw and len(kw.strip()) >= 4
+        }
+        if kws:
+            return sorted(kws)
+    except Exception as e:
+        print(f"  ! No se pudieron leer keywords de proyectos.json: {e}", file=sys.stderr)
+    return PROJECT_KEYWORDS_FALLBACK
+
+
+PROJECT_KEYWORDS = load_project_keywords()
 
 
 # Palabras que indican obra civil de túnel propiamente
@@ -466,6 +489,7 @@ def main():
     print("== Scraper BOE — licitaciones de túneles ==")
     today = datetime.now(tz=timezone.utc).astimezone()
     print(f"Hoy: {today.isoformat()}")
+    print(f"Palabras clave de proyectos (proyectos.json): {len(PROJECT_KEYWORDS)}")
 
     # 1. Carga data.json existente
     if DATA_JSON.exists():
