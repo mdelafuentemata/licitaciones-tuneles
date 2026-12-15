@@ -109,7 +109,6 @@
   .badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:3px 9px;border-radius:6px;font-weight:550;background:var(--tint);color:var(--ink);border:1px solid var(--border)}
   .badge .bdot{width:7px;height:7px;border-radius:50%;flex:none;background:var(--bc,var(--gray))}
   .badge.soft{color:var(--ink-2)}
-  .badge.sug{color:var(--violet);border-color:color-mix(in srgb,var(--violet) 40%,transparent)}
   .meta{display:flex;flex-wrap:wrap;gap:5px 16px;font-size:12px;color:var(--ink-2);margin-bottom:9px}
   .meta b{color:var(--ink);font-weight:550}
   .desc{font-size:12.5px;color:var(--ink);opacity:.9;margin:2px 0 10px;line-height:1.5}
@@ -215,7 +214,7 @@
   <section class="view" id="view-proyectos">
     <div class="view-head">
       <h1>Proyectos en curso</h1>
-      <p>Principales túneles y obras subterráneas en construcción (o en tramitación avanzada) en España. Lista curada a partir de fuentes públicas; cada ficha enlaza a su fuente. Las fichas marcadas <span class="badge sug"><span class="bdot" style="--bc:var(--violet)"></span>sugerido</span> se han añadido en la revisión.</p>
+      <p>Principales túneles y obras subterráneas en construcción (o en tramitación avanzada) en España. Lista curada a partir de fuentes públicas y revisada cada lunes; cada ficha enlaza a su fuente.</p>
     </div>
     <div id="proyectosWrap"></div>
   </section>
@@ -264,7 +263,7 @@
   </section>
 
   <div class="footer wrap" style="padding-left:0;padding-right:0">
-    <p>Licitaciones extraídas automáticamente del BOE Sección V·A cada lunes a las 10:00 (hora de Madrid) mediante GitHub Actions. Proyectos y noticias son una selección curada a partir de fuentes públicas.</p>
+    <p>Licitaciones extraídas automáticamente del BOE Sección V·A cada lunes a las 10:00 (hora de Madrid) mediante GitHub Actions. Proyectos en curso y noticias se revisan cada lunes a partir de fuentes públicas.</p>
     <p><a href="https://contrataciondelestado.es/wps/portal/licRecientes" target="_blank" rel="noopener">Licitaciones recientes (PLACSP)</a> &middot; <a href="https://www.boe.es/buscar/anuncios_contratacion.php" target="_blank" rel="noopener">Buscador BOE</a> &middot; <a href="https://github.com/mdelafuentemata/licitaciones-tuneles" target="_blank" rel="noopener">Repositorio</a></p>
   </div>
 
@@ -310,7 +309,6 @@ function proyectoCard(p){
   return `<div class="card" style="--sc:${e.color}">
     <div class="badges">
       <span class="badge" style="--bc:${e.color}"><span class="bdot"></span>${e.label}</span>
-      ${p.origen==='añadido'?'<span class="badge sug"><span class="bdot" style="--bc:var(--violet)"></span>sugerido</span>':''}
     </div>
     <div class="title">${esc(p.nombre)}</div>
     <div class="meta">${metas.join('')}</div>
