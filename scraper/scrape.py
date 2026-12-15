@@ -48,6 +48,23 @@ KEYWORDS = [
     "trinchera cubierta",
 ]
 
+# Palabras clave sacadas de los TÍTULOS de los grandes proyectos de túnel en
+# curso (topónimos y nombres distintivos). Muchos contratos de ferrocarril y
+# carretera se titulan por el tramo/línea y no mencionan "túnel" en el título,
+# aunque lleven túneles dentro: estos términos permiten pescar también esos
+# anuncios y luego confirmarlos leyendo el cuerpo (palabra clave o CPV de túnel).
+# Se usan tokens poco ambiguos; se evitan nombres de ciudad genéricos.
+PROJECT_KEYWORDS = [
+    "pajares", "padornelo", "villabona", "rante", "taboadela",
+    "langosteira", "sagrera", "montcada", "gaintxurizketa",
+    "erjos", "lamiako", "subfluvial", "monrepos", "vallvidrera",
+    "valdebebas", "nuevo norte", "castellana norte",
+    "pino montano", "guadalmedina", "hospital civil",
+    "usansolo", "galdakao", "bobadilla", "algeciras",
+    "santa cruz de mudela", "andujar", "aguayo", "conso II",
+]
+
+
 # Palabras que indican obra civil de túnel propiamente
 TUNNEL_WORK_HINTS = [
     "tunel", "galeria", "subterraneo", "emboquille",
@@ -278,6 +295,12 @@ def has_keyword(text: str) -> bool:
     return any(kw in norm for kw in KEYWORDS)
 
 
+def has_project_keyword(text: str) -> bool:
+    """¿El texto (normalizado) menciona un proyecto de túnel conocido?"""
+    norm = strip_accents(text)
+    return any(strip_accents(kw) in norm for kw in PROJECT_KEYWORDS)
+
+
 def has_exclusion(text: str) -> bool:
     """¿El texto contiene términos que excluyen la licitación?"""
     norm = strip_accents(text)
@@ -460,10 +483,13 @@ def main():
         anuncios = list_anuncios_for_date(d)
         print(f"   {len(anuncios)} anuncios en V·A")
         for a in anuncios:
-            # Filtro rápido por título antes de descargar el detalle
-            if not has_keyword(a["titulo"]):
-                # Si el título no menciona túnel, igualmente puede tener CPV específico.
-                # Pero por economía de red descartamos aquí.
+            # Prefiltro por título antes de descargar el detalle. Descargamos el
+            # detalle si el título menciona un túnel O un proyecto conocido
+            # (topónimo/nombre de la lista): muchos contratos se titulan por el
+            # tramo o la línea y llevan "túnel" solo en el cuerpo del anuncio.
+            # La confirmación final la hace classify() leyendo el cuerpo completo
+            # (palabra clave o CPV de túnel), así que la precisión se mantiene.
+            if not has_keyword(a["titulo"]) and not has_project_keyword(a["titulo"]):
                 continue
             detail = parse_anuncio_detail(a["id"])
             if not detail:

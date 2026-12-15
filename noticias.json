@@ -1,0 +1,117 @@
+{
+  "lastUpdate": "2026-12-15",
+  "noticias": [
+    {
+      "titulo": "El nuevo Topo de San Sebastián entra en servicio: 4,2 km de túnel y tres estaciones soterradas",
+      "fuente": "Vozpópuli",
+      "fecha": "2026-11-21",
+      "proyecto": "Túnel pasante del Topo (Donostia)",
+      "resumen": "Euskotren estrena la pasante soterrada de Donostia, con una estación a 40 m de profundidad, tras nueve años de obras.",
+      "url": "https://www.vozpopuli.com/indux/en-1954-el-ayuntamiento-de-san-sebastian-prohibio-al-topo-cruzar-el-centro-por-sus-calles-72-anos-despues-vuelve-por-un-tunel-de-42-kilometros-con-una-estacion-a-40-metros-bajo-tierra.html"
+    },
+    {
+      "titulo": "Madrid termina la excavación del túnel del soterramiento de la A-5",
+      "fuente": "Madrid Informa",
+      "fecha": "2026-05-31",
+      "proyecto": "Soterramiento de la A-5",
+      "resumen": "Finaliza la excavación del túnel de la A-5; la apertura al tráfico se mantiene para finales de 2026, pendiente de instalaciones y conexión con la M-30.",
+      "url": "https://madridinforma.eldiario.es/?p=57563"
+    },
+    {
+      "titulo": "Una segunda tuneladora perforará Barcelona: el túnel de la L8 entre plaza España y Gràcia",
+      "fuente": "Ara",
+      "fecha": "2026-09-28",
+      "proyecto": "Línea 8 de FGC (Barcelona)",
+      "resumen": "La tuneladora de la L8 de FGC, de unos 4 km, arranca el grueso de la excavación para terminar hacia 2028.",
+      "url": "https://es.ara.cat/sociedad/movilidad/segunda-tuneladora-perforara-barcelona-partir-octubre_1_5863278.html"
+    },
+    {
+      "titulo": "La Comunidad de Madrid culmina la conexión subterránea Comillas–Palos de la Frontera de la L11",
+      "fuente": "CRTM",
+      "fecha": "2026-09-04",
+      "proyecto": "Metro de Madrid · Línea 11",
+      "resumen": "La tuneladora Mayrit completa 2.732 m en 147 días dentro de la ampliación de la L11, la mayor de la legislatura.",
+      "url": "https://crtm.es/comunicacion/sala-de-prensa/noticias/noticias/04092026-la-comunidad-de-madrid-culmina-la-conexion-subterranea-entre-comillas-y-la-futura-estacion-de-palos-de-la-frontera-de-la-ampliacion-de-la-l11-de-metro/?lang=es"
+    },
+    {
+      "titulo": "El tren al Puerto Exterior de A Coruña: 6,7 km con el 80% en túnel y servicio previsto en 2027",
+      "fuente": "El Español (Quincemil)",
+      "fecha": "2026-06-06",
+      "proyecto": "Acceso ferroviario al Puerto Exterior de A Coruña",
+      "resumen": "El nuevo acceso ferroviario a Punta Langosteira avanza en paralelo a la terminal, con el túnel principal de 3.739 m ya calado.",
+      "url": "https://www.elespanol.com/quincemil/opinion/20260606/ferrocarril-conecta-puerto-exterior-coruna-futuro-galicia/1003744275617_12.html"
+    },
+    {
+      "titulo": "Una caverna en Galicia será la mayor 'batería' de Europa: Conso II, 1.800 MW",
+      "fuente": "Xataka",
+      "fecha": "2026-05-01",
+      "proyecto": "Central reversible Conso II",
+      "resumen": "Iberdrola proyecta en Vilariño de Conso (Ourense) una central de bombeo reversible en caverna de 1.800 MW, sin nuevos embalses.",
+      "url": "https://www.xataka.com/energia/caverna-galicia-sera-nuevo-almacen-energia-macroproyecto-1-800-mw-necesidad-construir-nuevos-embalses"
+    },
+    {
+      "titulo": "La UE impulsa Aguayo II con 180 millones para almacenamiento eléctrico",
+      "fuente": "Híbridos y Eléctricos",
+      "fecha": "2026-01-31",
+      "proyecto": "Central reversible Aguayo II",
+      "resumen": "La ampliación subterránea de bombeo de Repsol en Cantabria recibe el mayor cheque del paquete energético europeo; puesta en marcha hacia 2030.",
+      "url": "https://www.hibridosyelectricos.com/energia/900000000-inversion-2000-gwh-ano-mas-800000-hogares-abastecidos-repsol-acelera-su-gran-proyecto-en-cantabria_84903_102.html"
+    },
+    {
+      "titulo": "Las obras del subfluvial de Lamiako arrancan en 2026 con 543 millones",
+      "fuente": "Diputación Foral de Bizkaia",
+      "fecha": "2025-07-17",
+      "proyecto": "Subfluvial de Lamiako",
+      "resumen": "El túnel bajo la ría unirá Leioa y Portugalete en cuatro minutos; comienza con el vaciado de Artatza en el primer semestre de 2026.",
+      "url": "https://www.bizkaia.eus/es/web/comunicacion/noticias/-/news/detailView/26987"
+    },
+    {
+      "titulo": "72 millones para modernizar la Bobadilla–Algeciras, con ampliación de 21 túneles",
+      "fuente": "El Español",
+      "fecha": "2026-05-19",
+      "proyecto": "Túneles Bobadilla–Algeciras",
+      "resumen": "Nuevos contratos de ADIF para electrificar y adaptar el gálibo de la línea, clave para la autopista ferroviaria Algeciras–Zaragoza.",
+      "url": "https://www.elespanol.com/malaga/20260519/gran-corredor-ferroviario-sur-da-paso-decisivo-millones-modernizar-linea-bobadilla-algeciras/1003744251554_0.html"
+    },
+    {
+      "titulo": "Transportes adjudica la adaptación de 13 túneles entre Santa Cruz de Mudela, Jaén y Córdoba",
+      "fuente": "Vozpópuli",
+      "fecha": "2025",
+      "proyecto": "Túneles Santa Cruz de Mudela–Córdoba",
+      "resumen": "Contrato de 26,55 M€ para ampliar la sección de 13 túneles (el de Andújar, 1.024 m) de la línea Alcázar de San Juan–Cádiz.",
+      "url": "https://www.vozpopuli.com/economia/transporte/transportes-adjudica-por-265-millones-de-euros-las-obras-para-adaptar-13-tuneles-de-ciudad-real-jaen-y-cordoba-sg.html"
+    },
+    {
+      "titulo": "La Junta formaliza con Sando el último tramo del Metro de Málaga al Hospital Civil por 48,2 millones",
+      "fuente": "El Español",
+      "fecha": "2026-05-19",
+      "proyecto": "Metro de Málaga · Línea 2",
+      "resumen": "El tramo Eugenio Gross–Hospital Civil se ejecutará con muros pantalla y losa de cubrición (cut & cover).",
+      "url": "https://www.elespanol.com/malaga/malaga-ciudad/20260519/junta-formaliza-sando-contrato-ultimo-tramo-metro-malaga-civil-millones/1003744250835_0.html"
+    },
+    {
+      "titulo": "Arrancan las obras del segundo subtramo del tramo norte de la L3 del Metro de Sevilla",
+      "fuente": "elDiario.es",
+      "fecha": "2026",
+      "proyecto": "Metro de Sevilla · Línea 3",
+      "resumen": "El tramo norte (1.301 M€, 50% del Estado) avanza por subtramos en Pino Montano con ejecución entre pantallas.",
+      "url": "https://www.eldiario.es/sevilla/arrancan-obras-segundo-tramo-subterraneo-metro-pino-montano-prolongaran-tres-anos_1_11681228.html"
+    },
+    {
+      "titulo": "Concluye en Erjos la excavación del mayor túnel de Canarias",
+      "fuente": "Diario de Avisos",
+      "fecha": "2024-11",
+      "proyecto": "Túnel de Erjos",
+      "resumen": "Finaliza la excavación del doble túnel de Erjos, pieza central del cierre del Anillo Insular de Tenerife.",
+      "url": "https://diariodeavisos.elespanol.com/2024/11/concluye-en-erjos-la-excavacion-del-mayor-tunel-de-canarias/"
+    },
+    {
+      "titulo": "Calado final del túnel de Rante en la variante exterior de Ourense",
+      "fuente": "Tunnelbuilder",
+      "fecha": "2024-11-11",
+      "proyecto": "Túnel de Rante",
+      "resumen": "Se completa la excavación del túnel de Rante (3.410 m) en la nueva ruta Taboadela–Seixalbo de la LAV.",
+      "url": "https://tunnelbuilder.com/News/Final-breakthrough-for-the-Rante-tunnel-on-the-Ourense-LAV-bypass.aspx"
+    }
+  ]
+}
