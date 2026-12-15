@@ -198,7 +198,7 @@
       <a class="menu-card" href="#licitaciones" style="--mc:var(--licitaciones)">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
         <h2>Licitaciones</h2>
-        <p>Anuncios de contratación de túneles (obra civil e ingeniería) extraídos del BOE y la PLACSP, clasificados y actualizados automáticamente cada lunes.</p>
+        <p>Licitaciones de túneles (obra civil e ingeniería) de la Plataforma de Contratación, las plataformas autonómicas y el BOE, actualizadas automáticamente cada lunes.</p>
         <div class="foot"><span>Ver licitaciones →</span><span class="cnt" id="cntLicitaciones">—</span></div>
       </a>
       <a class="menu-card" href="#noticias" style="--mc:var(--noticias)">
@@ -223,7 +223,7 @@
   <section class="view" id="view-licitaciones">
     <div class="view-head">
       <h1>Licitaciones de túneles</h1>
-      <p>Obra civil de la galería e ingeniería asociada. Datos de la PLACSP y del BOE Sección V·A. Clasificadas en cuatro apartados; se ocultan las cerradas hace más de 365 días.</p>
+      <p>Obra civil de túneles y obra subterránea, e ingeniería asociada. Fuentes: Plataforma de Contratación del Sector Público (incluidas las plataformas autonómicas agregadas) y BOE Sección V·A. Clasificadas en cuatro apartados; se ocultan las cerradas hace más de 365 días.</p>
       <div class="upd"><span><b>Última actualización:</b> <span id="lastUpd">—</span></span><span class="dot-sep"></span><a class="src" href="https://github.com/mdelafuentemata/licitaciones-tuneles" target="_blank" rel="noopener">Código y datos en GitHub</a></div>
     </div>
 
@@ -250,7 +250,7 @@
     <div class="section" id="sec-ing-open"><div class="section-head"><span class="marker" style="background:var(--noticias)"></span><h2>Ingeniería en plazo</h2><span class="count" id="cnt-ing-open">0</span></div><p class="section-intro">Servicios técnicos con el plazo abierto: redacción de proyectos, dirección facultativa, asistencia técnica, control y vigilancia.</p><div id="list-ing-open"></div></div>
     <div class="section" id="sec-obra-closed"><div class="section-head"><span class="marker" style="background:var(--blue);opacity:.45"></span><h2>Obra cerrada</h2><span class="count" id="cnt-obra-closed">0</span></div><p class="section-intro">Obra civil con el plazo ya vencido o adjudicada. Referencias de obra tipo. Se ocultan las cerradas hace más de 365 días.</p><div id="list-obra-closed"></div></div>
     <div class="section" id="sec-ing-closed"><div class="section-head"><span class="marker" style="background:var(--noticias);opacity:.45"></span><h2>Ingeniería cerrada</h2><span class="count" id="cnt-ing-closed">0</span></div><p class="section-intro">Servicios de ingeniería con el plazo ya vencido o adjudicados. Se ocultan los cerrados hace más de 365 días.</p><div id="list-ing-closed"></div></div>
-    <div class="section review" id="sec-review"><div class="section-head"><span class="marker" style="background:var(--violet)"></span><h2>Para revisión manual</h2><span class="count" id="cnt-review">0</span></div><p class="review-note">Casos en los que el scraper duda — el objeto menciona túnel pero el CPV es atípico, así que no entra con seguridad en obra ni en ingeniería. Revísalos y decide.</p><div id="list-review"></div></div>
+    <div class="section review" id="sec-review"><div class="section-head"><span class="marker" style="background:var(--violet)"></span><h2>Para revisión manual</h2><span class="count" id="cnt-review">0</span></div><p class="review-note">Licitaciones que coinciden con un proyecto en curso (por su nombre o tramo) pero cuyo objeto no menciona túneles. Revisa si incluyen obra subterránea.</p><div id="list-review"></div></div>
   </section>
 
   <!-- NOTICIAS -->
@@ -263,7 +263,7 @@
   </section>
 
   <div class="footer wrap" style="padding-left:0;padding-right:0">
-    <p>Licitaciones extraídas automáticamente del BOE Sección V·A cada lunes a las 10:00 (hora de Madrid) mediante GitHub Actions. Proyectos en curso y noticias se revisan cada lunes a partir de fuentes públicas.</p>
+    <p>Licitaciones extraídas automáticamente cada lunes de la Plataforma de Contratación del Sector Público (datos abiertos) y del BOE Sección V·A mediante GitHub Actions. Proyectos en curso y noticias se revisan cada lunes a partir de fuentes públicas.</p>
     <p><a href="https://contrataciondelestado.es/wps/portal/licRecientes" target="_blank" rel="noopener">Licitaciones recientes (PLACSP)</a> &middot; <a href="https://www.boe.es/buscar/anuncios_contratacion.php" target="_blank" rel="noopener">Buscador BOE</a> &middot; <a href="https://github.com/mdelafuentemata/licitaciones-tuneles" target="_blank" rel="noopener">Repositorio</a></p>
   </div>
 
@@ -349,7 +349,16 @@ function renderNoticias(data){
 }
 
 /* ===================== LICITACIONES ===================== */
-function statusOf(it){ if(it.awarded) return 'awarded'; if(!it.deadline) return 'closed'; const diff=(new Date(it.deadline)-today)/DAY; if(diff<0) return 'closed'; if(diff<=7) return 'soon'; return 'open'; }
+function statusOf(it){
+  if(it.awarded) return 'awarded';
+  if(it.cerrada) return 'closed';
+  if(!it.deadline){
+    // Publicada en la PLACSP sin fecha límite estructurada: en plazo si es reciente
+    if(it.estado==='PUB'&&it.published){ const age=(today-new Date(it.published))/DAY; return age<=45?'open':'closed'; }
+    return 'closed';
+  }
+  const diff=(new Date(it.deadline)-today)/DAY; if(diff<0) return 'closed'; if(diff<=7) return 'soon'; return 'open';
+}
 function isOpen(it){ const s=statusOf(it); return s==='open'||s==='soon'; }
 function daysUntil(it){ return it.deadline?Math.ceil((new Date(it.deadline)-today)/DAY):null; }
 function daysClosed(it){ if(!it.deadline) return null; const d=Math.floor((today-new Date(it.deadline))/DAY); return d>0?d:0; }
@@ -362,12 +371,12 @@ function licCard(it){
   const tl=it.type==='obra'?'Obra':it.type==='ingenieria'?'Ingeniería':'Por clasificar';
   const tc=it.type==='obra'?'var(--blue)':it.type==='ingenieria'?'var(--noticias)':'var(--violet)';
   return `<div class="card" style="--sc:${sc}">
-    <div class="badges">${statusBadge(it)}<span class="badge" style="--bc:${tc}"><span class="bdot"></span>${tl}</span><span class="badge soft">${esc(it.org||'—')}</span></div>
+    <div class="badges">${statusBadge(it)}<span class="badge" style="--bc:${tc}"><span class="bdot"></span>${tl}</span><span class="badge soft">${esc(it.org||'—')}</span>${it.proyecto?`<span class="badge soft" title="Proyecto en curso relacionado">↳ ${esc(it.proyecto)}</span>`:''}</div>
     <div class="title">${esc(it.title||'')}</div>
-    <div class="meta"><span><b>Plazo:</b> ${esc(it.deadlineText||'—')}</span><span><b>Importe:</b> ${fmtEur(it.importe)}</span><span><b>Ubicación:</b> ${esc(it.location||'—')}</span><span><b>Expediente:</b> ${esc(it.expediente||'—')}</span></div>
-    ${it.obj?`<div class="desc">${esc(it.obj)}</div>`:''}
-    <div class="meta"><span><b>CPV:</b> ${esc(it.cpv||'—')}</span></div>
-    <div class="links">${it.boeUrl?`<a href="${esc(it.boeUrl)}" target="_blank" rel="noopener">Anuncio BOE</a>`:''}${it.placspUrl?`<a href="${esc(it.placspUrl)}" target="_blank" rel="noopener">Detalle PLACSP</a>`:''}</div>
+    <div class="meta"><span><b>Plazo:</b> ${esc(it.deadlineText||'—')}</span><span><b>Importe:</b> ${fmtEur(it.importe)}</span>${it.duracion?`<span><b>Duración:</b> ${esc(it.duracion)}</span>`:''}<span><b>Ubicación:</b> ${esc(it.location||'—')}</span><span><b>Expediente:</b> ${esc(it.expediente||'—')}</span></div>
+    ${it.obj&&it.obj!==it.title?`<div class="desc">${esc(it.obj)}</div>`:''}
+    <div class="meta"><span><b>CPV:</b> ${esc(it.cpv||'—')}</span>${it.proc?`<span><b>Procedimiento:</b> ${esc(it.proc)}</span>`:''}<span><b>Fuente:</b> ${esc(it.fuente||'BOE')}</span></div>
+    <div class="links">${it.placspUrl?`<a href="${esc(it.placspUrl)}" target="_blank" rel="noopener">Ver en la plataforma de contratación ↗</a>`:''}${it.boeUrl?`<a href="${esc(it.boeUrl)}" target="_blank" rel="noopener">Anuncio BOE ↗</a>`:''}</div>
   </div>`;
 }
 let DATA=[];

@@ -7,6 +7,13 @@ on:
     - cron: '0 8 * * 1'   # Lunes a las 10:00 Madrid en horario de verano (CEST)
     - cron: '0 9 * * 1'   # Lunes a las 10:00 Madrid en horario de invierno (CET)
   workflow_dispatch:       # Permite ejecutar manualmente desde la pestaña Actions
+    inputs:
+      placsp_dias:
+        description: "Días de la PLACSP que se recorren (por defecto 10)"
+        default: "10"
+      placsp_meses_zip:
+        description: "Carga inicial desde ZIP mensuales de la PLACSP: nº de meses (0 = no)"
+        default: "0"
 
 permissions:
   contents: write          # Necesario para hacer push del data.json actualizado
@@ -26,6 +33,7 @@ env:
 jobs:
   scrape:
     runs-on: ubuntu-latest
+    timeout-minutes: 300
     steps:
       - name: Checkout repo
         uses: actions/checkout@v5
@@ -38,7 +46,10 @@ jobs:
       - name: Install dependencies
         run: pip install -r scraper/requirements.txt
 
-      - name: Run scraper
+      - name: Run scraper (PLACSP + BOE)
+        env:
+          PLACSP_DAYS: ${{ inputs.placsp_dias }}
+          PLACSP_ZIP_MONTHS: ${{ inputs.placsp_meses_zip }}
         run: python scraper/scrape.py
 
       - name: Commit changes
@@ -49,7 +60,8 @@ jobs:
           if git diff --cached --quiet; then
             echo "Sin cambios en data.json"
           else
-            git commit -m "Actualización semanal del BOE - $(date -u +'%Y-%m-%d')"
+            git commit -m "Actualización de licitaciones (PLACSP + BOE) - $(date -u +'%Y-%m-%d')"
+            git pull --rebase origin main
             git push
           fi
 

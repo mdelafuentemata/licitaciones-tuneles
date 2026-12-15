@@ -1,23 +1,53 @@
 #!/usr/bin/env python3
 """
-Scraper semanal del BOE para licitaciones de túneles (obra civil + ingeniería).
+Scraper de licitaciones de túneles (obra civil + ingeniería) en España.
 
-Estrategia: doble barrido
-1. Léxico amplio: cualquier anuncio con palabras clave de túnel en el título/objeto.
-2. CPV: cualquier anuncio con CPV específico de túnel u obra paraguas + palabra clave.
+Fuentes
+-------
+1. PLACSP — datos abiertos de la Plataforma de Contratación del Sector Público
+   (fuente principal). Dos feeds ATOM/CODICE que se actualizan a diario:
+     · perfiles del contratante alojados en la Plataforma (Estado, ADIF,
+       ayuntamientos, muchas CCAA…)
+     · plataformas agregadas (Cataluña, Madrid, País Vasco, Andalucía, Galicia…)
+   Cada anuncio trae estado (PUB/EV/ADJ/RES/ANUL), tipo de contrato, CPV,
+   plazo e importe estructurados.
+2. BOE — Sección V·A (fuente complementaria).
 
-Une, deduplica por expediente, aplica exclusiones (edificación, instalaciones electromecánicas),
-clasifica en obra / ingeniería / revisar manual, y actualiza data.json en la raíz del repo.
+Clasificación (común a ambas fuentes)
+-------------------------------------
+  · Se descartan suministros, mantenimiento, limpieza, etc. (tipo de contrato
+    o CPV) y las instalaciones electromecánicas (exclusiones del título).
+  · OBRA       = contrato de obras con término de túnel en el objeto o CPV de túnel.
+  · INGENIERÍA = contrato de servicios de ingeniería (CPV 71…) con término de
+                 túnel en el objeto o CPV de túnel.
+  · REVISAR    = obra/ingeniería cuyo objeto no menciona túnel pero coincide con
+                 una palabra clave de un proyecto en curso (proyectos.json).
+  Los términos de túnel se comparan por palabras completas, con exclusiones
+  explícitas ("túnel de lavado", "galería de tiro", "soterramiento de línea
+  eléctrica"…).
 
-Ejecutado por GitHub Actions cada lunes 10:00 hora Madrid.
+Variables de entorno
+--------------------
+  PLACSP_DAYS         días hacia atrás que se recorren en los feeds (def. 10)
+  PLACSP_ZIP_MONTHS   si > 0, carga inicial desde los ZIP mensuales de los
+                      últimos N meses (para recuperar lo que siga en plazo)
+  PLACSP_MAX_PAGES    tope de páginas por feed (def. 400)
+  BOE_DAYS            días del BOE que se revisan (def. 8)
+  SOURCES             "boe,placsp" (def.)
+  DRY_RUN             si "1", no escribe data.json (solo informa)
+
+Ejecutado por GitHub Actions cada lunes (ver .github/workflows/scrape.yml).
 """
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
+import tempfile
 import time
 import unicodedata
+import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -30,120 +60,92 @@ import requests
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_JSON = REPO_ROOT / "data.json"
-
-BOE_USER_AGENT = "tunnel-tenders-bot/1.0 (+https://github.com/)"
-REQUEST_TIMEOUT = 30
-SLEEP_BETWEEN_REQS = 0.3   # cortesía con el BOE
-
-# Palabras clave en el objeto del anuncio
-KEYWORDS = [
-    "tunel", "tuneles",
-    "galeria", "galerias",
-    "subterraneo", "subterranea", "subterraneos", "subterraneas",
-    "emboquille", "emboquilles",
-    "caverna", "cavernas",
-    "falso tunel",
-    "boca de mina",
-    "perforacion horizontal",
-    "trinchera cubierta",
-]
-
-# Palabras clave de los grandes proyectos de túnel en curso (topónimos y
-# nombres distintivos). Muchos contratos de ferrocarril y carretera se titulan
-# por el tramo/línea y no mencionan "túnel" en el título, aunque lleven túneles
-# dentro: estos términos permiten pescar también esos anuncios y luego
-# confirmarlos leyendo el cuerpo (palabra clave o CPV de túnel).
-#
-# Se leen del campo "keywords" de cada proyecto en proyectos.json, que se
-# revisa cada lunes ANTES de este scraper: así las palabras clave siempre
-# corresponden a la lista de proyectos vigente. La lista fija de abajo es solo
-# un respaldo por si proyectos.json falta o no se puede leer.
 PROYECTOS_JSON = REPO_ROOT / "proyectos.json"
-PROJECT_KEYWORDS_FALLBACK = [
-    "pajares", "padornelo", "villabona", "rante", "langosteira", "sagrera",
-    "erjos", "lamiako", "subfluvial", "monrepos", "vallvidrera", "valdebebas",
-    "pino montano", "hospital civil", "usansolo", "galdakao", "bobadilla",
-    "santa cruz de mudela", "aguayo", "conso ii",
-]
 
+USER_AGENT = "tunnel-tenders-bot/2.0 (+https://github.com/mdelafuentemata/licitaciones-tuneles)"
+SLEEP_BOE = 0.3
 
-def load_project_keywords() -> list[str]:
-    """Palabras clave de proyectos desde proyectos.json (o el respaldo fijo)."""
-    try:
-        data = json.loads(PROYECTOS_JSON.read_text(encoding="utf-8"))
-        kws = {
-            kw.strip().lower()
-            for cat in data.get("categorias", [])
-            for p in cat.get("proyectos", [])
-            for kw in p.get("keywords", [])
-            if kw and len(kw.strip()) >= 4
-        }
-        if kws:
-            return sorted(kws)
-    except Exception as e:
-        print(f"  ! No se pudieron leer keywords de proyectos.json: {e}", file=sys.stderr)
-    return PROJECT_KEYWORDS_FALLBACK
+PLACSP_DAYS = int(os.environ.get("PLACSP_DAYS") or 10)
+PLACSP_ZIP_MONTHS = int(os.environ.get("PLACSP_ZIP_MONTHS") or 0)
+PLACSP_MAX_PAGES = int(os.environ.get("PLACSP_MAX_PAGES") or 400)
+BOE_DAYS = int(os.environ.get("BOE_DAYS") or 8)
+SOURCES = {s.strip() for s in (os.environ.get("SOURCES") or "boe,placsp").split(",")}
+DRY_RUN = os.environ.get("DRY_RUN") == "1"
 
-
-PROJECT_KEYWORDS = load_project_keywords()
-
-
-# Palabras que indican obra civil de túnel propiamente
-TUNNEL_WORK_HINTS = [
-    "tunel", "galeria", "subterraneo", "emboquille",
-    "revestimiento", "sostenimiento", "tratamiento tunel",
-    "rehabilitacion tunel", "reparacion tunel",
-]
-
-# CPV específicos de túnel (obra)
-CPV_OBRA_SPECIFIC = {
-    "45221240", "45221241", "45221242", "45221243",
-    "45221245", "45221246", "45221247", "45221248",
-    "45221250", "45252124", "45262650",
-}
-# CPV paraguas de obra (necesitan refuerzo léxico)
-CPV_OBRA_UMBRELLA = {"45000000", "45200000", "45220000", "45223000"}
-CPV_OBRA = CPV_OBRA_SPECIFIC | CPV_OBRA_UMBRELLA
-
-# CPV de ingeniería (servicios)
-CPV_INGENIERIA = {
-    "71242000", "71247000", "71300000", "71311000", "71322000", "71520000",
+PLACSP_BASE = "https://contrataciondelsectorpublico.gob.es/sindicacion"
+PLACSP_FEEDS = {
+    "perfiles": {
+        "atom": f"{PLACSP_BASE}/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+        "zip": f"{PLACSP_BASE}/sindicacion_643/licitacionesPerfilesContratanteCompleto3_{{ym}}.zip",
+    },
+    "agregadas": {
+        "atom": f"{PLACSP_BASE}/sindicacion_1044/PlataformasAgregadasSinMenores.atom",
+        "zip": f"{PLACSP_BASE}/sindicacion_1044/PlataformasAgregadasSinMenores_{{ym}}.zip",
+    },
 }
 
-# Términos que indican que debemos EXCLUIR el anuncio
-EXCLUSIONS = [
-    "senalizacion", "balizamiento", "iluminacion", "luminarias",
-    "cctv", "megafonia", "telecomunicaciones",
-    "tren tierra", "tren-tierra",
-    "proteccion al tren",
-    "edificio anejo", "edificios anejos", "edificios exteriores",
-    "edificio taller",
-    "centro de mantenimiento", "centros de mantenimiento",
-    "responsable de seguridad",
-    "vigilancia presencial",
-    "suministro de luminarias", "suministro y sustitucion",
-    "deteccion de incendios",
-    "sai", "alimentacion ininterrumpida",
-    "fibra optica",
-    "red contraincendios", "contraincendios",
-    "ventilacion electromecanica",
-]
-
-# Mapeo de organismos a "orgGroup" para el frontend
-ORG_GROUP_MAP = {
-    "adif": "adif",
-    "adif alta velocidad": "adif",
-    "adif-alta velocidad": "adif",
-    "direccion general de carreteras": "dgc",
-    "confederacion hidrografica": "chs",
+# CPV específicos de túnel / obra subterránea
+TUNNEL_CPV = {
+    "45221200": "Obras de túneles, pozos y pasos subterráneos",
+    "45221240": "Construcción de túneles",
+    "45221241": "Túneles de carretera",
+    "45221242": "Túneles de ferrocarril",
+    "45221243": "Túneles peatonales",
+    "45221244": "Túneles para canales",
+    "45221245": "Túneles subfluviales",
+    "45221246": "Túneles submarinos",
+    "45221247": "Trabajos de construcción de túneles",
+    "45221248": "Revestimientos de túneles",
+    "45221250": "Obra subterránea (excepto túneles y pozos)",
 }
 
-# Códigos de sección del BOE que nos interesan (V. Anuncios).
-# OJO: el atributo real del nodo <seccion> en el XML del BOE es "codigo",
-# NO "num", y su valor es alfanumérico ("5A" = Contratación del Sector
-# Público, "5B" = Otros anuncios oficiales), no el entero "5".
-# Ver: https://www.boe.es/datosabiertos/documentos/APIsumarioBOE.pdf
-SECCION_CODIGOS_ANUNCIOS = {"5A"}  # solo Contratación del Sector Público
+# Términos de túnel en el objeto (texto normalizado: minúsculas, sin tildes,
+# signos sustituidos por espacios). Se comparan por palabra completa.
+TUNNEL_RE = re.compile("|".join([
+    r"\btunel\w*",                       # túnel, túneles, tuneladora, tunela (eu)…
+    r"\bmicrotunel\w*",
+    r"\bemboquille\w*",
+    r"\bcaverna\w*",
+    r"\bsoterra(miento|mientos|ment|ments)\b",
+    r"\bgaleri(a|as|es) (de )?(servicio|servicios|visitable|visitables|evacuacion|emergencia|drenaje|acceso|seguridad|ataque|conduccion|cables|instalaciones|subterranea|subterranees|subterraneas|inspeccion)\b",
+    r"\bpozos? de (ataque|ventilacion|emergencia|extraccion)\b",
+    r"\bhinca de tub\w*",
+    r"\bobras? subterrane\w*",
+    r"\btrinchera cubierta\b",
+]))
+
+# Usos de esas palabras que NO son túneles de obra civil
+NOT_TUNNEL_RE = re.compile("|".join([
+    r"\btunel\w* (de |del |para |d )?(lavado|lavavajillas|cavitacion|viento|arrastre|secado|congelacion|frio|pintura|enfriamiento|horno|termorretractil|vapor|plasma|aerodinamico|hidrodinamico|rentat)\w*",
+    r"\blavado\w*( \w+){0,3} tunel\w*",
+    r"\bgaleria\w* de (tiro|arte|exposicion\w*|experimentacion)\b",
+    r"\bsoterra\w*( \w+){0,4} (linea|lineas|linia|linies|electric\w*|tension|tensio|baja|media|cableado|contenedor\w*|contenidor\w*|residuos|residus|telecomunicacion\w*|telefonic\w*|alumbrado)\b",
+    r"\bcontenedores? soterrad\w*",
+]))
+
+# Ámbito excluido (instalaciones, suministros, servicios no técnicos)
+EXCLUSION_RE = re.compile(r"\b(" + "|".join([
+    r"senalizacion", r"balizamiento", r"iluminacion", r"alumbrado", r"luminarias",
+    r"cctv", r"megafonia", r"telecomunicaciones", r"fibra optica",
+    r"proteccion contra incendios", r"contraincendios", r"deteccion de incendios",
+    r"ventilacion electromecanica", r"alimentacion ininterrumpida", r"sai",
+    r"catenaria", r"subestacion\w*", r"instalaciones de proteccion\w*",
+    r"suministro\w*", r"limpieza", r"vigilancia presencial", r"responsable de seguridad",
+    r"explotacion y mantenimiento", r"mantenimiento de las instalaciones",
+    r"tren tierra", r"proteccion al tren",
+    r"lineas? electric\w*", r"(baja|media|alta) tension", r"avifauna",
+    r"pci", r"acometida\w*",
+]) + r")\b")
+
+PROC_CODES = {
+    "1": "Abierto", "2": "Restringido", "3": "Negociado sin publicidad",
+    "4": "Negociado con publicidad", "5": "Diálogo competitivo",
+    "6": "Contrato menor", "7": "Derivado de acuerdo marco", "8": "Concurso de proyectos",
+    "9": "Abierto simplificado", "10": "Asociación para la innovación",
+    "11": "Derivado de asociación para la innovación", "12": "Basado en sistema dinámico",
+    "13": "Licitación con negociación", "100": "Normas internas", "999": "Otros",
+}
+MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 
 
 # =====================================================================
@@ -151,334 +153,507 @@ SECCION_CODIGOS_ANUNCIOS = {"5A"}  # solo Contratación del Sector Público
 # =====================================================================
 
 def strip_accents(text: str) -> str:
-    """Quita tildes/diéresis para hacer match case- y accent-insensitive."""
     nfkd = unicodedata.normalize("NFKD", text or "")
     return "".join(c for c in nfkd if not unicodedata.combining(c)).lower()
 
 
-def fetch(url: str, accept: str = "application/xml") -> str:
-    """GET con headers educados; devuelve texto o lanza."""
-    r = requests.get(
-        url,
-        headers={"User-Agent": BOE_USER_AGENT, "Accept": accept},
-        timeout=REQUEST_TIMEOUT,
-    )
-    r.raise_for_status()
-    time.sleep(SLEEP_BETWEEN_REQS)
-    return r.text
+def norm(text: str) -> str:
+    """Minúsculas, sin tildes, signos -> espacios, con espacios en los extremos."""
+    return " " + re.sub(r"[^a-z0-9]+", " ", strip_accents(text)).strip() + " "
 
 
-def parse_xml(text: str) -> ET.Element:
-    """Parsea XML del BOE, tolerando errores menores."""
-    text = text.strip()
-    if not text:
-        raise ValueError("XML vacío")
-    return ET.fromstring(text)
+def http_get(url: str, stream: bool = False, accept: str = "*/*") -> requests.Response:
+    """GET con reintentos (la PLACSP corta conexiones de forma intermitente)."""
+    last = None
+    for attempt in range(6):
+        try:
+            r = requests.get(url, headers={"User-Agent": USER_AGENT, "Accept": accept},
+                             timeout=(30, 300), stream=stream)
+            r.raise_for_status()
+            return r
+        except Exception as e:  # noqa: BLE001
+            last = e
+            wait = 15 * (attempt + 1)
+            print(f"  ! {type(e).__name__} en {url[:90]}… reintento en {wait}s", file=sys.stderr)
+            time.sleep(wait)
+    raise RuntimeError(f"No se pudo descargar {url}: {last}")
 
 
-# =====================================================================
-# DESCARGA DE LOS ANUNCIOS DEL BOE
-# =====================================================================
-
-def daily_summary_url(date: datetime) -> str:
-    # OJO: el identificador de un sumario NO es "BOE-S-{fecha}" (eso da 400
-    # Bad Request en /diario_boe/xml.php — el identificador real de un
-    # sumario es "BOE-S-{año}-{numero_de_diario}", p.ej. "BOE-S-2024-130",
-    # y ese número de diario no se puede derivar de la fecha sin conocerlo
-    # de antemano). El endpoint correcto para pedir el sumario POR FECHA es
-    # la API dedicada de datos abiertos, documentada en
-    # https://www.boe.es/datosabiertos/documentos/APIsumarioBOE.pdf
-    return f"https://www.boe.es/datosabiertos/api/boe/sumario/{date.strftime('%Y%m%d')}"
+def ft(el, path: str) -> str:
+    if el is None:
+        return ""
+    x = el.find(path)
+    return (x.text or "").strip() if x is not None and x.text else ""
 
 
-def anuncio_xml_url(anuncio_id: str) -> str:
-    return f"https://www.boe.es/diario_boe/xml.php?id={anuncio_id}"
-
-
-def anuncio_txt_url(anuncio_id: str) -> str:
-    return f"https://www.boe.es/diario_boe/txt.php?id={anuncio_id}"
-
-
-def list_anuncios_for_date(date: datetime) -> list[dict]:
-    """Devuelve los anuncios de Sección V·A para una fecha dada.
-
-    Estructura real del sumario del BOE (ver APIsumarioBOE.pdf):
-      <sumario>
-        <diario numero="...">
-          <seccion codigo="5A" nombre="V. Anuncios - A. Contratación del Sector Público">
-            <departamento codigo="..." nombre="...">
-              <epigrafe nombre="...">
-                <item>
-                  <identificador>BOE-B-2026-XXXXX</identificador>
-                  <titulo>...</titulo>
-                  <url_pdf>...</url_pdf>
-                  <url_html>...</url_html>
-                  <url_xml>...</url_xml>
-                </item>
-              </epigrafe>
-              <!-- algunos departamentos listan <item> directamente, sin <epigrafe> -->
-            </departamento>
-          </seccion>
-        </diario>
-      </sumario>
-
-    El nodo <seccion> usa el atributo "codigo" (alfanumérico, p.ej. "5A"),
-    no "num". Antes filtrábamos por seccion.attrib.get("num") == "5", que
-    nunca existe en el XML real: el filtro siempre era falso y la función
-    devolvía [] para todas las fechas. Corregido para usar "codigo" y el
-    valor real de la sección de contratación ("5A").
-    """
-    out = []
+def parse_dt(s: str):
     try:
-        xml_text = fetch(daily_summary_url(date))
-        root = parse_xml(xml_text)
-    except Exception as e:
-        print(f"  ! No se pudo obtener sumario {date:%Y-%m-%d}: {e}", file=sys.stderr)
-        return out
-
-    for seccion in root.iter("seccion"):
-        codigo = seccion.attrib.get("codigo", "")
-        if codigo not in SECCION_CODIGOS_ANUNCIOS:
-            continue
-        # Cualquier item dentro de la sección 5A es candidato
-        for item in seccion.iter("item"):
-            # El identificador puede venir como atributo "id" (formato legacy)
-            # o como nodo hijo <identificador> (formato API actual). Soportamos ambos.
-            anuncio_id = item.attrib.get("id", "")
-            if not anuncio_id:
-                id_el = item.find("identificador")
-                anuncio_id = (id_el.text or "").strip() if id_el is not None else ""
-            titulo_el = item.find("titulo")
-            titulo = (titulo_el.text or "").strip() if titulo_el is not None else ""
-            if not anuncio_id or not titulo:
-                continue
-            out.append({"id": anuncio_id, "titulo": titulo})
-    return out
-
-
-# =====================================================================
-# DETALLE DE UN ANUNCIO
-# =====================================================================
-
-def parse_anuncio_detail(anuncio_id: str) -> dict | None:
-    """Devuelve un dict con los campos relevantes del anuncio o None si falla.
-
-    Extrae del XML del BOE:
-      - titulo
-      - departamento / órgano
-      - texto plano (para detectar objeto, plazo, importe, CPV)
-    """
-    try:
-        xml_text = fetch(anuncio_xml_url(anuncio_id))
-    except Exception as e:
-        print(f"  ! Detalle {anuncio_id}: {e}", file=sys.stderr)
-        return None
-
-    try:
-        root = parse_xml(xml_text)
-    except Exception as e:
-        print(f"  ! XML inválido {anuncio_id}: {e}", file=sys.stderr)
-        return None
-
-    # Título y departamento
-    titulo = ""
-    departamento = ""
-    txt_el = root.find(".//metadatos")
-    if txt_el is not None:
-        for tag, target in [("titulo", "titulo"), ("departamento", "departamento")]:
-            el = txt_el.find(tag)
-            if el is not None and el.text:
-                if target == "titulo":
-                    titulo = el.text.strip()
-                else:
-                    departamento = el.text.strip()
-
-    # Cuerpo en texto plano
-    texto = ""
-    texto_el = root.find(".//texto")
-    if texto_el is not None:
-        # Concatena todo el contenido textual
-        texto = " ".join("".join(texto_el.itertext()).split())
-
-    return {
-        "id": anuncio_id,
-        "titulo": titulo,
-        "departamento": departamento,
-        "texto": texto,
-    }
-
-
-# =====================================================================
-# CLASIFICACIÓN
-# =====================================================================
-
-def has_keyword(text: str) -> bool:
-    """¿El texto (normalizado) contiene alguna palabra clave de túnel?"""
-    norm = strip_accents(text)
-    return any(kw in norm for kw in KEYWORDS)
-
-
-def has_project_keyword(text: str) -> bool:
-    """¿El texto (normalizado) menciona un proyecto de túnel conocido?"""
-    norm = strip_accents(text)
-    return any(strip_accents(kw) in norm for kw in PROJECT_KEYWORDS)
-
-
-def has_exclusion(text: str) -> bool:
-    """¿El texto contiene términos que excluyen la licitación?"""
-    norm = strip_accents(text)
-    # Solo aplica si el objeto principal es uno de los excluidos.
-    # Heurística: contamos coincidencias y, si hay coincidencia con la primera línea
-    # / título, lo damos por excluido. Una más permisiva podría no descartar tan fuerte.
-    return any(ex in norm for ex in EXCLUSIONS)
-
-
-def extract_cpvs(text: str) -> list[str]:
-    """Saca todos los códigos CPV (8 dígitos) que aparecen en el texto."""
-    return list(dict.fromkeys(re.findall(r"\b(\d{8})\b", text)))
-
-
-def extract_expediente(text: str) -> str:
-    """Intenta sacar el número de expediente del texto del anuncio."""
-    m = re.search(r"Expediente[:\s]+([A-Z0-9.\-/]+)", text, re.IGNORECASE)
-    return m.group(1).strip() if m else ""
-
-
-def extract_importe(text: str) -> float | None:
-    """Valor estimado en euros."""
-    m = re.search(r"Valor estimado[:\s]+([\d.,]+)\s*euros", text, re.IGNORECASE)
-    if not m:
-        return None
-    raw = m.group(1).replace(".", "").replace(",", ".")
-    try:
-        return float(raw)
-    except ValueError:
+        return datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except Exception:  # noqa: BLE001
         return None
 
 
-def extract_plazo(text: str) -> tuple[str, str]:
-    """Devuelve (deadline_iso, deadline_text) si lo encuentra."""
-    # Patrón típico: "Hasta las 11:00 horas del 29 de mayo de 2026"
-    m = re.search(
-        r"Hasta las (\d{1,2}):(\d{2}) horas? del (\d{1,2}) de (\w+) de (\d{4})",
-        text, re.IGNORECASE,
-    )
-    if not m:
-        return "", ""
-    hh, mm, dd, mes_es, yyyy = m.groups()
-    meses = {
-        "enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6,
-        "julio": 7, "agosto": 8, "septiembre": 9, "setiembre": 9,
-        "octubre": 10, "noviembre": 11, "diciembre": 12,
-    }
-    mes_num = meses.get(strip_accents(mes_es), 0)
-    if mes_num == 0:
-        return "", ""
+def deadline_text(date_str: str, time_str: str = "") -> str:
     try:
-        dt = datetime(int(yyyy), mes_num, int(dd), int(hh), int(mm))
-    except ValueError:
-        return "", ""
-    deadline_text = f"{int(dd)} {mes_es.lower()[:3]} {yyyy}, {hh}:{mm}"
-    return dt.isoformat(), deadline_text
+        y, m, d = (int(p) for p in date_str.split("-"))
+        hhmm = time_str[:5] if time_str else ""
+        return f"{d} {MESES[m - 1]} {y}" + (f", {hhmm}" if hhmm else "")
+    except Exception:  # noqa: BLE001
+        return date_str or "—"
 
 
-def extract_tipo_contrato(text: str) -> str:
-    """Determina si es 'Obras' o 'Servicios' a partir del texto."""
-    norm = strip_accents(text)
-    if "tipo de procedimiento" in norm:
-        # No es discriminante; busca por sección 'Tipo'
-        pass
-    # Heurística simple: si contiene "obras de" en el primer kB es obras;
-    # si contiene "servicios de" es servicios
-    head = norm[:1500]
-    if "obras de" in head or "ejecucion de las obras" in head:
-        return "Obras"
-    if "servicios de" in head or "asistencia tecnica" in head or "redaccion de proyecto" in head:
-        return "Servicios"
-    return ""
-
-
-def org_group_for(departamento: str) -> str:
-    norm = strip_accents(departamento)
-    if "adif" in norm:
+def org_group_for(text: str) -> str:
+    n = strip_accents(text)
+    if "adif" in n:
         return "adif"
-    if "carreteras" in norm:
+    if "carreteras" in n:
         return "dgc"
-    if "confederacion hidrografica" in norm or "chs" in norm:
+    if "confederacion hidrografica" in n:
         return "chs"
     return ""
 
 
-def classify(detail: dict) -> dict | None:
-    """Aplica las reglas y devuelve el registro listo para data.json, o None si se descarta."""
-    titulo = detail["titulo"]
-    texto  = detail["texto"]
-    combo  = f"{titulo} {texto}"
+def cpv_label(code: str) -> str:
+    return f"{code} ({TUNNEL_CPV[code]})" if code in TUNNEL_CPV else code
 
-    # ¿Tiene palabras clave en el título?
-    kw_hit = has_keyword(combo)
 
-    # Extraemos CPVs y vemos en qué lista caen
-    cpvs   = extract_cpvs(combo)
-    has_cpv_obra_specific = any(c in CPV_OBRA_SPECIFIC for c in cpvs)
-    has_cpv_obra_umbrella = any(c in CPV_OBRA_UMBRELLA for c in cpvs)
-    has_cpv_ing           = any(c in CPV_INGENIERIA for c in cpvs)
+def norm_expediente(exp: str) -> str:
+    return re.sub(r"[^A-Z0-9]", "", (exp or "").upper())
 
-    # Si no entra por léxico ni por CPV, descartar
-    if not kw_hit and not has_cpv_obra_specific and not has_cpv_ing:
+
+# =====================================================================
+# PALABRAS CLAVE DE PROYECTOS (proyectos.json)
+# =====================================================================
+
+def load_projects() -> list[tuple[str, list[str]]]:
+    """[(nombre del proyecto, [palabras clave normalizadas])] desde proyectos.json."""
+    out = []
+    try:
+        data = json.loads(PROYECTOS_JSON.read_text(encoding="utf-8"))
+        for cat in data.get("categorias", []):
+            for p in cat.get("proyectos", []):
+                kws = [norm(k).strip() for k in p.get("keywords", []) if k and len(k.strip()) >= 4]
+                if kws:
+                    out.append((p.get("nombre", ""), kws))
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! No se pudieron leer las keywords de proyectos.json: {e}", file=sys.stderr)
+    return out
+
+
+PROJECTS = load_projects()
+PROJECT_KEYWORDS = sorted({k for _, kws in PROJECTS for k in kws})
+
+
+def match_project(text: str) -> str | None:
+    t = norm(text)
+    for name, kws in PROJECTS:
+        if any(f" {k} " in t for k in kws):
+            return name
+    return None
+
+
+def has_project_keyword(text: str) -> bool:
+    return match_project(text) is not None
+
+
+# =====================================================================
+# CLASIFICACIÓN COMÚN
+# =====================================================================
+
+def tunnel_hit(title: str) -> bool:
+    t = norm(title)
+    t = NOT_TUNNEL_RE.sub(" ", t)
+    return bool(TUNNEL_RE.search(t))
+
+
+def kind_from_cpv(cpvs: list[str]) -> str | None:
+    if not cpvs:
         return None
+    c = cpvs[0]
+    if c.startswith("45"):
+        return "obra"
+    if c.startswith("71"):
+        return "servicios"
+    return "otro"
 
-    # Exclusiones — descarte fuerte
-    if has_exclusion(titulo):
+
+def classify(title: str, cpvs: list[str], kind: str | None) -> dict | None:
+    """kind: 'obra' | 'servicios' | 'suministro' | 'otro' | None (desconocido)."""
+    t = norm(title)
+    if EXCLUSION_RE.search(t):
         return None
+    hit = tunnel_hit(title)
+    tcpv = any(c in TUNNEL_CPV for c in cpvs)
+    proj = match_project(title)
+    # Para 'revisar' (solo coincide la palabra clave del proyecto) exigimos CPV
+    # de ingeniería civil o de servicios técnicos: fuera edificación, urbanización
+    # menor, cementerios, etc.
+    if proj and not hit and not tcpv:
+        if not any(c[:4] in ("4500", "4520", "4522", "4523", "4524", "4525", "4526") or c.startswith("71")
+                   for c in cpvs):
+            proj = None
 
-    # Determina tipo y CPV principal
-    cpv_principal = cpvs[0] if cpvs else ""
+    if kind == "obra":
+        if hit or tcpv:
+            return {"type": "obra", "confidence": "alta" if (hit and tcpv) else "media", "proyecto": proj}
+        if proj:
+            return {"type": "revisar", "confidence": "baja", "proyecto": proj}
+        return None
+    if kind == "servicios":
+        if not any(c.startswith("71") for c in cpvs):
+            return None  # servicios no técnicos (mantenimiento, limpieza, transporte…)
+        if hit or tcpv:
+            return {"type": "ingenieria", "confidence": "alta" if hit else "media", "proyecto": proj}
+        if proj:
+            return {"type": "revisar", "confidence": "baja", "proyecto": proj}
+        return None
+    if kind is None and hit:
+        return {"type": "revisar", "confidence": "baja", "proyecto": proj}
+    return None
 
-    if has_cpv_obra_specific and kw_hit:
-        type_ = "obra"
-        confidence = "alta"
-    elif has_cpv_obra_specific:
-        type_ = "obra"
-        confidence = "media"
-    elif has_cpv_ing and kw_hit:
-        type_ = "ingenieria"
-        confidence = "alta"
-    elif kw_hit and has_cpv_obra_umbrella:
-        type_ = "obra"
-        confidence = "media"
-    elif kw_hit:
-        # Texto menciona túnel pero CPV atípico → revisar manual
-        type_ = "revisar"
-        confidence = "baja"
+
+# =====================================================================
+# FUENTE 1: PLACSP
+# =====================================================================
+
+def next_link(root) -> str | None:
+    for link in root.findall("{*}link"):
+        if link.get("rel") == "next":
+            return link.get("href")
+    return None
+
+
+def walk_atom(url: str, since: datetime):
+    """Recorre la cadena de páginas ATOM (de más nueva a más antigua) hasta 'since'."""
+    nxt, pages = url, 0
+    while nxt and pages < PLACSP_MAX_PAGES:
+        root = ET.fromstring(http_get(nxt).content)
+        pages += 1
+        entries = root.findall("{*}entry")
+        newest = None
+        for e in entries:
+            up = parse_dt(ft(e, "{*}updated"))
+            if up and (newest is None or up > newest):
+                newest = up
+            if up and up < since:
+                continue
+            yield e
+        if entries and newest and newest < since:
+            break
+        nxt = next_link(root)
+    print(f"   {pages} páginas recorridas")
+
+
+def months_back(n: int) -> list[str]:
+    now = datetime.now(timezone.utc)
+    y, m, out = now.year, now.month, []
+    for _ in range(n):
+        out.append(f"{y}{m:02d}")
+        m -= 1
+        if m == 0:
+            y, m = y - 1, 12
+    return out
+
+
+def walk_zip(url: str):
+    """Itera las entradas de todos los ficheros .atom de un ZIP mensual."""
+    with tempfile.TemporaryFile() as f:
+        r = http_get(url, stream=True)
+        size = 0
+        for chunk in r.iter_content(1 << 20):
+            f.write(chunk)
+            size += len(chunk)
+        print(f"   ZIP {size / 1e6:.0f} MB")
+        f.seek(0)
+        with zipfile.ZipFile(f) as z:
+            names = [n for n in z.namelist() if n.endswith(".atom")]
+            print(f"   {len(names)} ficheros .atom")
+            for name in names:
+                with z.open(name) as fh:
+                    for _ev, el in ET.iterparse(fh, events=("end",)):
+                        if el.tag.endswith("}entry"):
+                            yield el
+                            el.clear()
+
+
+def parse_placsp_entry(e, feed: str) -> tuple[str, datetime | None, dict | None, str] | None:
+    """-> (id, updated, registro|None, estado) o None si no es una licitación."""
+    eid = ft(e, "{*}id")
+    if not eid:
+        return None
+    num = eid.rstrip("/").split("/")[-1]
+    rid = f"placsp-{feed[:3]}-{num}"
+    updated = parse_dt(ft(e, "{*}updated"))
+    cfs = e.find("{*}ContractFolderStatus")
+    if cfs is None:
+        return None
+    estado = ft(cfs, "{*}ContractFolderStatusCode")
+    pp = cfs.find("{*}ProcurementProject")
+    title = ft(pp, "{*}Name") or ft(e, "{*}title")
+    cpvs = [x.text.strip() for x in cfs.iter() if x.tag.endswith("}ItemClassificationCode") and x.text]
+    cpvs = list(dict.fromkeys(cpvs))
+
+    # Filtro barato antes de extraer el resto
+    if not (tunnel_hit(title) or any(c in TUNNEL_CPV for c in cpvs) or has_project_keyword(title)):
+        return (rid, updated, None, "IGNORAR")
+    if estado in ("ANUL", "PRE"):
+        return (rid, updated, None, estado)
+
+    tcode = ft(pp, "{*}TypeCode")
+    kind = {"3": "obra", "31": "obra", "32": "obra", "2": "servicios", "22": "servicios",
+            "1": "suministro"}.get(tcode) or kind_from_cpv(cpvs)
+    cls = classify(title, cpvs, kind)
+    if not cls:
+        return (rid, updated, None, "IGNORAR")
+
+    lcp = cfs.find("{*}LocatedContractingParty")
+    org = ft(lcp, "{*}Party/{*}PartyName/{*}Name")
+    agent = ft(lcp, "{*}Party/{*}AgentParty/{*}PartyName/{*}Name")
+    if agent and strip_accents(agent) not in strip_accents(org):
+        org_full = f"{org} ({agent})"
     else:
+        org_full = org
+    importe = ft(pp, "{*}BudgetAmount/{*}TaxExclusiveAmount") or ft(pp, "{*}BudgetAmount/{*}EstimatedOverallContractAmount")
+    loc = ft(pp, "{*}RealizedLocation/{*}CountrySubentity") or ft(lcp, "{*}Party/{*}PostalAddress/{*}CityName")
+    dur_el = pp.find("{*}PlannedPeriod/{*}DurationMeasure") if pp is not None else None
+    duracion = ""
+    if dur_el is not None and dur_el.text:
+        unit = {"MON": "meses", "DAY": "días", "ANN": "años"}.get(dur_el.get("unitCode", ""), dur_el.get("unitCode", ""))
+        duracion = f"{dur_el.text.strip()} {unit}".strip()
+    tp = cfs.find("{*}TenderingProcess")
+    end_date = ft(tp, "{*}TenderSubmissionDeadlinePeriod/{*}EndDate")
+    end_time = ft(tp, "{*}TenderSubmissionDeadlinePeriod/{*}EndTime")
+    issue = ""
+    for x in cfs.iter():
+        if x.tag.endswith("}IssueDate") and x.text:
+            issue = x.text.strip()
+            break
+    link_el = e.find("{*}link")
+    principal = next((c for c in cpvs if c in TUNNEL_CPV), cpvs[0] if cpvs else "")
+    try:
+        importe_f = float(importe) if importe else None
+    except ValueError:
+        importe_f = None
+
+    rec = {
+        "id": rid,
+        "fuente": "PLACSP",
+        "type": cls["type"],
+        "confidence": cls["confidence"],
+        "proyecto": cls.get("proyecto"),
+        "title": title,
+        "org": org_full,
+        "orgGroup": org_group_for(f"{org} {agent}"),
+        "expediente": ft(cfs, "{*}ContractFolderID"),
+        "location": loc,
+        "deadline": f"{end_date}T{(end_time or '23:59:59')[:8]}" if end_date else None,
+        "deadlineText": deadline_text(end_date, end_time) if end_date else "—",
+        "importe": importe_f,
+        "duracion": duracion,
+        "proc": PROC_CODES.get(ft(tp, "{*}ProcedureCode"), ""),
+        "cpv": cpv_label(principal),
+        "obj": "",
+        "historical": False,
+        "estado": estado,
+        "awarded": estado in ("ADJ", "RES"),
+        "cerrada": estado in ("EV", "ADJ", "RES"),
+        "published": issue,
+        "updated": updated.isoformat() if updated else "",
+        "boeUrl": None,
+        "placspUrl": link_el.get("href") if link_el is not None else None,
+    }
+    return (rid, updated, rec, estado)
+
+
+def scrape_placsp() -> tuple[dict, set]:
+    """-> ({id: registro más reciente}, {ids anulados/sin interés a eliminar})."""
+    best: dict[str, tuple[datetime | None, dict | None, str]] = {}
+    since = datetime.now(timezone.utc) - timedelta(days=PLACSP_DAYS)
+
+    def consider(parsed):
+        if not parsed:
+            return
+        rid, up, rec, estado = parsed
+        if estado == "IGNORAR":
+            return
+        prev = best.get(rid)
+        if prev is None or (up and prev[0] and up > prev[0]) or (prev[0] is None):
+            best[rid] = (up, rec, estado)
+
+    for feed, urls in PLACSP_FEEDS.items():
+        print(f"-- PLACSP {feed} --")
+        if PLACSP_ZIP_MONTHS > 0:
+            for ym in reversed(months_back(PLACSP_ZIP_MONTHS)):
+                print(f"   ZIP {ym}")
+                try:
+                    for e in walk_zip(urls["zip"].format(ym=ym)):
+                        consider(parse_placsp_entry(e, feed))
+                except Exception as ex:  # noqa: BLE001
+                    print(f"  ! ZIP {ym} no disponible: {ex}", file=sys.stderr)
+        try:
+            for e in walk_atom(urls["atom"], since):
+                consider(parse_placsp_entry(e, feed))
+        except Exception as ex:  # noqa: BLE001
+            print(f"  ! Feed {feed} interrumpido: {ex}", file=sys.stderr)
+
+    keep = {rid: rec for rid, (_up, rec, _st) in best.items() if rec}
+    drop = {rid for rid, (_up, rec, st) in best.items() if rec is None and st in ("ANUL",)}
+    print(f"PLACSP: {len(keep)} licitaciones de túnel (de {len(best)} candidatas), {len(drop)} anuladas")
+    return keep, drop
+
+
+# =====================================================================
+# FUENTE 2: BOE (Sección V·A)
+# =====================================================================
+
+def boe_summary_url(date: datetime) -> str:
+    # Endpoint de datos abiertos del sumario por fecha (APIsumarioBOE.pdf)
+    return f"https://www.boe.es/datosabiertos/api/boe/sumario/{date.strftime('%Y%m%d')}"
+
+
+def boe_list(date: datetime) -> list[dict]:
+    out = []
+    try:
+        r = http_get(boe_summary_url(date), accept="application/xml")
+        time.sleep(SLEEP_BOE)
+        root = ET.fromstring(r.text.strip())
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! Sumario BOE {date:%Y-%m-%d}: {e}", file=sys.stderr)
+        return out
+    for seccion in root.iter("seccion"):
+        if seccion.attrib.get("codigo", "") != "5A":   # V·A Contratación del Sector Público
+            continue
+        for item in seccion.iter("item"):
+            aid = item.attrib.get("id", "") or ft(item, "identificador")
+            titulo = ft(item, "titulo")
+            if aid and titulo:
+                out.append({"id": aid, "titulo": titulo})
+    return out
+
+
+TITLE_RE = re.compile(r"^Anuncio de (.+?) de:\s*(.+?)\.\s*Objeto:\s*(.+?)(?:\.?\s*Expediente:\s*(\S+?)\.?)?\s*$", re.S)
+
+
+def split_boe_title(title: str) -> tuple[str, str, str, str]:
+    """'Anuncio de licitación de: ORG. Objeto: X. Expediente: E.' -> (tipo, org, objeto, exp)."""
+    m = TITLE_RE.match((title or "").strip())
+    if not m:
+        return "", "", (title or "").strip(), ""
+    return m.group(1).strip(), m.group(2).strip(), m.group(3).strip(), (m.group(4) or "").strip()
+
+
+def boe_cpvs(texto: str) -> list[str]:
+    m = re.search(r"C[oó]digos?\s+CPV[^:]*:(.{0,700})", texto, re.I | re.S)
+    zone = m.group(1) if m else ""
+    return list(dict.fromkeys(re.findall(r"\b(\d{8})\b", zone)))
+
+
+def boe_plazo(texto: str) -> tuple[str, str]:
+    m = re.search(r"Hasta las (\d{1,2}):(\d{2}) horas? del (\d{1,2}) de (\w+) de (\d{4})", texto, re.I)
+    if not m:
+        return "", ""
+    hh, mm, dd, mes, yyyy = m.groups()
+    meses = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6, "julio": 7,
+             "agosto": 8, "septiembre": 9, "setiembre": 9, "octubre": 10, "noviembre": 11, "diciembre": 12}
+    mn = meses.get(strip_accents(mes), 0)
+    if not mn:
+        return "", ""
+    try:
+        dt = datetime(int(yyyy), mn, int(dd), int(hh), int(mm))
+    except ValueError:
+        return "", ""
+    return dt.isoformat(), deadline_text(dt.strftime("%Y-%m-%d"), f"{int(hh):02d}:{mm}")
+
+
+def boe_importe(texto: str) -> float | None:
+    m = re.search(r"Valor estimado[:\s]+([\d.,]+)\s*euros", texto, re.I)
+    if not m:
+        return None
+    try:
+        return float(m.group(1).replace(".", "").replace(",", "."))
+    except ValueError:
         return None
 
-    deadline_iso, deadline_text = extract_plazo(texto)
-    # Si plazo ya pasado, marcar como cerrado (igualmente lo devolvemos; el frontend filtra)
-    importe = extract_importe(texto)
-    expediente = extract_expediente(texto) or detail["id"]
 
-    return {
-        "id": detail["id"].lower(),
-        "type": type_,
-        "title": titulo,
-        "org": detail["departamento"],
-        "orgGroup": org_group_for(detail["departamento"]),
-        "expediente": expediente,
-        "location": "",  # se podría afinar parseando texto
-        "deadline": deadline_iso or None,
-        "deadlineText": deadline_text or "—",
-        "importe": importe,
-        "duracion": "",
-        "proc": "Abierto",
-        "cpv": cpv_principal,
-        "obj": titulo,
-        "historical": False,
-        "confidence": confidence,
-        "boeUrl": anuncio_txt_url(detail["id"]),
-        "placspUrl": "https://contrataciondelestado.es/wps/portal/licRecientes",
-    }
+def boe_record(aid: str, title_full: str, cpvs: list[str], texto: str = "", base: dict | None = None) -> dict | None:
+    tipo_anuncio, org, objeto, exp = split_boe_title(title_full)
+    if strip_accents(tipo_anuncio).startswith(("desistimiento", "renuncia", "anulacion")):
+        return None
+    cls = classify(objeto, cpvs, kind_from_cpv(cpvs))
+    if not cls:
+        return None
+    rec = dict(base or {})
+    rec.update({
+        "id": aid.lower(),
+        "fuente": "BOE",
+        "type": cls["type"],
+        "confidence": cls["confidence"],
+        "proyecto": cls.get("proyecto"),
+        "title": objeto,
+        "obj": "",
+        "placspUrl": None,
+        "boeUrl": rec.get("boeUrl") or f"https://www.boe.es/diario_boe/txt.php?id={aid.upper()}",
+    })
+    if org:
+        rec["org"] = org
+    rec.setdefault("org", "")
+    rec["orgGroup"] = org_group_for(rec["org"])
+    rec["expediente"] = exp or rec.get("expediente") or aid.upper()
+    rec["cpv"] = cpv_label(next((c for c in cpvs if c in TUNNEL_CPV), cpvs[0] if cpvs else "")) or rec.get("cpv", "")
+    ta = strip_accents(tipo_anuncio)
+    if ta.startswith(("formalizacion", "adjudicacion")):
+        rec["awarded"] = True
+        rec["cerrada"] = True
+    if texto:
+        dl_iso, dl_txt = boe_plazo(texto)
+        rec["deadline"] = dl_iso or rec.get("deadline")
+        rec["deadlineText"] = dl_txt or rec.get("deadlineText") or "—"
+        rec["importe"] = boe_importe(texto) if boe_importe(texto) is not None else rec.get("importe")
+    for k, v in {"location": "", "deadline": None, "deadlineText": "—", "importe": None, "duracion": "",
+                 "proc": "", "historical": False}.items():
+        rec.setdefault(k, v)
+    return rec
+
+
+def scrape_boe() -> dict:
+    out = {}
+    today = datetime.now(tz=timezone.utc).astimezone()
+    for delta in range(0, BOE_DAYS):
+        d = today - timedelta(days=delta)
+        anuncios = boe_list(d)
+        print(f"-- BOE {d:%Y-%m-%d}: {len(anuncios)} anuncios en V·A")
+        for a in anuncios:
+            _t, _o, objeto, _e = split_boe_title(a["titulo"])
+            if not (tunnel_hit(objeto) or has_project_keyword(objeto)):
+                continue
+            try:
+                r = http_get(f"https://www.boe.es/diario_boe/xml.php?id={a['id']}", accept="application/xml")
+                time.sleep(SLEEP_BOE)
+                root = ET.fromstring(r.text.strip())
+            except Exception as e:  # noqa: BLE001
+                print(f"  ! Detalle {a['id']}: {e}", file=sys.stderr)
+                continue
+            texto_el = root.find(".//texto")
+            texto = " ".join("".join(texto_el.itertext()).split()) if texto_el is not None else ""
+            titulo = ft(root.find(".//metadatos"), "titulo") or a["titulo"]
+            rec = boe_record(a["id"], titulo, boe_cpvs(texto), texto)
+            if rec:
+                out[rec["id"]] = rec
+                print(f"   + {rec['id']} [{rec['type']}] {rec['title'][:80]}")
+    print(f"BOE: {len(out)} licitaciones de túnel")
+    return out
+
+
+# =====================================================================
+# LIMPIEZA DE REGISTROS ANTIGUOS DEL BOE
+# =====================================================================
+
+def reclassify_legacy(t: dict) -> dict | None:
+    """Vuelve a pasar los registros BOE ya guardados por el clasificador actual."""
+    if t.get("historical") or t.get("fuente") == "PLACSP":
+        return t
+    cpv = re.findall(r"\d{8}", t.get("cpv") or "")
+    return boe_record(t["id"], t.get("title", ""), cpv[:1], base=t)
 
 
 # =====================================================================
@@ -486,56 +661,73 @@ def classify(detail: dict) -> dict | None:
 # =====================================================================
 
 def main():
-    print("== Scraper BOE — licitaciones de túneles ==")
-    today = datetime.now(tz=timezone.utc).astimezone()
-    print(f"Hoy: {today.isoformat()}")
+    print("== Scraper de licitaciones de túneles (PLACSP + BOE) ==")
+    print(f"Fuentes: {sorted(SOURCES)} · PLACSP_DAYS={PLACSP_DAYS} · ZIP_MONTHS={PLACSP_ZIP_MONTHS} · DRY_RUN={DRY_RUN}")
     print(f"Palabras clave de proyectos (proyectos.json): {len(PROJECT_KEYWORDS)}")
 
-    # 1. Carga data.json existente
-    if DATA_JSON.exists():
-        existing = json.loads(DATA_JSON.read_text(encoding="utf-8"))
-    else:
-        existing = {"lastUpdate": "", "tenders": []}
-    existing_by_id = {t["id"]: t for t in existing.get("tenders", [])}
-    print(f"data.json existente: {len(existing_by_id)} licitaciones")
+    existing = json.loads(DATA_JSON.read_text(encoding="utf-8")) if DATA_JSON.exists() else {"tenders": []}
+    by_id: dict[str, dict] = {}
+    removed_legacy = 0
+    for t in existing.get("tenders", []):
+        r = reclassify_legacy(t)
+        if r is None:
+            removed_legacy += 1
+            continue
+        by_id[r["id"]] = r
+    print(f"data.json: {len(existing.get('tenders', []))} registros, {removed_legacy} descartados al reclasificar")
 
-    # 2. Barrido de los últimos 7 días
-    new_results = []
-    for delta in range(0, 8):
-        d = today - timedelta(days=delta)
-        print(f"-- Sumario {d:%Y-%m-%d} --")
-        anuncios = list_anuncios_for_date(d)
-        print(f"   {len(anuncios)} anuncios en V·A")
-        for a in anuncios:
-            # Prefiltro por título antes de descargar el detalle. Descargamos el
-            # detalle si el título menciona un túnel O un proyecto conocido
-            # (topónimo/nombre de la lista): muchos contratos se titulan por el
-            # tramo o la línea y llevan "túnel" solo en el cuerpo del anuncio.
-            # La confirmación final la hace classify() leyendo el cuerpo completo
-            # (palabra clave o CPV de túnel), así que la precisión se mantiene.
-            if not has_keyword(a["titulo"]) and not has_project_keyword(a["titulo"]):
-                continue
-            detail = parse_anuncio_detail(a["id"])
-            if not detail:
-                continue
-            record = classify(detail)
-            if record:
-                new_results.append(record)
-                print(f"   + {record['id']} [{record['type']}/{record['confidence']}] {record['title'][:80]}")
+    if "placsp" in SOURCES:
+        keep, drop = scrape_placsp()
+        for rid in drop:
+            by_id.pop(rid, None)
+        by_id.update(keep)
+    if "boe" in SOURCES:
+        by_id.update(scrape_boe())
 
-    # 3. Merge con datos existentes (los nuevos sustituyen si coinciden por id)
-    merged = dict(existing_by_id)
-    for r in new_results:
-        merged[r["id"]] = r
-    final_list = list(merged.values())
+    # Si una licitación está en la PLACSP y en el BOE, se queda la de la PLACSP
+    placsp_exps = {norm_expediente(t.get("expediente")) for t in by_id.values()
+                   if t.get("fuente") == "PLACSP" and len(norm_expediente(t.get("expediente"))) >= 5}
+    dups = [rid for rid, t in by_id.items() if t.get("fuente") != "PLACSP"
+            and norm_expediente(t.get("expediente")) in placsp_exps]
+    for rid in dups:
+        by_id.pop(rid)
+    print(f"Duplicados BOE/PLACSP eliminados: {len(dups)}")
 
-    # 4. Guardar
-    payload = {
-        "lastUpdate": today.isoformat(timespec="seconds"),
-        "tenders": final_list,
-    }
+    # Varios anuncios BOE del mismo expediente (licitación + corrección de
+    # errores, etc.): se queda el más reciente (mayor número de anuncio).
+    groups: dict[str, list[str]] = {}
+    for rid, t in by_id.items():
+        if t.get("fuente") == "PLACSP" or t.get("historical"):
+            continue
+        key = norm_expediente(t.get("expediente"))
+        if len(key) >= 5:
+            groups.setdefault(key, []).append(rid)
+    for rids in groups.values():
+        if len(rids) < 2:
+            continue
+        # preferimos el clasificado (no 'revisar') y, a igualdad, el más reciente
+        best = max(rids, key=lambda r: (by_id[r]["type"] != "revisar", r))
+        for r in rids:
+            if r != best:
+                by_id.pop(r)
+
+    final = sorted(by_id.values(), key=lambda t: (t.get("deadline") or ""), reverse=True)
+    from collections import Counter
+    print("Resumen por tipo:", dict(Counter(t["type"] for t in final)))
+    now = datetime.now()
+    abiertas = [t for t in final if not t.get("cerrada") and not t.get("awarded") and t.get("deadline")
+                and (parse_dt(t["deadline"]) or now).replace(tzinfo=None) >= now]
+    print(f"En plazo: {len(abiertas)}")
+    for t in abiertas[:60]:
+        print(f"   · [{t['type']}] {t['deadlineText']} · {t['org'][:40]} · {t['title'][:90]}")
+
+    if DRY_RUN:
+        print("DRY_RUN: no se escribe data.json")
+        return
+    payload = {"lastUpdate": datetime.now(tz=timezone.utc).astimezone().isoformat(timespec="seconds"),
+               "tenders": final}
     DATA_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"data.json escrito: {len(final_list)} licitaciones totales, {len(new_results)} nuevas/actualizadas.")
+    print(f"data.json escrito: {len(final)} licitaciones.")
 
 
 if __name__ == "__main__":
