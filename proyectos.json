@@ -19,9 +19,8 @@
           },
           "origen": "lista",
           "keywords": [
-            "pajares",
-            "pola de lena",
-            "la robla"
+            "variante de pajares",
+            "tuneles de pajares"
           ]
         },
         {
@@ -37,7 +36,7 @@
           },
           "origen": "añadido",
           "keywords": [
-            "villabona"
+            "tuneles de villabona"
           ]
         },
         {
@@ -88,8 +87,7 @@
           },
           "origen": "lista",
           "keywords": [
-            "sagrera",
-            "montcada"
+            "sagrera"
           ]
         },
         {
@@ -164,8 +162,7 @@
           "keywords": [
             "monrepos",
             "variante de jaca",
-            "lanave",
-            "sabinanigo"
+            "lanave"
           ]
         },
         {
@@ -204,10 +201,8 @@
           },
           "origen": "lista",
           "keywords": [
-            "linea 11",
-            "valdebebas",
-            "conde de casal",
-            "plaza eliptica"
+            "linea 11 de metro",
+            "linea 11 del metro"
           ]
         },
         {
@@ -223,8 +218,8 @@
           },
           "origen": "lista",
           "keywords": [
-            "alameda de osuna",
-            "linea 5 de metro"
+            "linea 5 de metro",
+            "linea 5 del metro de madrid"
           ]
         },
         {
@@ -256,9 +251,8 @@
           },
           "origen": "lista",
           "keywords": [
-            "placa espanya",
             "linia 8",
-            "l8 de fgc"
+            "linea 8 de fgc"
           ]
         },
         {
@@ -276,7 +270,7 @@
           "keywords": [
             "linia 9",
             "linea 9 del metro",
-            "l9/l10"
+            "l9 l10"
           ]
         },
         {
@@ -292,8 +286,8 @@
           },
           "origen": "lista",
           "keywords": [
-            "usansolo",
-            "galdakao"
+            "linea 5 del ferrocarril metropolitano",
+            "usansolo"
           ]
         },
         {
@@ -309,8 +303,6 @@
           },
           "origen": "lista",
           "keywords": [
-            "hospital civil",
-            "guadalmedina",
             "metro de malaga"
           ]
         },
@@ -327,8 +319,6 @@
           },
           "origen": "lista",
           "keywords": [
-            "pino montano",
-            "prado de san sebastian",
             "metro de sevilla"
           ]
         },
@@ -346,7 +336,6 @@
           "origen": "lista",
           "aclaracion": "Recién inaugurado (21/11/2026); se mantiene en la lista como referencia reciente.",
           "keywords": [
-            "euskotren",
             "pasante soterrada"
           ]
         }
@@ -369,7 +358,7 @@
           },
           "origen": "lista",
           "keywords": [
-            "soterramiento de la a-5",
+            "soterramiento de la a 5",
             "paseo verde del suroeste"
           ]
         },
@@ -410,8 +399,8 @@
           },
           "origen": "lista",
           "keywords": [
-            "bobadilla",
-            "algeciras"
+            "bobadilla algeciras",
+            "algeciras bobadilla"
           ]
         },
         {
@@ -427,8 +416,7 @@
           },
           "origen": "lista",
           "keywords": [
-            "santa cruz de mudela",
-            "andujar"
+            "santa cruz de mudela"
           ]
         },
         {
@@ -444,8 +432,7 @@
           },
           "origen": "lista",
           "keywords": [
-            "linea c-5",
-            "cercanias de madrid"
+            "linea c 5"
           ]
         },
         {

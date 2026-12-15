@@ -3,11 +3,24 @@ on:
   push:
     branches: [explore-placsp]
 jobs:
-  explore:
+  test-atom:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: { python-version: '3.12' }
-      - run: pip install requests
-      - run: python explore/explore.py
+      - run: pip install -r scraper/requirements.txt
+      - name: Scraper en modo prueba (2 días de PLACSP)
+        env: { SOURCES: placsp, PLACSP_DAYS: "2", DRY_RUN: "1" }
+        run: python scraper/scrape.py
+      - name: Sondeo ZIP mensual
+        run: |
+          python - <<'PY'
+          import requests
+          for u in ["https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_202612.zip",
+                    "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_202612.zip"]:
+              try:
+                  r=requests.get(u,stream=True,timeout=(30,60),headers={"User-Agent":"tunnel-tenders-bot/2.0"})
+                  print(r.status_code, round(int(r.headers.get("Content-Length",0))/1e6,1),"MB", u)
+              except Exception as e: print("ERR",type(e).__name__,u)
+          PY
