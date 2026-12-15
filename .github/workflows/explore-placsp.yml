@@ -11,3 +11,6 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install requests
       - run: python explore/explore.py
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: placsp-sample, path: out/ }
