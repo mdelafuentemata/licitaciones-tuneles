@@ -54,6 +54,9 @@ from xml.etree import ElementTree as ET
 
 import requests
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from geo import geolocate  # noqa: E402
+
 # =====================================================================
 # CONFIGURACIÓN
 # =====================================================================
@@ -435,7 +438,10 @@ def parse_placsp_entry(e, feed: str) -> tuple[str, datetime | None, dict | None,
     else:
         org_full = org
     importe = ft(pp, "{*}BudgetAmount/{*}TaxExclusiveAmount") or ft(pp, "{*}BudgetAmount/{*}EstimatedOverallContractAmount")
-    loc = ft(pp, "{*}RealizedLocation/{*}CountrySubentity") or ft(lcp, "{*}Party/{*}PostalAddress/{*}CityName")
+    lugar = ft(pp, "{*}RealizedLocation/{*}CountrySubentity")
+    nuts = ft(pp, "{*}RealizedLocation/{*}CountrySubentityCode")
+    loc = lugar or ft(lcp, "{*}Party/{*}PostalAddress/{*}CityName")
+    winner = ft(cfs, "{*}TenderResult/{*}WinningParty/{*}PartyName/{*}Name")
     dur_el = pp.find("{*}PlannedPeriod/{*}DurationMeasure") if pp is not None else None
     duracion = ""
     if dur_el is not None and dur_el.text:
@@ -467,6 +473,9 @@ def parse_placsp_entry(e, feed: str) -> tuple[str, datetime | None, dict | None,
         "orgGroup": org_group_for(f"{org} {agent}"),
         "expediente": ft(cfs, "{*}ContractFolderID"),
         "location": loc,
+        "lugar": lugar,
+        "nuts": nuts,
+        "adjudicatario": winner or None,
         "deadline": f"{end_date}T{(end_time or '23:59:59')[:8]}" if end_date else None,
         "deadlineText": deadline_text(end_date, end_time) if end_date else "—",
         "importe": importe_f,
@@ -596,6 +605,10 @@ def boe_importe(texto: str) -> float | None:
         return None
 
 
+BOE_NUTS_RE = re.compile(r"Lugar (?:del emplazamiento principal de las obras|principal de (?:prestaci[oó]n de los servicios|ejecuci[oó]n|entrega de los suministros))\s*:\s*(ES\w{0,3})", re.I)
+BOE_WINNER_RE = re.compile(r"Adjudicatarios?:\s*12\.1\)\s*Nombre:\s*(.+?)\s*12\.\d\)", re.S)
+
+
 def boe_record(aid: str, title_full: str, cpvs: list[str], texto: str = "", base: dict | None = None) -> dict | None:
     tipo_anuncio, org, objeto, exp = split_boe_title(title_full)
     if strip_accents(tipo_anuncio).startswith(("desistimiento", "renuncia", "anulacion")):
@@ -630,6 +643,12 @@ def boe_record(aid: str, title_full: str, cpvs: list[str], texto: str = "", base
         rec["deadline"] = dl_iso or rec.get("deadline")
         rec["deadlineText"] = dl_txt or rec.get("deadlineText") or "—"
         rec["importe"] = boe_importe(texto) if boe_importe(texto) is not None else rec.get("importe")
+        m = BOE_NUTS_RE.search(texto)
+        if m:
+            rec["nuts"] = m.group(1).upper()
+        m = BOE_WINNER_RE.search(texto)
+        if m:
+            rec["adjudicatario"] = m.group(1).strip().rstrip(".")
     for k, v in {"location": "", "deadline": None, "deadlineText": "—", "importe": None, "duracion": "",
                  "proc": "", "historical": False}.items():
         rec.setdefault(k, v)
@@ -746,6 +765,26 @@ def main():
                 by_id.pop(r)
 
     final = sorted(by_id.values(), key=lambda t: (t.get("deadline") or ""), reverse=True)
+
+    # Geolocalización para la sección MAPA
+    pcoords = {}
+    try:
+        for c in json.loads(PROYECTOS_JSON.read_text(encoding="utf-8")).get("categorias", []):
+            for p in c.get("proyectos", []):
+                if isinstance(p.get("coords"), list) and len(p["coords"]) == 2:
+                    pcoords[p["nombre"]] = p["coords"]
+    except Exception as ex:  # noqa: BLE001
+        print(f"  ! proyectos.json: {ex}", file=sys.stderr)
+    from collections import Counter as _C
+    gstats = _C()
+    for t in final:
+        for k in ("geo", "geoPrec", "geoLabel"):
+            t.pop(k, None)
+        g = geolocate(t, pcoords)
+        if g:
+            t.update(g)
+        gstats[g["geoPrec"] if g else "sin ubicación"] += 1
+    print("Geolocalización:", dict(gstats))
     from collections import Counter
     print("Resumen por tipo:", dict(Counter(t["type"] for t in final)))
     now = datetime.now()

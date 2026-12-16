@@ -1,5 +1,5 @@
 {
-  "lastUpdate": "2026-12-16T18:10:29+00:00",
+  "lastUpdate": "2026-12-16T19:28:17+01:00",
   "tenders": [
     {
       "id": "placsp-per-21110943",
@@ -26,7 +26,13 @@
       "published": "2026-12-14",
       "updated": "2026-12-14T16:21:14.999000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=gnAxt2GXuf570UvEyYJSGw%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=gnAxt2GXuf570UvEyYJSGw%3D%3D",
+      "geo": [
+        43.126,
+        -2.194
+      ],
+      "geoPrec": "provincia",
+      "geoLabel": "Gipuzkoa"
     },
     {
       "id": "placsp-per-21087763",
@@ -53,7 +59,13 @@
       "published": "2026-12-10",
       "updated": "2026-12-10T13:50:21.491000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=gEmgOlcdQkY%2FbjW6njtWLw%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=gEmgOlcdQkY%2FbjW6njtWLw%3D%3D",
+      "geo": [
+        37.961,
+        -1.473
+      ],
+      "geoPrec": "provincia",
+      "geoLabel": "Murcia"
     },
     {
       "id": "placsp-per-21009398",
@@ -80,7 +92,13 @@
       "published": "2026-11-24",
       "updated": "2026-12-11T09:50:31.329000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=fXe7Mq181Zz10HRJw8TEnQ%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=fXe7Mq181Zz10HRJw8TEnQ%3D%3D",
+      "geo": [
+        38.257,
+        -0.673
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Elche"
     },
     {
       "id": "placsp-agr-20881310",
@@ -107,7 +125,13 @@
       "published": "2026-11-10",
       "updated": "2026-11-27T12:11:23.271000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contratos-publicos.comunidad.madrid/contrato-publico/obras-proyecto-consolidacion-diversos-tramos-tuneles-trasvase-embalses-acena"
+      "placspUrl": "https://contratos-publicos.comunidad.madrid/contrato-publico/obras-proyecto-consolidacion-diversos-tramos-tuneles-trasvase-embalses-acena",
+      "geo": [
+        40.495,
+        -3.716
+      ],
+      "geoPrec": "provincia",
+      "geoLabel": "Madrid"
     },
     {
       "id": "placsp-per-20983278",
@@ -134,7 +158,13 @@
       "published": "2026-11-26",
       "updated": "2026-11-26T08:05:29.955000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=mrtVzneTAcheKgd8LfVV9g%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=mrtVzneTAcheKgd8LfVV9g%3D%3D",
+      "geo": [
+        41.721,
+        1.825
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Manresa"
     },
     {
       "id": "placsp-per-21009699",
@@ -188,7 +218,13 @@
       "published": "2026-11-26",
       "updated": "2026-11-26T14:05:02.579000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/ec874062-71c4-4505-a4ac-5b132b13aab7/300952080"
+      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/ec874062-71c4-4505-a4ac-5b132b13aab7/300952080",
+      "geo": [
+        41.798,
+        1.529
+      ],
+      "geoPrec": "comunidad",
+      "geoLabel": "Cataluña"
     },
     {
       "id": "placsp-agr-21048181",
@@ -215,7 +251,13 @@
       "published": "2026-12-02",
       "updated": "2026-12-02T16:04:15.965000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/231c8398-f720-4179-8cc1-e36998bd3114/300958927"
+      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/231c8398-f720-4179-8cc1-e36998bd3114/300958927",
+      "geo": [
+        41.582,
+        2.548
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Arenys de Mar"
     },
     {
       "id": "placsp-per-20836323",
@@ -242,7 +284,13 @@
       "published": "2026-11-10",
       "updated": "2026-11-10T08:05:23.245000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=n0PyfH2lQKgXhk1FZxEyvw%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=n0PyfH2lQKgXhk1FZxEyvw%3D%3D",
+      "geo": [
+        43.503,
+        -5.679
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Gijón"
     },
     {
       "id": "placsp-per-20845743",
@@ -269,7 +317,13 @@
       "published": "2026-11-05",
       "updated": "2026-12-03T12:59:54.475000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=0rrjfYi8UuyHCIsjvJ3rhQ%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=0rrjfYi8UuyHCIsjvJ3rhQ%3D%3D",
+      "geo": [
+        41.984,
+        -4.252
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Hornillos de Cerrato"
     },
     {
       "id": "placsp-agr-20819933",
@@ -296,7 +350,13 @@
       "published": "2026-10-30",
       "updated": "2026-12-01T12:05:27.398000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/38248a44-00e6-4a69-a4b9-0f05fc596434/300956566"
+      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/38248a44-00e6-4a69-a4b9-0f05fc596434/300956566",
+      "geo": [
+        41.798,
+        1.529
+      ],
+      "geoPrec": "comunidad",
+      "geoLabel": "Cataluña"
     },
     {
       "id": "placsp-per-20571104",
@@ -323,7 +383,13 @@
       "published": "2026-09-25",
       "updated": "2026-12-03T08:45:41.838000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=m3kRQyjsvG65HQrHoP3G5A%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=m3kRQyjsvG65HQrHoP3G5A%3D%3D",
+      "geo": [
+        36.778,
+        -4.418
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Málaga"
     },
     {
       "id": "placsp-agr-20762114",
@@ -350,7 +416,13 @@
       "published": "2026-10-22",
       "updated": "2026-11-25T12:04:49.027000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/c6ca44cc-62d4-46f3-84d1-793cc976d8e4/300949982"
+      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/c6ca44cc-62d4-46f3-84d1-793cc976d8e4/300949982",
+      "geo": [
+        41.798,
+        1.529
+      ],
+      "geoPrec": "comunidad",
+      "geoLabel": "Cataluña"
     },
     {
       "id": "placsp-per-20797989",
@@ -377,7 +449,13 @@
       "published": "2026-10-28",
       "updated": "2026-12-03T17:21:24.787000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=dpnpfgm7YqkkJPJS%2BPS9vg%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=dpnpfgm7YqkkJPJS%2BPS9vg%3D%3D",
+      "geo": [
+        37.397,
+        -5.76
+      ],
+      "geoPrec": "provincia",
+      "geoLabel": "Sevilla"
     },
     {
       "id": "placsp-per-20779759",
@@ -404,7 +482,13 @@
       "published": "2026-10-26",
       "updated": "2026-12-04T15:27:59.271000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=i9ecpksvjjBQFSeKCRun4Q%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=i9ecpksvjjBQFSeKCRun4Q%3D%3D",
+      "geo": [
+        39.618,
+        -0.303
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Puçol"
     },
     {
       "id": "placsp-per-20603085",
@@ -431,7 +515,13 @@
       "published": "2026-10-01",
       "updated": "2026-12-10T13:41:03.059000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=NYmQ7cUAly0Xhk1FZxEyvw%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=NYmQ7cUAly0Xhk1FZxEyvw%3D%3D",
+      "geo": [
+        42.321,
+        -2.763
+      ],
+      "geoPrec": "provincia",
+      "geoLabel": "La Rioja"
     },
     {
       "id": "placsp-per-20743757",
@@ -458,7 +548,13 @@
       "published": "2026-10-20",
       "updated": "2026-12-09T13:02:16.247000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=1bEyZCaCY0a9Hd5zqvq9cg%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=1bEyZCaCY0a9Hd5zqvq9cg%3D%3D",
+      "geo": [
+        43.0,
+        -5.78
+      ],
+      "geoPrec": "proyecto",
+      "geoLabel": "Túneles de Pajares — obras complementarias"
     },
     {
       "id": "placsp-per-20705750",
@@ -485,7 +581,13 @@
       "published": "2026-10-16",
       "updated": "2026-12-14T11:07:43.408000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=TENTBVtYgf9%2BF6L2uCfUWg%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=TENTBVtYgf9%2BF6L2uCfUWg%3D%3D",
+      "geo": [
+        39.345,
+        -0.783
+      ],
+      "geoPrec": "provincia",
+      "geoLabel": "València"
     },
     {
       "id": "placsp-agr-20463742",
@@ -512,7 +614,13 @@
       "published": "2026-09-18",
       "updated": "2026-11-02T13:11:26.084000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso742777/es_doc/index.html"
+      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso742777/es_doc/index.html",
+      "geo": [
+        43.254,
+        -2.939
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Bilbao"
     },
     {
       "id": "placsp-agr-20463684",
@@ -539,7 +647,13 @@
       "published": "2026-09-18",
       "updated": "2026-11-10T13:26:23.964000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso742695/es_doc/index.html"
+      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso742695/es_doc/index.html",
+      "geo": [
+        43.254,
+        -2.939
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Bilbao"
     },
     {
       "id": "placsp-per-21009396",
@@ -566,7 +680,13 @@
       "published": "2026-11-24",
       "updated": "2026-11-24T14:52:04.099000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=4ixVsHZbUFHLIx6q1oPaMg%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=4ixVsHZbUFHLIx6q1oPaMg%3D%3D",
+      "geo": [
+        40.495,
+        -3.716
+      ],
+      "geoPrec": "provincia",
+      "geoLabel": "Madrid"
     },
     {
       "id": "placsp-per-20824282",
@@ -593,7 +713,13 @@
       "published": "2026-11-04",
       "updated": "2026-11-16T08:05:26.334000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=4R%2BviErV4MAIYE3ZiZ%2BxmQ%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=4R%2BviErV4MAIYE3ZiZ%2BxmQ%3D%3D",
+      "geo": [
+        39.345,
+        -0.783
+      ],
+      "geoPrec": "provincia",
+      "geoLabel": "València"
     },
     {
       "id": "placsp-per-19993868",
@@ -620,7 +746,13 @@
       "published": "2026-07-07",
       "updated": "2026-12-09T13:30:33.700000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=b%2Ba6%2FWV%2FW%2BVVq4S9zvaQpQ%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=b%2Ba6%2FWV%2FW%2BVVq4S9zvaQpQ%3D%3D",
+      "geo": [
+        39.863,
+        -6.229
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Mirabel"
     },
     {
       "id": "placsp-agr-20404733",
@@ -647,7 +779,13 @@
       "published": "2026-09-13",
       "updated": "2026-12-01T15:12:11.024000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso740622/es_doc/index.html"
+      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso740622/es_doc/index.html",
+      "geo": [
+        43.048,
+        -2.615
+      ],
+      "geoPrec": "comunidad",
+      "geoLabel": "País Vasco"
     },
     {
       "id": "placsp-per-20232522",
@@ -674,7 +812,13 @@
       "published": "2026-08-06",
       "updated": "2026-11-17T15:50:10.974000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=s1ghpSOzUPw36J9Lctlsuw%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=s1ghpSOzUPw36J9Lctlsuw%3D%3D",
+      "geo": [
+        40.39,
+        -3.74
+      ],
+      "geoPrec": "proyecto",
+      "geoLabel": "Túneles de la línea C-5 de Cercanías de Madrid"
     },
     {
       "id": "placsp-per-20233511",
@@ -701,7 +845,13 @@
       "published": "2026-08-05",
       "updated": "2026-11-25T10:19:18.866000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=mpvySKFKAs8ZDGvgaZEVxQ%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=mpvySKFKAs8ZDGvgaZEVxQ%3D%3D",
+      "geo": [
+        40.39,
+        -3.74
+      ],
+      "geoPrec": "proyecto",
+      "geoLabel": "Túneles de la línea C-5 de Cercanías de Madrid"
     },
     {
       "id": "placsp-agr-20463502",
@@ -728,7 +878,13 @@
       "published": "2026-11-20",
       "updated": "2026-11-20T14:06:33.753000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/af6c1dbc-e417-4ddf-bcf0-b1176e1c84d3/300945650"
+      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/af6c1dbc-e417-4ddf-bcf0-b1176e1c84d3/300945650",
+      "geo": [
+        41.798,
+        1.529
+      ],
+      "geoPrec": "comunidad",
+      "geoLabel": "Cataluña"
     },
     {
       "id": "placsp-per-20836571",
@@ -782,7 +938,13 @@
       "published": "2026-11-12",
       "updated": "2026-11-16T13:45:55.986000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=XPEydpRd4q67JOCXkOhcDg%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=XPEydpRd4q67JOCXkOhcDg%3D%3D",
+      "geo": [
+        41.981,
+        -1.517
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Ribaforada"
     },
     {
       "id": "placsp-agr-20096028",
@@ -809,7 +971,13 @@
       "published": "2026-07-20",
       "updated": "2026-12-02T09:26:25.107000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contratos-publicos.comunidad.madrid/contrato-publico/obras-construccion-ampliacion-red-metro-madrid-barrio-valdebebas-tramos-1-2"
+      "placspUrl": "https://contratos-publicos.comunidad.madrid/contrato-publico/obras-construccion-ampliacion-red-metro-madrid-barrio-valdebebas-tramos-1-2",
+      "geo": [
+        40.445,
+        -3.696
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Madrid"
     },
     {
       "id": "placsp-agr-20529544",
@@ -836,7 +1004,13 @@
       "published": "2026-09-03",
       "updated": "2026-11-16T11:11:32.513000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso739418/es_doc/index.html"
+      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso739418/es_doc/index.html",
+      "geo": [
+        43.048,
+        -2.615
+      ],
+      "geoPrec": "comunidad",
+      "geoLabel": "País Vasco"
     },
     {
       "id": "placsp-agr-20508689",
@@ -863,7 +1037,13 @@
       "published": "2026-08-31",
       "updated": "2026-11-25T14:05:59.243000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/f000ccdb-7ca9-4e59-8ba3-7420189bcd9a/300950528"
+      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/f000ccdb-7ca9-4e59-8ba3-7420189bcd9a/300950528",
+      "geo": [
+        41.798,
+        1.529
+      ],
+      "geoPrec": "comunidad",
+      "geoLabel": "Cataluña"
     },
     {
       "id": "placsp-agr-20133141",
@@ -890,7 +1070,13 @@
       "published": "2026-07-13",
       "updated": "2026-11-11T16:03:26.902000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/d941b120-eb2d-424c-b67f-c71b463bdfe4/300936267"
+      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/d941b120-eb2d-424c-b67f-c71b463bdfe4/300936267",
+      "geo": [
+        41.405,
+        2.14
+      ],
+      "geoPrec": "proyecto",
+      "geoLabel": "Línea 9/10 de Barcelona · tramo central (TBM)"
     },
     {
       "id": "placsp-agr-20154707",
@@ -917,7 +1103,13 @@
       "published": "2026-07-29",
       "updated": "2026-11-04T10:03:42.408000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/b7138aad-5bef-4422-a3f9-ee6993c26563/300928161"
+      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/b7138aad-5bef-4422-a3f9-ee6993c26563/300928161",
+      "geo": [
+        41.405,
+        2.14
+      ],
+      "geoPrec": "proyecto",
+      "geoLabel": "Línea 9/10 de Barcelona · tramo central (TBM)"
     },
     {
       "id": "placsp-agr-20194197",
@@ -944,7 +1136,13 @@
       "published": "2026-11-26",
       "updated": "2026-11-30T17:11:20.783000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso733416/es_doc/index.html"
+      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso733416/es_doc/index.html",
+      "geo": [
+        43.048,
+        -2.615
+      ],
+      "geoPrec": "comunidad",
+      "geoLabel": "País Vasco"
     },
     {
       "id": "placsp-agr-19983286",
@@ -971,7 +1169,13 @@
       "published": "2026-11-05",
       "updated": "2026-11-11T09:12:05.857000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso724055/es_doc/index.html"
+      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso724055/es_doc/index.html",
+      "geo": [
+        43.277,
+        -2.064
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Usurbil"
     },
     {
       "id": "placsp-per-20106921",
@@ -1025,7 +1229,13 @@
       "published": "2026-11-05",
       "updated": "2026-11-06T13:11:54.901000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expgebizkaia3518660/es_doc/index.html"
+      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expgebizkaia3518660/es_doc/index.html",
+      "geo": [
+        43.172,
+        -3.08
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Gordexola"
     },
     {
       "id": "placsp-agr-20132382",
@@ -1052,7 +1262,13 @@
       "published": "2026-07-22",
       "updated": "2026-11-06T12:05:46.556000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/804f2449-85b2-4bb2-9709-de4d3ba5b70a/300930643"
+      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/804f2449-85b2-4bb2-9709-de4d3ba5b70a/300930643",
+      "geo": [
+        41.405,
+        2.14
+      ],
+      "geoPrec": "proyecto",
+      "geoLabel": "Línea 9/10 de Barcelona · tramo central (TBM)"
     },
     {
       "id": "placsp-agr-19896894",
@@ -1079,7 +1295,13 @@
       "published": "2026-11-05",
       "updated": "2026-11-06T13:11:38.974000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso722041/es_doc/index.html"
+      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso722041/es_doc/index.html",
+      "geo": [
+        43.048,
+        -2.615
+      ],
+      "geoPrec": "comunidad",
+      "geoLabel": "País Vasco"
     },
     {
       "id": "placsp-agr-19935173",
@@ -1106,7 +1328,13 @@
       "published": "2026-12-01",
       "updated": "2026-12-01T17:11:21.364000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso723769/es_doc/index.html"
+      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso723769/es_doc/index.html",
+      "geo": [
+        43.048,
+        -2.615
+      ],
+      "geoPrec": "comunidad",
+      "geoLabel": "País Vasco"
     },
     {
       "id": "placsp-agr-19824669",
@@ -1133,7 +1361,13 @@
       "published": "2026-06-05",
       "updated": "2026-11-09T15:11:25.681000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso718523/es_doc/index.html"
+      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso718523/es_doc/index.html",
+      "geo": [
+        43.126,
+        -2.194
+      ],
+      "geoPrec": "provincia",
+      "geoLabel": "Gipuzkoa"
     },
     {
       "id": "placsp-agr-19787649",
@@ -1160,7 +1394,13 @@
       "published": "2026-05-27",
       "updated": "2026-11-20T12:09:26.440000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/efc4f4c1-fba6-4b53-adec-98bc6f4adafb/300945324"
+      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/efc4f4c1-fba6-4b53-adec-98bc6f4adafb/300945324",
+      "geo": [
+        41.638,
+        1.854
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Castellbell i el Vilar"
     },
     {
       "id": "placsp-per-19706008",
@@ -1187,7 +1427,13 @@
       "published": "2026-11-12",
       "updated": "2026-11-13T09:54:41.302000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2FU0igzxxPrHXOjazN1Dw9Q%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2FU0igzxxPrHXOjazN1Dw9Q%3D%3D",
+      "geo": [
+        36.433,
+        -5.276
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Casares"
     },
     {
       "id": "placsp-agr-19701118",
@@ -1214,7 +1460,13 @@
       "published": "2026-11-11",
       "updated": "2026-11-13T06:00:46.096000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/2b329825-b4b6-45b4-9739-60596dcd726e/300936882"
+      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/2b329825-b4b6-45b4-9739-60596dcd726e/300936882",
+      "geo": [
+        41.422,
+        2.19
+      ],
+      "geoPrec": "proyecto",
+      "geoLabel": "Túneles urbanos de La Sagrera (Barcelona)"
     },
     {
       "id": "placsp-agr-19684018",
@@ -1241,7 +1493,13 @@
       "published": "2026-05-14",
       "updated": "2026-11-20T14:15:44.127000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/7e9e4ebf-4c5b-41ee-be82-a00cec6864e2/300945822"
+      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/7e9e4ebf-4c5b-41ee-be82-a00cec6864e2/300945822",
+      "geo": [
+        41.798,
+        1.529
+      ],
+      "geoPrec": "comunidad",
+      "geoLabel": "Cataluña"
     },
     {
       "id": "placsp-agr-19727804",
@@ -1268,7 +1526,13 @@
       "published": "2026-11-03",
       "updated": "2026-11-04T14:03:25.721000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/33d7d344-1b1d-4413-9cc2-d90068848844/300928694"
+      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/33d7d344-1b1d-4413-9cc2-d90068848844/300928694",
+      "geo": [
+        41.4,
+        2.153
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Barcelona"
     },
     {
       "id": "boe-2026-13571",
@@ -1317,7 +1581,13 @@
       "published": "2026-04-13",
       "updated": "2026-12-02T13:42:00.555000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec/perfiles-licitaciones/detalle-licitacion.jsf?idExpediente=939053"
+      "placspUrl": "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec/perfiles-licitaciones/detalle-licitacion.jsf?idExpediente=939053",
+      "geo": [
+        37.542,
+        -4.588
+      ],
+      "geoPrec": "comunidad",
+      "geoLabel": "Andalucía"
     },
     {
       "id": "placsp-agr-19574846",
@@ -1344,7 +1614,13 @@
       "published": "2026-12-01",
       "updated": "2026-12-02T14:03:18.108000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/5132fe52-45c9-4fe9-b225-d8f0533ab885/300958572"
+      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/5132fe52-45c9-4fe9-b225-d8f0533ab885/300958572",
+      "geo": [
+        41.798,
+        1.529
+      ],
+      "geoPrec": "comunidad",
+      "geoLabel": "Cataluña"
     },
     {
       "id": "placsp-per-19403772",
@@ -1398,7 +1674,13 @@
       "published": "2026-10-19",
       "updated": "2026-11-02T09:00:00+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=IZi1mvoKP5DzAq95uGTrDQ%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=IZi1mvoKP5DzAq95uGTrDQ%3D%3D",
+      "geo": [
+        40.405,
+        -3.735
+      ],
+      "geoPrec": "proyecto",
+      "geoLabel": "Soterramiento de la A-5 (Madrid)"
     },
     {
       "id": "placsp-agr-19343542",
@@ -1425,7 +1707,13 @@
       "published": "2026-11-03",
       "updated": "2026-11-18T18:01:00.152000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/1e61dd0d-927d-4998-b85d-540a698d07fb/300936692"
+      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/1e61dd0d-927d-4998-b85d-540a698d07fb/300936692",
+      "geo": [
+        41.405,
+        2.14
+      ],
+      "geoPrec": "proyecto",
+      "geoLabel": "Línea 9/10 de Barcelona · tramo central (TBM)"
     },
     {
       "id": "placsp-per-19187978",
@@ -1452,7 +1740,13 @@
       "published": "2026-11-10",
       "updated": "2026-11-23T08:05:38.790000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=zPDKSDOMsqNt5r0ngvMetA%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=zPDKSDOMsqNt5r0ngvMetA%3D%3D",
+      "geo": [
+        39.285,
+        -0.44
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Benifaió"
     },
     {
       "id": "boe-2026-8350",
@@ -1472,7 +1766,13 @@
       "historical": true,
       "awarded": true,
       "boeUrl": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-8350",
-      "placspUrl": "https://contrataciondelestado.es/wps/portal/licRecientes"
+      "placspUrl": "https://contrataciondelestado.es/wps/portal/licRecientes",
+      "geo": [
+        43.181,
+        -2.032
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Villabona"
     },
     {
       "id": "placsp-per-19008732",
@@ -1499,7 +1799,13 @@
       "published": "2026-12-04",
       "updated": "2026-12-14T08:06:01.070000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ltEuDNTmNoiP66GS%2BONYvQ%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ltEuDNTmNoiP66GS%2BONYvQ%3D%3D",
+      "geo": [
+        42.83,
+        -2.452
+      ],
+      "geoPrec": "provincia",
+      "geoLabel": "Araba"
     },
     {
       "id": "boe-2026-3253",
@@ -1545,7 +1851,13 @@
       "published": "2026-01-21",
       "updated": "2026-11-12T14:41:21.868000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec/perfiles-licitaciones/detalle-licitacion.jsf?idExpediente=908586"
+      "placspUrl": "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec/perfiles-licitaciones/detalle-licitacion.jsf?idExpediente=908586",
+      "geo": [
+        37.542,
+        -4.588
+      ],
+      "geoPrec": "comunidad",
+      "geoLabel": "Andalucía"
     },
     {
       "id": "boe-2026-3256",
@@ -1591,7 +1903,13 @@
       "published": "2026-01-26",
       "updated": "2026-11-30T14:11:42.268000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contratos-publicos.comunidad.madrid/contrato-publico/servicio-redaccion-proyecto-construccion-nueva-estacion-linea-9-metro-desarrollos"
+      "placspUrl": "https://contratos-publicos.comunidad.madrid/contrato-publico/servicio-redaccion-proyecto-construccion-nueva-estacion-linea-9-metro-desarrollos",
+      "geo": [
+        41.405,
+        2.14
+      ],
+      "geoPrec": "proyecto",
+      "geoLabel": "Línea 9/10 de Barcelona · tramo central (TBM)"
     },
     {
       "id": "boe-2026-5428",
@@ -1638,7 +1956,13 @@
       "published": "2026-01-23",
       "updated": "2026-11-17T12:56:24.655000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contratos-publicos.comunidad.madrid/contrato-publico/contrato-servicios-redaccion-proyecto-construccion-nuevas-cocheras-madrid-nuevo"
+      "placspUrl": "https://contratos-publicos.comunidad.madrid/contrato-publico/contrato-servicios-redaccion-proyecto-construccion-nuevas-cocheras-madrid-nuevo",
+      "geo": [
+        40.472,
+        -3.682
+      ],
+      "geoPrec": "proyecto",
+      "geoLabel": "Metro de Madrid · Línea 1 a Madrid Nuevo Norte"
     },
     {
       "id": "boe-2026-3803",
@@ -1684,7 +2008,13 @@
       "published": "2026-11-04",
       "updated": "2026-11-05T09:16:45.560000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=se3UoeFA55YzjChw4z%2FXvw%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=se3UoeFA55YzjChw4z%2FXvw%3D%3D",
+      "geo": [
+        38.354,
+        -0.555
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Alicante"
     },
     {
       "id": "placsp-per-17890599",
@@ -1711,7 +2041,13 @@
       "published": "2025-08-26",
       "updated": "2026-11-10T13:31:50.380000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=KQfCxiUXSHTkY6rls5tG9A%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=KQfCxiUXSHTkY6rls5tG9A%3D%3D",
+      "geo": [
+        42.35,
+        -3.683
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Burgos"
     },
     {
       "id": "placsp-per-17261077",
@@ -1738,7 +2074,13 @@
       "published": "2025-07-20",
       "updated": "2026-11-04T13:47:42.211000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=06aWrh0Kci9LAIVZdUs8KA%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=06aWrh0Kci9LAIVZdUs8KA%3D%3D",
+      "geo": [
+        41.621,
+        -1.064
+      ],
+      "geoPrec": "provincia",
+      "geoLabel": "Zaragoza"
     },
     {
       "id": "placsp-agr-16109695",
@@ -1765,7 +2107,13 @@
       "published": "2025-03-18",
       "updated": "2026-11-20T09:12:07.632000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso564550/es_doc/index.html"
+      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso564550/es_doc/index.html",
+      "geo": [
+        43.254,
+        -2.939
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Bilbao"
     },
     {
       "id": "placsp-per-15939053",
@@ -1792,7 +2140,13 @@
       "published": "2025-03-10",
       "updated": "2026-12-02T16:30:56.820000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=lj43I6T50kl9Zh%2FyRJgM8w%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=lj43I6T50kl9Zh%2FyRJgM8w%3D%3D",
+      "geo": [
+        39.602,
+        -0.724
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Pedralba"
     },
     {
       "id": "placsp-agr-14618301",
@@ -1819,7 +2173,13 @@
       "published": "2025-05-06",
       "updated": "2026-11-20T14:42:26.632000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec/perfiles-licitaciones/detalle-licitacion.jsf?idExpediente=661618"
+      "placspUrl": "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec/perfiles-licitaciones/detalle-licitacion.jsf?idExpediente=661618",
+      "geo": [
+        37.42,
+        -5.97
+      ],
+      "geoPrec": "proyecto",
+      "geoLabel": "Metro de Sevilla · Línea 3 Norte (Pino Montano–Prado de San Sebastián)"
     },
     {
       "id": "placsp-agr-14631320",
@@ -1846,7 +2206,13 @@
       "published": "2024-10-08",
       "updated": "2026-11-30T17:11:26.098000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso502548/es_doc/index.html"
+      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso502548/es_doc/index.html",
+      "geo": [
+        43.048,
+        -2.615
+      ],
+      "geoPrec": "comunidad",
+      "geoLabel": "País Vasco"
     },
     {
       "id": "placsp-agr-14505141",
@@ -1873,7 +2239,13 @@
       "published": "2024-07-03",
       "updated": "2026-11-23T17:11:19.198000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expgebizkaia2514437/es_doc/index.html"
+      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expgebizkaia2514437/es_doc/index.html",
+      "geo": [
+        43.275,
+        -2.93
+      ],
+      "geoPrec": "proyecto",
+      "geoLabel": "Rehabilitación integral de los túneles de Artxanda (Bilbao)"
     },
     {
       "id": "placsp-per-14334432",
@@ -1900,7 +2272,13 @@
       "published": "2024-05-31",
       "updated": "2026-11-23T11:51:17.284000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=XsaUM%2BYlqaN4zIRvjBVCSw%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=XsaUM%2BYlqaN4zIRvjBVCSw%3D%3D",
+      "geo": [
+        40.477,
+        -3.689
+      ],
+      "geoPrec": "proyecto",
+      "geoLabel": "Prolongación de la Castellana / Parque Castellana (Madrid Nuevo Norte)"
     },
     {
       "id": "placsp-per-12710920",
@@ -1927,7 +2305,13 @@
       "published": "2024-11-05",
       "updated": "2026-12-05T00:18:08.885000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ZNOkRT%2BsbnLjHF5qKI4aaw%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ZNOkRT%2BsbnLjHF5qKI4aaw%3D%3D",
+      "geo": [
+        41.798,
+        1.529
+      ],
+      "geoPrec": "comunidad",
+      "geoLabel": "Cataluña"
     },
     {
       "id": "placsp-agr-12147493",
@@ -1954,7 +2338,13 @@
       "published": "2023-06-23",
       "updated": "2026-11-23T17:11:18.106000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expgebizkaia1917841/es_doc/index.html"
+      "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expgebizkaia1917841/es_doc/index.html",
+      "geo": [
+        43.26,
+        -2.801
+      ],
+      "geoPrec": "provincia",
+      "geoLabel": "Bizkaia"
     },
     {
       "id": "placsp-agr-11946583",
@@ -1981,7 +2371,13 @@
       "published": "2024-05-10",
       "updated": "2026-11-19T12:42:07.760000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contratos-publicos.comunidad.madrid/contrato-publico/servicio-redaccion-proyecto-ampliacion-sur-linea-11-metro-madrid"
+      "placspUrl": "https://contratos-publicos.comunidad.madrid/contrato-publico/servicio-redaccion-proyecto-ampliacion-sur-linea-11-metro-madrid",
+      "geo": [
+        40.395,
+        -3.69
+      ],
+      "geoPrec": "proyecto",
+      "geoLabel": "Metro de Madrid · Línea 11 (Gran Diagonal)"
     },
     {
       "id": "boe-b-2026-26826",
@@ -2005,7 +2401,13 @@
       "fuente": "BOE",
       "proyecto": null,
       "awarded": true,
-      "cerrada": true
+      "cerrada": true,
+      "geo": [
+        41.731,
+        1.984
+      ],
+      "geoPrec": "provincia",
+      "geoLabel": "Barcelona"
     },
     {
       "id": "boe-b-2026-28292",
@@ -2077,7 +2479,13 @@
       "fuente": "BOE",
       "proyecto": null,
       "awarded": true,
-      "cerrada": true
+      "cerrada": true,
+      "geo": [
+        36.565,
+        -5.866
+      ],
+      "geoPrec": "provincia",
+      "geoLabel": "Cádiz"
     },
     {
       "id": "boe-b-2026-30914",
@@ -2125,7 +2533,13 @@
       "fuente": "BOE",
       "proyecto": null,
       "awarded": true,
-      "cerrada": true
+      "cerrada": true,
+      "geo": [
+        41.67,
+        -0.913
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Zaragoza"
     },
     {
       "id": "boe-b-2026-33217",
@@ -2149,7 +2563,13 @@
       "fuente": "BOE",
       "proyecto": null,
       "awarded": true,
-      "cerrada": true
+      "cerrada": true,
+      "geo": [
+        39.345,
+        -0.783
+      ],
+      "geoPrec": "provincia",
+      "geoLabel": "València"
     },
     {
       "id": "placsp-per-20798166",
@@ -2176,7 +2596,13 @@
       "published": "2026-10-30",
       "updated": "2026-11-06T08:05:25.568000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Yz2KFcxlI%2Fu5HQrHoP3G5A%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Yz2KFcxlI%2Fu5HQrHoP3G5A%3D%3D",
+      "geo": [
+        42.329,
+        2.105
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Planoles"
     },
     {
       "id": "placsp-per-20798170",
@@ -2203,7 +2629,13 @@
       "published": "2026-10-30",
       "updated": "2026-11-06T08:05:24.941000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=nJOwtz8DQkweIBJRHQiPkQ%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=nJOwtz8DQkweIBJRHQiPkQ%3D%3D",
+      "geo": [
+        42.329,
+        2.105
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Planoles"
     },
     {
       "id": "placsp-per-20934349",
@@ -2230,7 +2662,13 @@
       "published": "2026-10-27",
       "updated": "2026-11-17T21:01:21.926000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=RMemfkxlBB%2BP66GS%2BONYvQ%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=RMemfkxlBB%2BP66GS%2BONYvQ%3D%3D",
+      "geo": [
+        42.32,
+        -7.82
+      ],
+      "geoPrec": "proyecto",
+      "geoLabel": "Túnel de Rante (Ourense)"
     },
     {
       "id": "placsp-per-20934755",
@@ -2257,7 +2695,13 @@
       "published": "2026-11-17",
       "updated": "2026-11-17T11:15:41.316000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=EZLb04ni8Rfmnwcj%2BxbdTg%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=EZLb04ni8Rfmnwcj%2BxbdTg%3D%3D",
+      "geo": [
+        40.445,
+        -3.696
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Madrid"
     },
     {
       "id": "placsp-per-20934774",
@@ -2365,7 +2809,13 @@
       "published": "2026-11-20",
       "updated": "2026-11-20T12:27:10.509000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=knu4%2B%2BH71duExvMJXBMHHQ%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=knu4%2B%2BH71duExvMJXBMHHQ%3D%3D",
+      "geo": [
+        40.445,
+        -3.696
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Madrid"
     },
     {
       "id": "placsp-per-21009907",
@@ -2392,7 +2842,13 @@
       "published": "2026-11-24",
       "updated": "2026-11-24T08:20:31.655000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=3YUXGBJvLQ9Vq4S9zvaQpQ%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=3YUXGBJvLQ9Vq4S9zvaQpQ%3D%3D",
+      "geo": [
+        40.445,
+        -3.696
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Madrid"
     },
     {
       "id": "placsp-agr-20891281",
@@ -2419,7 +2875,13 @@
       "published": "2026-11-11",
       "updated": "2026-11-11T14:08:57.091000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/402f4c1b-c6d7-4382-a9e9-f08b040d103d/300936010"
+      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/402f4c1b-c6d7-4382-a9e9-f08b040d103d/300936010",
+      "geo": [
+        41.798,
+        1.529
+      ],
+      "geoPrec": "comunidad",
+      "geoLabel": "Cataluña"
     },
     {
       "id": "placsp-agr-20891299",
@@ -2446,7 +2908,13 @@
       "published": "2026-11-11",
       "updated": "2026-11-11T14:05:00.966000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/7d3185f0-6e00-420c-886f-cdfa8e4034e3/300935619"
+      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/7d3185f0-6e00-420c-886f-cdfa8e4034e3/300935619",
+      "geo": [
+        41.4,
+        2.153
+      ],
+      "geoPrec": "municipio",
+      "geoLabel": "Barcelona"
     },
     {
       "id": "placsp-agr-20909933",
@@ -2473,7 +2941,13 @@
       "published": "2026-11-13",
       "updated": "2026-11-13T12:04:26.619000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/6ded6fb4-de89-43d0-8d72-70c0a9937f2d/300938100"
+      "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/6ded6fb4-de89-43d0-8d72-70c0a9937f2d/300938100",
+      "geo": [
+        41.798,
+        1.529
+      ],
+      "geoPrec": "comunidad",
+      "geoLabel": "Cataluña"
     }
   ]
 }
