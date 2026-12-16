@@ -18,6 +18,7 @@
     --proyectos:#2563eb; --licitaciones:#0f766e; --noticias:#d97706; --mapa:#6a4ce2;
     --good:#0aac23; --teal:#0f9b8e; --warn:#fbb315; --blue:#257de0; --gray:#8a909a; --violet:#6a4ce2; --amber:#e08a00;
     --tint:rgba(16,24,40,0.04);
+    --sea:#e9eff5; --land:#ffffff; --land-nb:#f3f4f6; --land-line:#c9ced6; --land-border:#8f97a3;
   }
   @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
     color-scheme:dark;
@@ -30,6 +31,7 @@
     --proyectos:#5c9bff; --licitaciones:#2dd4bf; --noticias:#f0a93a; --mapa:#a594f0;
     --teal:#2dd4bf; --blue:#4a9bff; --gray:#9aa3af; --violet:#a594f0; --amber:#f0a93a;
     --tint:rgba(255,255,255,0.05);
+    --sea:#0e1216; --land:#22262b; --land-nb:#171a1e; --land-line:#363b42; --land-border:#59616c;
   }}
   :root[data-theme="dark"]{
     color-scheme:dark;
@@ -42,6 +44,7 @@
     --proyectos:#5c9bff; --licitaciones:#2dd4bf; --noticias:#f0a93a; --mapa:#a594f0;
     --teal:#2dd4bf; --blue:#4a9bff; --gray:#9aa3af; --violet:#a594f0; --amber:#f0a93a;
     --tint:rgba(255,255,255,0.05);
+    --sea:#0e1216; --land:#22262b; --land-nb:#171a1e; --land-line:#363b42; --land-border:#59616c;
   }
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
   *{box-sizing:border-box}
@@ -176,7 +179,11 @@
   .pin:hover{transform:scale(1.25)}
   .pin.open{box-shadow:0 0 0 4px color-mix(in srgb,var(--pc) 30%,transparent),0 1px 4px rgba(0,0,0,.35)}
   .clus{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surface);color:var(--ink);border:2px solid var(--mapa);font-weight:700;font-size:13px;box-shadow:0 1px 5px rgba(0,0,0,.3)}
-  .leaflet-container{font-family:inherit;background:var(--surface-2)}
+  .leaflet-container{font-family:inherit;background:var(--sea)!important}
+  .map-box,.canarias{background:var(--sea)!important}
+  path.geo-es{fill:var(--land);fill-opacity:1;stroke:var(--land-line);stroke-width:.8px}
+  path.geo-nb{fill:var(--land-nb);fill-opacity:1;stroke:var(--land-line);stroke-width:.6px}
+  path.geo-out{fill:none;stroke:var(--land-border);stroke-width:1.3px}
   .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-hover)}
   .leaflet-popup-content{margin:14px 16px;min-width:270px;font-size:13px;line-height:1.5}
   .leaflet-container a.leaflet-popup-close-button{color:var(--ink-2)}
@@ -516,11 +523,8 @@ document.getElementById('q').addEventListener('input',renderLic);
 route();
 
 /* ===================== MAPA ===================== */
-var PROY=null, MAP=null, MAPCAN=null, TILES=[], MAPLAYERS={}, MAPOFF=new Set();
+var PROY=null, GEO=null, MAP=null, MAPCAN=null, MAPLAYERS={}, MAPOFF=new Set();
 const LIC={abierta:{label:'Abierta',color:'var(--good)'},cerrada:{label:'Cerrada',color:'var(--blue)'},'sin licitar':{label:'Sin licitar',color:'var(--gray)'}};
-function isDark(){ const t=document.documentElement.getAttribute('data-theme'); return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches; }
-function tileUrl(){ return 'https://{s}.basemaps.cartocdn.com/'+(isDark()?'dark_all':'light_all')+'/{z}/{x}/{y}{r}.png'; }
-function refreshTiles(){ TILES.forEach(t=>t.setUrl(tileUrl())); }
 function projOpenTenders(p){ return (DATA||[]).filter(t=>t.proyecto===p.nombre && ['open','soon'].includes(statusOf(t))); }
 function projLic(p){ return projOpenTenders(p).length? 'abierta' : (LIC[p.licitacion]?p.licitacion:'cerrada'); }
 function allProjects(){ const out=[]; (PROY&&PROY.categorias||[]).forEach(c=>(c.proyectos||[]).forEach(p=>{ if(Array.isArray(p.coords)&&p.coords.length===2) out.push({...p,cat:c.nombre}); })); return out; }
@@ -539,18 +543,20 @@ function popupHtml(p){
 function pinIcon(st){ return L.divIcon({className:'',html:`<div class="pin ${st==='abierta'?'open':''}" style="--pc:${LIC[st].color}"></div>`,iconSize:[18,18],iconAnchor:[9,9],popupAnchor:[0,-8]}); }
 function buildMap(){
   if(typeof L==='undefined'){ document.getElementById('map').innerHTML='<div class="empty" style="margin:20px">No se pudo cargar la librería del mapa.</div>'; return; }
-  const attrib='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
-  MAP=L.map('map',{zoomControl:true,scrollWheelZoom:true,minZoom:5,maxZoom:15}).fitBounds([[36.0,-9.4],[43.8,3.4]]);
-  TILES.push(L.tileLayer(tileUrl(),{attribution:attrib,subdomains:'abcd',maxZoom:19}).addTo(MAP));
-  MAPCAN=L.map('mapCan',{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false}).fitBounds([[27.6,-18.2],[29.4,-13.4]]);
-  TILES.push(L.tileLayer(tileUrl(),{subdomains:'abcd'}).addTo(MAPCAN));
+  MAP=L.map('map',{zoomControl:true,scrollWheelZoom:true,minZoom:5,maxZoom:11,zoomSnap:0.25,maxBounds:[[33.0,-13.5],[46.5,7.5]],maxBoundsViscosity:0.8}).fitBounds([[36.0,-9.4],[43.8,3.4]]);
+  MAP.attributionControl.setPrefix(false).addAttribution('Cartografía: IGN (es-atlas) · Natural Earth');
+  MAPCAN=L.map('mapCan',{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false,zoomSnap:0.25}).fitBounds([[27.6,-18.2],[29.4,-13.4]]);
+  if(GEO) [MAP,MAPCAN].forEach(m=>{
+    L.geoJSON(GEO,{interactive:false,filter:f=>f.properties.t==='nb',style:{className:'geo-nb'}}).addTo(m);
+    L.geoJSON(GEO,{interactive:false,filter:f=>f.properties.t==='es',style:{className:'geo-es'}}).addTo(m);
+  });
   renderMap();
 }
 function renderMap(){
   if(!MAP) return;
   Object.values(MAPLAYERS).forEach(l=>l.remove()); MAPLAYERS={};
   const ps=allProjects(), counts={abierta:0,cerrada:0,'sin licitar':0}, rows=[];
-  const clus=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:38,spiderfyOnMaxZoom:true,iconCreateFunction:c=>L.divIcon({className:'',html:`<div class="clus">${c.getChildCount()}</div>`,iconSize:[34,34]})});
+  const clus=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:38,disableClusteringAtZoom:10,spiderfyOnMaxZoom:true,iconCreateFunction:c=>L.divIcon({className:'',html:`<div class="clus">${c.getChildCount()}</div>`,iconSize:[34,34]})});
   const can=L.layerGroup();
   ps.forEach(p=>{
     const st=projLic(p); counts[st]++; rows.push([p,st]);
@@ -569,8 +575,6 @@ document.querySelector('#canPop .x').addEventListener('click',()=>{ document.get
 document.getElementById('mapLegend').addEventListener('click',e=>{ const b=e.target.closest('.lg'); if(!b) return; const k=b.dataset.k; MAPOFF.has(k)?MAPOFF.delete(k):MAPOFF.add(k); renderMap(); });
 var mapReady=null;
 function showMap(){ if(!mapReady) return; mapReady.then(()=>{ if(!MAP) buildMap(); else renderMap(); setTimeout(()=>{ MAP&&MAP.invalidateSize(); MAPCAN&&MAPCAN.invalidateSize(); },60); }); }
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',refreshTiles);
-new MutationObserver(refreshTiles).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
 const pData=fetch('data.json?t='+Date.now()).then(r=>r.json()).then(j=>{
   DATA=j.tenders||[];
@@ -580,7 +584,8 @@ const pData=fetch('data.json?t='+Date.now()).then(r=>r.json()).then(j=>{
 
 const pProy=fetch('proyectos.json?t='+Date.now()).then(r=>r.json()).then(j=>{ PROY=j; renderProyectos(j); document.getElementById('cntMapa').textContent=allProjects().length+' puntos'; }).catch(err=>{ document.getElementById('proyectosWrap').innerHTML='<div class="empty">No se pudieron cargar los proyectos (proyectos.json).</div>'; console.error(err); });
 
-mapReady=Promise.allSettled([pData,pProy]);
+const pGeo=fetch('espana.json').then(r=>r.json()).then(g=>{ GEO=g; }).catch(e=>console.error(e));
+mapReady=Promise.allSettled([pData,pProy,pGeo]);
 if((location.hash||'').replace('#','')==='mapa') showMap();
 
 fetch('noticias.json?t='+Date.now()).then(r=>r.json()).then(renderNoticias).catch(err=>{ document.getElementById('newsWrap').innerHTML='<div class="empty">No se pudieron cargar las noticias (noticias.json).</div>'; console.error(err); });
