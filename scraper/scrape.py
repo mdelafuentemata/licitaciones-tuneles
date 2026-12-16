@@ -72,6 +72,18 @@ SLEEP_BOE = 0.3
 PLACSP_DAYS = int(os.environ.get("PLACSP_DAYS") or 10)
 PLACSP_ZIP_MONTHS = int(os.environ.get("PLACSP_ZIP_MONTHS") or 0)
 PLACSP_MAX_PAGES = int(os.environ.get("PLACSP_MAX_PAGES") or 400)
+# Tiempo máximo para la PLACSP: si no responde, se sigue con lo descargado y se publica igualmente
+PLACSP_BUDGET_MIN = float(os.environ.get("PLACSP_BUDGET_MIN") or 60)
+PLACSP_DEADLINE = time.time() + PLACSP_BUDGET_MIN * 60
+
+
+class PlacspTimeout(RuntimeError):
+    pass
+
+
+def _check_placsp_budget(url: str) -> None:
+    if "contrataciondelestado" in url and time.time() > PLACSP_DEADLINE:
+        raise PlacspTimeout(f"presupuesto de {PLACSP_BUDGET_MIN:.0f} min para la PLACSP agotado")
 BOE_DAYS = int(os.environ.get("BOE_DAYS") or 8)
 SOURCES = {s.strip() for s in (os.environ.get("SOURCES") or "boe,placsp").split(",")}
 DRY_RUN = os.environ.get("DRY_RUN") == "1"
@@ -177,9 +189,10 @@ def http_get(url: str, stream: bool = False, accept: str = "*/*") -> requests.Re
     """GET con reintentos (la PLACSP corta conexiones de forma intermitente)."""
     last = None
     for attempt in range(6):
+        _check_placsp_budget(url)
         try:
             r = requests.get(url, headers={"User-Agent": USER_AGENT, "Accept": accept},
-                             timeout=(30, 300), stream=stream)
+                             timeout=(30, 120 if "contrataciondelestado" in url else 300), stream=stream)
             if 400 <= r.status_code < 500 and r.status_code != 429:
                 r.raise_for_status()  # error definitivo (p. ej. 404 de un BOE inexistente): sin reintentos
             r.raise_for_status()
@@ -194,6 +207,8 @@ def http_get(url: str, stream: bool = False, accept: str = "*/*") -> requests.Re
             continue
         except Exception as e:  # noqa: BLE001
             last = e
+            if isinstance(e, PlacspTimeout):
+                raise
             wait = 15 * (attempt + 1)
             print(f"  ! {type(e).__name__} en {url[:90]}… reintento en {wait}s", file=sys.stderr)
             time.sleep(wait)
@@ -386,6 +401,7 @@ def walk_zip(url: str):
         r = http_get(url, stream=True)
         size = 0
         for chunk in r.iter_content(1 << 20):
+            _check_placsp_budget(url)
             f.write(chunk)
             size += len(chunk)
         print(f"   ZIP {size / 1e6:.0f} MB")

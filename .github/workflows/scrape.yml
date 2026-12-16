@@ -14,6 +14,9 @@ on:
       placsp_meses_zip:
         description: "Carga inicial desde ZIP mensuales de la PLACSP: nº de meses (0 = no)"
         default: "0"
+      placsp_minutos:
+        description: "Tiempo máximo (min) dedicado a la PLACSP antes de publicar con lo que haya (por defecto 60)"
+        default: "60"
 
 permissions:
   contents: write          # Necesario para hacer push del data.json actualizado
@@ -50,6 +53,7 @@ jobs:
         env:
           PLACSP_DAYS: ${{ inputs.placsp_dias }}
           PLACSP_ZIP_MONTHS: ${{ inputs.placsp_meses_zip }}
+          PLACSP_BUDGET_MIN: ${{ inputs.placsp_minutos }}
         run: python scraper/scrape.py
 
       - name: Commit changes
