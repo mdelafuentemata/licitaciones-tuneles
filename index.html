@@ -182,6 +182,13 @@
   .tpin:hover{transform:scale(1.2)}
   .tpin.open{background:var(--pc);color:#fff;border:2px solid var(--surface);box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 45%,transparent),0 1px 4px rgba(0,0,0,.35)}
   .tpin.closed{background:var(--surface);color:var(--pc);border:2px solid var(--pc);opacity:.9}
+  .ppin{width:24px;height:24px;border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;line-height:1;border:2px solid var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .12s;cursor:pointer}
+  .ppin:hover{transform:scale(1.2)}
+  .ppin.mini{width:14px;height:14px;border-width:2px;cursor:inherit;flex:none}
+  .ppin.mini:hover{transform:none}
+  .ppin.p-open{background:var(--good);color:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 35%,transparent),0 1px 4px rgba(0,0,0,.35)}
+  .ppin.p-closed{background:var(--ink-2);color:var(--surface)}
+  .ppin.p-none{background:var(--line-strong);color:var(--ink)}
   .pin.num{display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:800;line-height:1;border-width:2px}
   .muted{color:var(--ink-2)}
   .pp-row .k{line-height:1.35}
@@ -265,9 +272,7 @@
   @media (max-width:860px){ .grid{grid-template-columns:1fr} .menu{grid-template-columns:1fr} .kpis{grid-template-columns:repeat(2,1fr)} .hero h1{font-size:25px} }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 </head>
 <body>
 
@@ -574,6 +579,7 @@ route();
 
 /* ===================== MAPA ===================== */
 var PROY=null, GEO=null, MAP=null, MAPCAN=null, MAPLAYERS={}, MAPOFF=new Set();
+const PCLS={abierta:'p-open',cerrada:'p-closed','sin licitar':'p-none'};
 const LIC={abierta:{label:'Licitación abierta',short:'Abierta',color:'var(--good)'},cerrada:{label:'Licitación cerrada',short:'Cerrada',color:'var(--ink-2)'},'sin licitar':{label:'Sin licitar',short:'Sin licitar',color:'var(--line-strong)'}};
 const CL={obra:{label:'Obra',color:'var(--blue)'},ingenieria:{label:'Ingeniería',color:'var(--noticias)'}};
 const PRANK={proyecto:0,municipio:1,provincia:2,comunidad:3};
@@ -623,10 +629,12 @@ function projPopup(pr){
   h+= n? pr.tenders.map(tenderItem).join('') : `<div class="muted" style="font-size:12px">No hay licitaciones de túnel registradas para este proyecto en los últimos 12 meses.</div>`;
   return h;
 }
-function projIcon(pr){ const n=pr.tenders.length, sz=n?24:16; return L.divIcon({className:'',html:`<div class="pin ${pr.lic==='abierta'?'open':''} ${n?'num':''}" style="--pc:${LIC[pr.lic].color};width:${sz}px;height:${sz}px">${n||''}</div>`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2],popupAnchor:[0,-sz/2]}); }
+function projIcon(pr){ const n=pr.tenders.length, cls={abierta:'p-open',cerrada:'p-closed','sin licitar':'p-none'}[pr.lic]; return L.divIcon({className:'',html:`<div class="ppin ${cls}">${n||''}</div>`,iconSize:[24,24],iconAnchor:[12,12],popupAnchor:[0,-12]}); }
+/* Separa proyectos con coordenadas (casi) idénticas para que no se oculten */
+function spread(list){ const groups=[]; list.forEach(pr=>{ if(!pr.coords) return; const g=groups.find(g=>Math.abs(g.c[0]-pr.coords[0])<0.03&&Math.abs(g.c[1]-pr.coords[1])<0.04); if(g) g.m.push(pr); else groups.push({c:pr.coords,m:[pr]}); }); groups.forEach(g=>{ if(g.m.length<2){ g.m[0].pos=g.m[0].coords; return; } const r=0.018+0.006*g.m.length; g.m.forEach((pr,i)=>{ const a=2*Math.PI*i/g.m.length; pr.pos=[g.c[0]+Math.sin(a)*r, g.c[1]+Math.cos(a)*r*1.3]; }); }); }
 function buildMap(){
   if(typeof L==='undefined'){ document.getElementById('map').innerHTML='<div class="empty" style="margin:20px">No se pudo cargar la librería del mapa.</div>'; return; }
-  MAP=L.map('map',{zoomControl:true,scrollWheelZoom:true,minZoom:5,maxZoom:11,zoomSnap:0.25,maxBounds:[[33.0,-13.5],[46.5,7.5]],maxBoundsViscosity:0.8}).fitBounds([[36.0,-9.4],[43.8,3.4]]);
+  MAP=L.map('map',{zoomControl:true,scrollWheelZoom:true,minZoom:5,maxZoom:13,zoomSnap:0.25,maxBounds:[[33.0,-13.5],[46.5,7.5]],maxBoundsViscosity:0.8}).fitBounds([[36.0,-9.4],[43.8,3.4]]);
   MAP.attributionControl.setPrefix(false).addAttribution('Cartografía: IGN (es-atlas) · Natural Earth');
   MAPCAN=L.map('mapCan',{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false,zoomSnap:0.25}).fitBounds([[27.6,-18.2],[29.4,-13.3]]);
   if(GEO) [MAP,MAPCAN].forEach(m=>{
@@ -636,27 +644,27 @@ function buildMap(){
   MAP.on('popupopen',()=>{ document.getElementById('canPop').hidden=true; });
   renderMap();
 }
-function chip(key,label,n){ return `<button type="button" class="lg ${MAPOFF.has(key)?'off':''}" data-k="${key}" aria-pressed="${!MAPOFF.has(key)}"><span class="sw" style="--pc:${LIC[key].color}"></span>${label}<span class="n">${n}</span></button>`; }
+function chip(key,label,n){ return `<button type="button" class="lg ${MAPOFF.has(key)?'off':''}" data-k="${key}" aria-pressed="${!MAPOFF.has(key)}"><span class="ppin mini ${PCLS[key]}"></span>${label}<span class="n">${n}</span></button>`; }
 function renderMap(){
   if(!MAP) return;
   Object.values(MAPLAYERS).forEach(l=>l.remove()); MAPLAYERS={};
   const {list,pool}=mapProjects(), cnt={abierta:0,cerrada:0,'sin licitar':0};
   list.forEach(pr=>cnt[pr.lic]++);
-  const clus=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:36,disableClusteringAtZoom:10,spiderfyOnMaxZoom:true,iconCreateFunction:c=>{ const ms=c.getAllChildMarkers(), no=ms.filter(m=>m.options.isOpen).length; return L.divIcon({className:'',html:`<div class="clus ${no?'has-open':''}">${ms.length}${no?`<span class="ob">${no}</span>`:''}</div>`,iconSize:[34,34]}); }});
+  const clus=L.layerGroup(); spread(list);
   const can=L.layerGroup(), noloc=[]; let shown=0;
   list.forEach(pr=>{
     if(MAPOFF.has(pr.lic)) return;
     if(!pr.coords){ noloc.push(pr); return; }
     shown++;
-    const opt={icon:projIcon(pr),title:pr.nombre,isOpen:pr.lic==='abierta',zIndexOffset:pr.lic==='abierta'?500:0};
-    if(pr.coords[0]<30) L.marker(pr.coords,opt).on('click',()=>{ MAP.closePopup(); document.getElementById('canPopBody').innerHTML=projPopup(pr); document.getElementById('canPop').hidden=false; }).addTo(can);
-    else clus.addLayer(L.marker(pr.coords,{...opt,riseOnHover:true}).bindPopup(()=>projPopup(pr),{maxWidth:420,minWidth:320,maxHeight:430}));
+    const opt={icon:projIcon(pr),title:pr.nombre,zIndexOffset:pr.lic==='abierta'?1000:(pr.lic==='cerrada'?500:0)};
+    if(pr.pos[0]<30) L.marker(pr.pos,opt).on('click',()=>{ MAP.closePopup(); document.getElementById('canPopBody').innerHTML=projPopup(pr); document.getElementById('canPop').hidden=false; }).addTo(can);
+    else clus.addLayer(L.marker(pr.pos,{...opt,riseOnHover:true}).bindPopup(()=>projPopup(pr),{maxWidth:420,minWidth:320,maxHeight:430}));
   });
   clus.addTo(MAP); can.addTo(MAPCAN); MAPLAYERS={clus,can};
   document.getElementById('mapLegend').innerHTML=`<div class="lg-row">${chip('abierta','Con licitación abierta',cnt.abierta)}${chip('cerrada','Licitación cerrada',cnt.cerrada)}${chip('sin licitar','Sin licitar',cnt['sin licitar'])}<span class="hint">Pulsa para mostrar u ocultar</span></div>`;
   const linked=list.reduce((s,pr)=>s+pr.tenders.length,0);
-  document.getElementById('mapSummary').innerHTML=`<b>${list.length}</b> proyectos con <b>${linked}</b> licitaciones vinculadas: todas las de la sección <a href="#licitaciones">Licitaciones</a> (${pool.filter(isOpen).length} abiertas). El número de cada punto indica cuántas licitaciones tiene el proyecto.`;
-  document.getElementById('mapUnloc').innerHTML=noloc.length?`<h3>Proyectos sin ubicación concreta <span class="count">${noloc.length}</span></h3><p class="section-intro">Contratos de ámbito nacional o de toda una red (inspecciones, acuerdos marco…).</p>`+noloc.map(pr=>`<details class="ul-proj"><summary><span class="sw" style="--pc:${LIC[pr.lic].color}"></span><b>${esc(pr.nombre)}</b><span class="muted"> · ${pr.tenders.length} licitación${pr.tenders.length===1?'':'es'}</span></summary><div class="ul-body">${projPopup(pr)}</div></details>`).join(''):'';
+  document.getElementById('mapSummary').innerHTML=`<b>${list.length}</b> proyectos con <b>${linked}</b> licitaciones vinculadas: todas las de la sección <a href="#licitaciones">Licitaciones</a> (${pool.filter(isOpen).length} abiertas). El número de cada punto indica cuántas licitaciones tiene el proyecto; acerca el mapa con la rueda o los botones + y − para separar los puntos de Madrid y Barcelona.`;
+  document.getElementById('mapUnloc').innerHTML=noloc.length?`<h3>Proyectos sin ubicación concreta <span class="count">${noloc.length}</span></h3><p class="section-intro">Contratos de ámbito nacional o de toda una red (inspecciones, acuerdos marco…).</p>`+noloc.map(pr=>`<details class="ul-proj"><summary><span class="ppin mini ${PCLS[pr.lic]}"></span><b>${esc(pr.nombre)}</b><span class="muted"> · ${pr.tenders.length} licitación${pr.tenders.length===1?'':'es'}</span></summary><div class="ul-body">${projPopup(pr)}</div></details>`).join(''):'';
   document.getElementById('mapTable').innerHTML=`<table><thead><tr><th>Proyecto</th><th>Título de la licitación</th><th>Tipo</th><th>Licitación</th><th>Adjudicatario</th></tr></thead><tbody>${list.map(pr=>pr.tenders.length?pr.tenders.map((t,i)=>{ const s=tenderState(t); return `<tr><td>${i?'':'<b>'+esc(pr.nombre)+'</b>'}</td><td>${esc(t.title||'')}</td><td>${CL[claseOf(t)].label}</td><td>${s.label}</td><td>${s.k!=='open'&&t.adjudicatario?esc(t.adjudicatario):'—'}</td></tr>`; }).join(''):`<tr><td><b>${esc(pr.nombre)}</b></td><td class="muted">Sin licitaciones registradas</td><td>—</td><td>${LIC[pr.lic].short}</td><td>${pr.lista&&pr.p.adjudicatario?esc(pr.p.adjudicatario)+' (obra principal)':'—'}</td></tr>`).join('')}</tbody></table>`;
   document.getElementById('cntMapa').textContent=shown+' proyectos';
 }
