@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Túneles y obra subterránea en España · proyectos, licitaciones y noticias</title>
-<meta name="claude:search" content="Portal de seguimiento de túneles y obra subterránea en España. Tres secciones: Proyectos en curso (ferrocarril, carretera, metros, soterramientos, rehabilitación e hidroeléctricas), Licitaciones del BOE y la PLACSP clasificadas en obra e ingeniería, y Noticias de relevancia. Incluye menú inicial, buscador, filtros y modo claro/oscuro." />
+<meta name="claude:search" content="Portal de seguimiento de túneles y obra subterránea en España. Cuatro secciones: Proyectos en curso (ferrocarril, carretera, metros, soterramientos, rehabilitación e hidroeléctricas), Licitaciones del BOE y la PLACSP clasificadas en obra e ingeniería, Noticias de relevancia y un Mapa interactivo de los proyectos con el estado de su licitación y el adjudicatario. Incluye menú inicial, buscador, filtros y modo claro/oscuro." />
 <meta name="description" content="Túneles y obra subterránea en España: proyectos en curso, licitaciones (BOE/PLACSP) y noticias de relevancia." />
 <style>
   :root {
@@ -15,7 +15,7 @@
     --shadow:0 1px 2px rgba(16,24,40,0.04), 0 2px 8px rgba(16,24,40,0.05);
     --shadow-hover:0 4px 10px rgba(16,24,40,0.08), 0 12px 28px rgba(16,24,40,0.10);
     --brand:#0f766e; --brand-ink:#0f766e;
-    --proyectos:#2563eb; --licitaciones:#0f766e; --noticias:#d97706;
+    --proyectos:#2563eb; --licitaciones:#0f766e; --noticias:#d97706; --mapa:#6a4ce2;
     --good:#0aac23; --teal:#0f9b8e; --warn:#fbb315; --blue:#257de0; --gray:#8a909a; --violet:#6a4ce2; --amber:#e08a00;
     --tint:rgba(16,24,40,0.04);
   }
@@ -27,7 +27,7 @@
     --shadow:0 1px 2px rgba(0,0,0,0.4),0 2px 8px rgba(0,0,0,0.3);
     --shadow-hover:0 4px 10px rgba(0,0,0,0.5),0 12px 28px rgba(0,0,0,0.45);
     --brand:#2dd4bf; --brand-ink:#2dd4bf;
-    --proyectos:#5c9bff; --licitaciones:#2dd4bf; --noticias:#f0a93a;
+    --proyectos:#5c9bff; --licitaciones:#2dd4bf; --noticias:#f0a93a; --mapa:#a594f0;
     --teal:#2dd4bf; --blue:#4a9bff; --gray:#9aa3af; --violet:#a594f0; --amber:#f0a93a;
     --tint:rgba(255,255,255,0.05);
   }}
@@ -39,7 +39,7 @@
     --shadow:0 1px 2px rgba(0,0,0,0.4),0 2px 8px rgba(0,0,0,0.3);
     --shadow-hover:0 4px 10px rgba(0,0,0,0.5),0 12px 28px rgba(0,0,0,0.45);
     --brand:#2dd4bf; --brand-ink:#2dd4bf;
-    --proyectos:#5c9bff; --licitaciones:#2dd4bf; --noticias:#f0a93a;
+    --proyectos:#5c9bff; --licitaciones:#2dd4bf; --noticias:#f0a93a; --mapa:#a594f0;
     --teal:#2dd4bf; --blue:#4a9bff; --gray:#9aa3af; --violet:#a594f0; --amber:#f0a93a;
     --tint:rgba(255,255,255,0.05);
   }
@@ -71,7 +71,7 @@
   .hero p{color:var(--ink-2);font-size:15px;margin:0}
   .hero .upd{font-size:12.5px;color:var(--ink-2);margin-top:14px}
   .hero .upd b{color:var(--ink);font-weight:600}
-  .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+  .menu{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
   .menu-card{position:relative;display:flex;flex-direction:column;gap:12px;padding:22px;border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);text-decoration:none;color:inherit;transition:box-shadow .16s,transform .16s,border-color .16s;overflow:hidden;min-height:184px}
   .menu-card:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px);border-color:var(--line-strong)}
   .menu-card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--mc)}
@@ -159,8 +159,60 @@
   .footer a{color:var(--brand-ink);text-decoration:none}
   .footer a:hover{text-decoration:underline}
 
+  /* MAPA */
+  .map-legend{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px;align-items:center}
+  .map-legend .lg{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:6px 12px;border-radius:999px;font-size:12.5px;cursor:pointer;font-family:inherit;box-shadow:var(--shadow);transition:opacity .13s,border-color .13s}
+  .map-legend .lg:hover{border-color:var(--line-strong)}
+  .map-legend .lg.off{opacity:.45}
+  .map-legend .lg .n{color:var(--ink-2);font-weight:600}
+  .map-legend .hint{font-size:12px;color:var(--ink-2);margin-left:4px}
+  .sw{width:11px;height:11px;border-radius:50%;background:var(--pc);box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--pc);flex:none}
+  .map-box{position:relative;height:640px;border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);background:var(--surface-2)}
+  #map{position:absolute;inset:0}
+  .canarias{position:absolute;left:12px;bottom:12px;width:250px;height:150px;z-index:500;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;box-shadow:var(--shadow-hover);background:var(--surface-2)}
+  .canarias #mapCan{position:absolute;inset:0}
+  .canarias .lbl{position:absolute;top:6px;left:8px;z-index:600;font-size:11px;font-weight:600;color:var(--ink-2);background:color-mix(in srgb,var(--surface) 85%,transparent);padding:1px 7px;border-radius:999px;pointer-events:none}
+  .pin{width:18px;height:18px;border-radius:50%;background:var(--pc);border:2px solid var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .12s}
+  .pin:hover{transform:scale(1.25)}
+  .pin.open{box-shadow:0 0 0 4px color-mix(in srgb,var(--pc) 30%,transparent),0 1px 4px rgba(0,0,0,.35)}
+  .clus{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surface);color:var(--ink);border:2px solid var(--mapa);font-weight:700;font-size:13px;box-shadow:0 1px 5px rgba(0,0,0,.3)}
+  .leaflet-container{font-family:inherit;background:var(--surface-2)}
+  .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-hover)}
+  .leaflet-popup-content{margin:14px 16px;min-width:270px;font-size:13px;line-height:1.5}
+  .leaflet-container a.leaflet-popup-close-button{color:var(--ink-2)}
+  .leaflet-bar a,.leaflet-bar a:hover{background:var(--surface);color:var(--ink);border-bottom-color:var(--line)}
+  .leaflet-control-attribution{background:color-mix(in srgb,var(--surface) 80%,transparent)!important;color:var(--ink-2)!important}
+  .leaflet-control-attribution a{color:var(--ink-2)!important}
+  .pp-title{font-weight:650;font-size:14px;margin:0 0 3px;letter-spacing:-0.01em}
+  .pp-loc{color:var(--ink-2);font-size:12px;margin-bottom:10px}
+  .pp-row{display:flex;gap:8px;align-items:baseline;margin:5px 0}
+  .pp-row .k{color:var(--ink-2);font-size:12px;flex:none;width:112px}
+  .pp-badge{display:inline-flex;align-items:center;gap:6px;font-weight:650;font-size:12.5px;color:var(--ink)}
+  .pp-badge i{width:9px;height:9px;border-radius:50%;background:var(--pc);display:inline-block}
+  .pp-note{font-size:11.5px;color:var(--ink-2);font-style:italic;margin-top:8px;padding-left:9px;border-left:2px solid var(--line-strong)}
+  .pp-open{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--tint);font-size:12px}
+  .pp-open a{color:var(--brand-ink);text-decoration:none;display:block;margin-top:3px}
+  .pp-open a:hover{text-decoration:underline}
+  .pp-src{margin-top:8px;font-size:12px}
+  .pp-src a{color:var(--brand-ink);text-decoration:none}
+  .map-table{margin-top:14px;font-size:12.5px;color:var(--ink-2)}
+  .map-table summary{cursor:pointer;font-weight:600;color:var(--ink)}
+  .map-table table{width:100%;border-collapse:collapse;margin-top:10px;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+  .map-table th,.map-table td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  .map-table th{color:var(--ink-2);font-weight:600;font-size:12px}
+  .map-table td{color:var(--ink)}
+  .can-pop{position:absolute;left:12px;bottom:172px;z-index:700;width:330px;max-width:calc(100% - 24px);background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-hover);padding:14px 16px;font-size:13px;line-height:1.5}
+  .can-pop[hidden]{display:none}
+  .can-pop .x{position:absolute;top:6px;right:8px;border:0;background:none;color:var(--ink-2);font-size:18px;cursor:pointer;line-height:1}
+  @media (max-width:860px){ .map-box{height:520px} .can-pop{bottom:132px} .canarias{width:170px;height:110px} }
+
+  @media (max-width:1060px){ .menu{grid-template-columns:repeat(2,1fr)} }
   @media (max-width:860px){ .grid{grid-template-columns:1fr} .menu{grid-template-columns:1fr} .kpis{grid-template-columns:repeat(2,1fr)} .hero h1{font-size:25px} }
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 </head>
 <body>
 
@@ -174,6 +226,7 @@
       <a href="#proyectos">Proyectos en curso</a>
       <a href="#licitaciones">Licitaciones</a>
       <a href="#noticias">Noticias</a>
+      <a href="#mapa">Mapa</a>
     </div>
     <button class="theme-toggle" id="themeBtn" type="button" aria-label="Cambiar tema"><span id="themeIcon"></span><span id="themeLabel">Auto</span></button>
   </div>
@@ -185,7 +238,7 @@
   <section class="view" id="view-inicio">
     <div class="hero">
       <h1>Túneles y obra subterránea en España</h1>
-      <p>Seguimiento de los grandes proyectos en construcción, las licitaciones públicas del BOE y la PLACSP, y las noticias de relevancia del sector. Elige por dónde empezar.</p>
+      <p>Seguimiento de los grandes proyectos en construcción, las licitaciones públicas del BOE y la PLACSP, las noticias de relevancia del sector y un mapa con su localización. Elige por dónde empezar.</p>
       <div class="upd"><b>Datos actualizados:</b> <span id="updInicio">—</span></div>
     </div>
     <div class="menu">
@@ -206,6 +259,12 @@
         <h2>Noticias de relevancia</h2>
         <p>Enlaces a las noticias más relevantes sobre túneles y obra subterránea en curso en España, por proyecto y fecha.</p>
         <div class="foot"><span>Ver noticias →</span><span class="cnt" id="cntNoticias">—</span></div>
+      </a>
+      <a class="menu-card" href="#mapa" style="--mc:var(--mapa)">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
+        <h2>Mapa</h2>
+        <p>Localización de los proyectos en curso sobre el mapa de España, con el estado de su licitación (abierta o cerrada) y la empresa adjudicataria cuando se conoce.</p>
+        <div class="foot"><span>Ver mapa →</span><span class="cnt" id="cntMapa">—</span></div>
       </a>
     </div>
   </section>
@@ -262,6 +321,21 @@
     <div class="news" id="newsWrap"></div>
   </section>
 
+  <!-- MAPA -->
+  <section class="view" id="view-mapa">
+    <div class="view-head">
+      <h1>Mapa</h1>
+      <p>Localización de los proyectos en curso. Pulsa un punto para ver el proyecto, el estado de su licitación y la empresa adjudicataria cuando se conoce. Un proyecto aparece como <b>abierto</b> si tiene una licitación en plazo, también cuando la detecta la búsqueda semanal de licitaciones.</p>
+    </div>
+    <div class="map-legend" id="mapLegend"></div>
+    <div class="map-box">
+      <div id="map" role="region" aria-label="Mapa de proyectos"></div>
+      <div class="canarias" id="canBox"><span class="lbl">Canarias</span><div id="mapCan"></div></div>
+      <div class="can-pop" id="canPop" hidden role="dialog" aria-label="Proyecto en Canarias"><button type="button" class="x" aria-label="Cerrar">×</button><div id="canPopBody"></div></div>
+    </div>
+    <details class="map-table"><summary>Ver en tabla</summary><div id="mapTable"></div></details>
+  </section>
+
   <div class="footer wrap" style="padding-left:0;padding-right:0">
     <p>Licitaciones extraídas automáticamente cada lunes de la Plataforma de Contratación del Sector Público (datos abiertos) y del BOE Sección V·A mediante GitHub Actions. Proyectos en curso y noticias se revisan cada lunes a partir de fuentes públicas.</p>
     <p><a href="https://contrataciondelestado.es/wps/portal/licRecientes" target="_blank" rel="noopener">Licitaciones recientes (PLACSP)</a> &middot; <a href="https://www.boe.es/buscar/anuncios_contratacion.php" target="_blank" rel="noopener">Buscador BOE</a> &middot; <a href="https://github.com/mdelafuentemata/licitaciones-tuneles" target="_blank" rel="noopener">Repositorio</a></p>
@@ -279,13 +353,14 @@ function fmtEur(n){ if(n==null) return '—'; return new Intl.NumberFormat('es-E
 function fmtEurCompact(n){ if(n==null||n===0) return '0 €'; if(n>=1e6) return (n/1e6).toLocaleString('es-ES',{maximumFractionDigits:1})+' M€'; if(n>=1e3) return Math.round(n/1e3).toLocaleString('es-ES')+' k€'; return fmtEur(n); }
 
 /* ===================== ROUTER ===================== */
-const VIEWS=['inicio','proyectos','licitaciones','noticias'];
+const VIEWS=['inicio','proyectos','licitaciones','noticias','mapa'];
 function route(){
   let h=(location.hash||'#inicio').replace('#','');
   if(!VIEWS.includes(h)) h='inicio';
   VIEWS.forEach(v=>document.getElementById('view-'+v).classList.toggle('active', v===h));
   document.querySelectorAll('#navLinks a').forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+h));
   window.scrollTo(0,0);
+  if(h==='mapa') showMap();
 }
 window.addEventListener('hashchange', route);
 
@@ -440,13 +515,73 @@ document.getElementById('q').addEventListener('input',renderLic);
 
 route();
 
-fetch('data.json?t='+Date.now()).then(r=>r.json()).then(j=>{
+/* ===================== MAPA ===================== */
+var PROY=null, MAP=null, MAPCAN=null, TILES=[], MAPLAYERS={}, MAPOFF=new Set();
+const LIC={abierta:{label:'Abierta',color:'var(--good)'},cerrada:{label:'Cerrada',color:'var(--blue)'},'sin licitar':{label:'Sin licitar',color:'var(--gray)'}};
+function isDark(){ const t=document.documentElement.getAttribute('data-theme'); return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches; }
+function tileUrl(){ return 'https://{s}.basemaps.cartocdn.com/'+(isDark()?'dark_all':'light_all')+'/{z}/{x}/{y}{r}.png'; }
+function refreshTiles(){ TILES.forEach(t=>t.setUrl(tileUrl())); }
+function projOpenTenders(p){ return (DATA||[]).filter(t=>t.proyecto===p.nombre && ['open','soon'].includes(statusOf(t))); }
+function projLic(p){ return projOpenTenders(p).length? 'abierta' : (LIC[p.licitacion]?p.licitacion:'cerrada'); }
+function allProjects(){ const out=[]; (PROY&&PROY.categorias||[]).forEach(c=>(c.proyectos||[]).forEach(p=>{ if(Array.isArray(p.coords)&&p.coords.length===2) out.push({...p,cat:c.nombre}); })); return out; }
+function popupHtml(p){
+  const st=projLic(p), LS=LIC[st], e=ESTADO[p.estado]||ESTADO.obra, open=projOpenTenders(p);
+  let h=`<div class="pp-title">${esc(p.nombre)}</div><div class="pp-loc">${esc(p.ubicacion||'')}${p.cat?' · '+esc(p.cat):''}</div>`;
+  h+=`<div class="pp-row"><span class="k">Licitación</span><span class="pp-badge" style="--pc:${LS.color}"><i></i>${LS.label}</span></div>`;
+  if(st==='cerrada') h+=`<div class="pp-row"><span class="k">Adjudicatario</span><span>${p.adjudicatario?esc(p.adjudicatario):'<span style="color:var(--ink-2)">No conocido</span>'}</span></div>`;
+  else if(st==='abierta' && p.adjudicatario) h+=`<div class="pp-row"><span class="k">Obra principal</span><span>${esc(p.adjudicatario)}</span></div>`;
+  h+=`<div class="pp-row"><span class="k">Estado de la obra</span><span>${e.label}</span></div>`;
+  if(open.length) h+=`<div class="pp-open"><b>${open.length===1?'1 licitación en plazo':open.length+' licitaciones en plazo'}</b>${open.slice(0,4).map(t=>`<a href="${esc(t.placspUrl||t.boeUrl||'#licitaciones')}" target="_blank" rel="noopener">${esc((t.title||'Licitación').slice(0,110))}${t.deadline?' · hasta '+new Date(t.deadline).toLocaleDateString('es-ES',{day:'numeric',month:'short'}):''} ↗</a>`).join('')}</div>`;
+  if(p.licitacionNota) h+=`<div class="pp-note">${esc(p.licitacionNota)}</div>`;
+  if(p.adjudicatarioFuente&&p.adjudicatarioFuente.url) h+=`<div class="pp-src"><a href="${esc(p.adjudicatarioFuente.url)}" target="_blank" rel="noopener">Fuente: ${esc(p.adjudicatarioFuente.titulo||'enlace')} ↗</a></div>`;
+  return h;
+}
+function pinIcon(st){ return L.divIcon({className:'',html:`<div class="pin ${st==='abierta'?'open':''}" style="--pc:${LIC[st].color}"></div>`,iconSize:[18,18],iconAnchor:[9,9],popupAnchor:[0,-8]}); }
+function buildMap(){
+  if(typeof L==='undefined'){ document.getElementById('map').innerHTML='<div class="empty" style="margin:20px">No se pudo cargar la librería del mapa.</div>'; return; }
+  const attrib='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
+  MAP=L.map('map',{zoomControl:true,scrollWheelZoom:true,minZoom:5,maxZoom:15}).fitBounds([[36.0,-9.4],[43.8,3.4]]);
+  TILES.push(L.tileLayer(tileUrl(),{attribution:attrib,subdomains:'abcd',maxZoom:19}).addTo(MAP));
+  MAPCAN=L.map('mapCan',{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false}).fitBounds([[27.6,-18.2],[29.4,-13.4]]);
+  TILES.push(L.tileLayer(tileUrl(),{subdomains:'abcd'}).addTo(MAPCAN));
+  renderMap();
+}
+function renderMap(){
+  if(!MAP) return;
+  Object.values(MAPLAYERS).forEach(l=>l.remove()); MAPLAYERS={};
+  const ps=allProjects(), counts={abierta:0,cerrada:0,'sin licitar':0}, rows=[];
+  const clus=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:38,spiderfyOnMaxZoom:true,iconCreateFunction:c=>L.divIcon({className:'',html:`<div class="clus">${c.getChildCount()}</div>`,iconSize:[34,34]})});
+  const can=L.layerGroup();
+  ps.forEach(p=>{
+    const st=projLic(p); counts[st]++; rows.push([p,st]);
+    if(MAPOFF.has(st)) return;
+    const m=L.marker(p.coords,{icon:pinIcon(st),title:p.nombre,riseOnHover:true}).bindPopup(()=>popupHtml(p),{maxWidth:340});
+    if(p.coords[0]<30){ L.marker(p.coords,{icon:pinIcon(st),title:p.nombre}).on('click',()=>{ MAP.closePopup(); document.getElementById('canPopBody').innerHTML=popupHtml(p); document.getElementById('canPop').hidden=false; }).addTo(can); }
+    else clus.addLayer(m);
+  });
+  clus.addTo(MAP); can.addTo(MAPCAN); MAPLAYERS={clus,can};
+  MAP.off('popupopen').on('popupopen',()=>{ document.getElementById('canPop').hidden=true; });
+  document.getElementById('mapLegend').innerHTML=Object.keys(LIC).map(k=>`<button type="button" class="lg ${MAPOFF.has(k)?'off':''}" data-k="${k}" aria-pressed="${!MAPOFF.has(k)}"><span class="sw" style="--pc:${LIC[k].color}"></span>${LIC[k].label}<span class="n">${counts[k]}</span></button>`).join('')+'<span class="hint">Pulsa para mostrar u ocultar</span>';
+  document.getElementById('mapTable').innerHTML=`<table><thead><tr><th>Proyecto</th><th>Ubicación</th><th>Licitación</th><th>Adjudicatario</th></tr></thead><tbody>${rows.map(([p,st])=>`<tr><td>${esc(p.nombre)}</td><td>${esc(p.ubicacion||'')}</td><td>${LIC[st].label}</td><td>${st==='cerrada'?(p.adjudicatario?esc(p.adjudicatario):'No conocido'):'—'}</td></tr>`).join('')}</tbody></table>`;
+  document.getElementById('cntMapa').textContent=ps.length+' puntos';
+}
+document.querySelector('#canPop .x').addEventListener('click',()=>{ document.getElementById('canPop').hidden=true; });
+document.getElementById('mapLegend').addEventListener('click',e=>{ const b=e.target.closest('.lg'); if(!b) return; const k=b.dataset.k; MAPOFF.has(k)?MAPOFF.delete(k):MAPOFF.add(k); renderMap(); });
+var mapReady=null;
+function showMap(){ if(!mapReady) return; mapReady.then(()=>{ if(!MAP) buildMap(); else renderMap(); setTimeout(()=>{ MAP&&MAP.invalidateSize(); MAPCAN&&MAPCAN.invalidateSize(); },60); }); }
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',refreshTiles);
+new MutationObserver(refreshTiles).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+const pData=fetch('data.json?t='+Date.now()).then(r=>r.json()).then(j=>{
   DATA=j.tenders||[];
   if(j.lastUpdate){ const d=new Date(j.lastUpdate); document.getElementById('lastUpd').textContent=d.toLocaleString('es-ES',{dateStyle:'long',timeStyle:'short'}); }
   updateKPIs(); renderLic();
 }).catch(err=>{ document.getElementById('list-obra-open').innerHTML='<div class="empty">No se pudieron cargar las licitaciones (data.json).</div>'; console.error(err); });
 
-fetch('proyectos.json?t='+Date.now()).then(r=>r.json()).then(renderProyectos).catch(err=>{ document.getElementById('proyectosWrap').innerHTML='<div class="empty">No se pudieron cargar los proyectos (proyectos.json).</div>'; console.error(err); });
+const pProy=fetch('proyectos.json?t='+Date.now()).then(r=>r.json()).then(j=>{ PROY=j; renderProyectos(j); document.getElementById('cntMapa').textContent=allProjects().length+' puntos'; }).catch(err=>{ document.getElementById('proyectosWrap').innerHTML='<div class="empty">No se pudieron cargar los proyectos (proyectos.json).</div>'; console.error(err); });
+
+mapReady=Promise.allSettled([pData,pProy]);
+if((location.hash||'').replace('#','')==='mapa') showMap();
 
 fetch('noticias.json?t='+Date.now()).then(r=>r.json()).then(renderNoticias).catch(err=>{ document.getElementById('newsWrap').innerHTML='<div class="empty">No se pudieron cargar las noticias (noticias.json).</div>'; console.error(err); });
 </script>

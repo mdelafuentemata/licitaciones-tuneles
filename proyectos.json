@@ -21,7 +21,17 @@
           "keywords": [
             "variante de pajares",
             "tuneles de pajares"
-          ]
+          ],
+          "coords": [
+            43.0,
+            -5.78
+          ],
+          "licitacion": "cerrada",
+          "adjudicatario": "Instalaciones de seguridad: Alstom + Indra + San José. Obras civiles exteriores: Civis Global",
+          "adjudicatarioFuente": {
+            "titulo": "Merca2",
+            "url": "https://www.merca2.es/2020/07/20/alstom-indra-san-jose-ave-pajares-410331/"
+          }
         },
         {
           "nombre": "Renovación integral de los túneles de Villabona (90 I y 90 II)",
@@ -37,7 +47,17 @@
           "origen": "añadido",
           "keywords": [
             "tuneles de villabona"
-          ]
+          ],
+          "coords": [
+            43.47,
+            -5.84
+          ],
+          "licitacion": "cerrada",
+          "adjudicatario": "Vías y Construcciones",
+          "adjudicatarioFuente": {
+            "titulo": "BOE-B-2026-5428",
+            "url": "https://boe.es/boe/dias/2026/02/23/pdfs/BOE-B-2026-5428.pdf"
+          }
         },
         {
           "nombre": "Túnel de Rante (Ourense)",
@@ -55,7 +75,17 @@
             "rante",
             "taboadela",
             "seixalbo"
-          ]
+          ],
+          "coords": [
+            42.32,
+            -7.82
+          ],
+          "licitacion": "cerrada",
+          "adjudicatario": "Sando Construcción (en UTE)",
+          "adjudicatarioFuente": {
+            "titulo": "Sando",
+            "url": "https://www.sando.com/en/actualidad/the-rante-tunnel-a-benchmark-in-sustainable-construction-for-spains-high-speed-rail-network"
+          }
         },
         {
           "nombre": "Acceso ferroviario al Puerto Exterior de A Coruña (Punta Langosteira)",
@@ -72,7 +102,18 @@
           "keywords": [
             "langosteira",
             "puerto exterior de a coruna"
-          ]
+          ],
+          "coords": [
+            43.34,
+            -8.47
+          ],
+          "licitacion": "cerrada",
+          "adjudicatario": "Sacyr + Taboada y Ramos + Covasa",
+          "adjudicatarioFuente": {
+            "titulo": "Bolsamanía",
+            "url": "https://www.bolsamania.com/noticias/empresas/economia--sacyr-toma-la-delantera-en-el-contrato-de-140-millones-para-conectar-por-tren-el-puerto-exterior-de-a-coruna--9865940.html"
+          },
+          "licitacionNota": "Consorcio con la mejor valoración técnica en 2022; adjudicación final no verificada"
         },
         {
           "nombre": "Túneles urbanos de La Sagrera (Barcelona)",
@@ -88,7 +129,13 @@
           "origen": "lista",
           "keywords": [
             "sagrera"
-          ]
+          ],
+          "coords": [
+            41.422,
+            2.19
+          ],
+          "licitacion": "cerrada",
+          "licitacionNota": "Obra repartida en varios contratos de ADIF y Barcelona Sagrera Alta Velocitat"
         },
         {
           "nombre": "Túnel de Gaintxurizketa (Y vasca)",
@@ -104,7 +151,13 @@
           "origen": "añadido",
           "keywords": [
             "gaintxurizketa"
-          ]
+          ],
+          "coords": [
+            43.32,
+            -1.87
+          ],
+          "licitacion": "cerrada",
+          "licitacionNota": "Contrato de emergencia de ADIF; empresa no publicada en las fuentes consultadas"
         }
       ]
     },
@@ -127,7 +180,17 @@
           "keywords": [
             "erjos",
             "anillo insular"
-          ]
+          ],
+          "coords": [
+            28.33,
+            -16.81
+          ],
+          "licitacion": "cerrada",
+          "adjudicatario": "UTE FCC Construcción + El Silbo + Syocsa-Inarsa",
+          "adjudicatarioFuente": {
+            "titulo": "FCC",
+            "url": "https://www.fccco.com/en/w/fcc-construccion-gana-el-contrato-del-cierre-del-anillo-insular-de-tenerife"
+          }
         },
         {
           "nombre": "Subfluvial de Lamiako (Bilbao)",
@@ -144,7 +207,17 @@
           "keywords": [
             "lamiako",
             "subfluvial"
-          ]
+          ],
+          "coords": [
+            43.32,
+            -2.99
+          ],
+          "licitacion": "cerrada",
+          "adjudicatario": "6 contratos repartidos entre 9 UTE; túnel margen izquierda: Viuda de Sainz + Lurpelan + Gaimaz + Cantábricas",
+          "adjudicatarioFuente": {
+            "titulo": "El Salto",
+            "url": "https://www.elsaltodiario.com/infraestructuras/diputacion-reparte-500-millones-del-subfluvial-lamiako-constructoras-del-cartel-giratorias-del-pnv"
+          }
         },
         {
           "nombre": "Eje A-23 / Variante de Jaca (Huesca)",
@@ -163,7 +236,17 @@
             "monrepos",
             "variante de jaca",
             "lanave"
-          ]
+          ],
+          "coords": [
+            42.57,
+            -0.55
+          ],
+          "licitacion": "cerrada",
+          "adjudicatarioFuente": {
+            "titulo": "Nevasport",
+            "url": "https://www.nevasport.com/noticias/art/71187/adjudicada-las-obras-para-construir-la-variante-de-jaca/"
+          },
+          "licitacionNota": "Variante de Jaca adjudicada en agosto de 2026 por 135,3 M€; empresa no indicada en la fuente"
         },
         {
           "nombre": "Nuevo túnel de Vallvidrera (corredor Barcelona–Vallès, FGC)",
@@ -180,7 +263,13 @@
           "aclaracion": "Los túneles viarios actuales ya operan; el proyecto nuevo (ferroviario, FGC) está en fase de estudio.",
           "keywords": [
             "vallvidrera"
-          ]
+          ],
+          "coords": [
+            41.415,
+            2.105
+          ],
+          "licitacion": "sin licitar",
+          "licitacionNota": "En fase de estudio"
         }
       ]
     },
@@ -203,7 +292,17 @@
           "keywords": [
             "linea 11 de metro",
             "linea 11 del metro"
-          ]
+          ],
+          "coords": [
+            40.395,
+            -3.69
+          ],
+          "licitacion": "cerrada",
+          "adjudicatario": "Acciona + ACS + Rover",
+          "adjudicatarioFuente": {
+            "titulo": "Forbes",
+            "url": "https://forbes.es/empresas/164498/asi-sera-la-ampliacion-del-metro-de-madrid/"
+          }
         },
         {
           "nombre": "Metro de Madrid · Línea 5 al Aeropuerto",
@@ -220,7 +319,17 @@
           "keywords": [
             "linea 5 de metro",
             "linea 5 del metro de madrid"
-          ]
+          ],
+          "coords": [
+            40.47,
+            -3.58
+          ],
+          "licitacion": "cerrada",
+          "adjudicatario": "FCC + Sacyr + Becsa",
+          "adjudicatarioFuente": {
+            "titulo": "El Debate",
+            "url": "https://www.eldebate.com/economia/20241204/fcc-sacyr-becsa-adjudican-181-millones-nueva-conexion-metro-aeropuerto-barajas_250678.html"
+          }
         },
         {
           "nombre": "Metro de Madrid · Línea 1 a Madrid Nuevo Norte",
@@ -236,7 +345,13 @@
           "origen": "lista",
           "keywords": [
             "madrid nuevo norte"
-          ]
+          ],
+          "coords": [
+            40.472,
+            -3.682
+          ],
+          "licitacion": "sin licitar",
+          "licitacionNota": "En fase de estudio"
         },
         {
           "nombre": "Línea 8 de FGC (Barcelona · Plaça Espanya–Gràcia)",
@@ -253,7 +368,17 @@
           "keywords": [
             "linia 8",
             "linea 8 de fgc"
-          ]
+          ],
+          "coords": [
+            41.39,
+            2.155
+          ],
+          "licitacion": "cerrada",
+          "adjudicatario": "UTE Ferrovial + Sacyr + Copisa + Copcisa",
+          "adjudicatarioFuente": {
+            "titulo": "Forbes",
+            "url": "https://forbes.es/ultima-hora/313468/ferrovial-sacyr-copisa-y-copcisa-prolongaran-la-linea-8-de-fgc-en-barcelona-por-300-millones-de-euros/"
+          }
         },
         {
           "nombre": "Línea 9/10 de Barcelona · tramo central (TBM)",
@@ -271,7 +396,13 @@
             "linia 9",
             "linea 9 del metro",
             "l9 l10"
-          ]
+          ],
+          "coords": [
+            41.405,
+            2.14
+          ],
+          "licitacion": "cerrada",
+          "licitacionNota": "Obra reanudada en 2022 tras años parada; adjudicatario de la tuneladora no localizado"
         },
         {
           "nombre": "Metro de Bilbao · Línea 5 (Basauri–Galdakao–Hospital de Usansolo)",
@@ -288,7 +419,18 @@
           "keywords": [
             "linea 5 del ferrocarril metropolitano",
             "usansolo"
-          ]
+          ],
+          "coords": [
+            43.23,
+            -2.84
+          ],
+          "licitacion": "cerrada",
+          "adjudicatario": "Tramo Aperribai–Galdakao: Sacyr + Acciona + Altuna y Uria (Metro Bengoetxe UTE)",
+          "adjudicatarioFuente": {
+            "titulo": "BOE-B-2025-19210",
+            "url": "https://boe.es/boe/dias/2025/05/26/pdfs/BOE-B-2025-19210.pdf"
+          },
+          "licitacionNota": "Los tramos Sarratu–Aperribai y Galdakao–Hospital tienen contratos propios"
         },
         {
           "nombre": "Metro de Málaga · Línea 2 al Hospital Civil",
@@ -304,7 +446,17 @@
           "origen": "lista",
           "keywords": [
             "metro de malaga"
-          ]
+          ],
+          "coords": [
+            36.725,
+            -4.43
+          ],
+          "licitacion": "cerrada",
+          "adjudicatario": "Hilera–Eugenio Gross: UTE FCC + Eiffage + Canteras Almargen. Último tramo: Sando",
+          "adjudicatarioFuente": {
+            "titulo": "TED 310143-2025",
+            "url": "https://ted.europa.eu/es/notice/310143-2025/pdf"
+          }
         },
         {
           "nombre": "Metro de Sevilla · Línea 3 Norte (Pino Montano–Prado de San Sebastián)",
@@ -320,7 +472,18 @@
           "origen": "lista",
           "keywords": [
             "metro de sevilla"
-          ]
+          ],
+          "coords": [
+            37.42,
+            -5.97
+          ],
+          "licitacion": "cerrada",
+          "adjudicatario": "Subtramo I: UTE liderada por OHLA. Ramal técnico norte: Lantania + DSV",
+          "adjudicatarioFuente": {
+            "titulo": "Merca2",
+            "url": "https://www.merca2.es/2024/04/17/ohla-nuevo-tramo-linea-3-metro-sevilla-1645011/"
+          },
+          "licitacionNota": "El subtramo IV se licitó en julio de 2026"
         },
         {
           "nombre": "Túnel pasante del Topo (Donostia / San Sebastián)",
@@ -337,7 +500,17 @@
           "aclaracion": "Recién inaugurado (21/11/2026); se mantiene en la lista como referencia reciente.",
           "keywords": [
             "pasante soterrada"
-          ]
+          ],
+          "coords": [
+            43.315,
+            -1.98
+          ],
+          "licitacion": "cerrada",
+          "adjudicatario": "Miraconcha–Easo: UTE Sacyr + Cavosa + Campezo + Mariezcurrena + Zubieder",
+          "adjudicatarioFuente": {
+            "titulo": "Gobierno Vasco",
+            "url": "https://euskadi.eus/gobierno-vasco/-/noticia/2017/ets-adjudica-por-53-2-millones-de-euros-y-un-plazo-de-48-meses-el-tramo-miraconcha-easo-de-la-variante-del-topo"
+          }
         }
       ]
     },
@@ -360,7 +533,17 @@
           "keywords": [
             "soterramiento de la a 5",
             "paseo verde del suroeste"
-          ]
+          ],
+          "coords": [
+            40.405,
+            -3.735
+          ],
+          "licitacion": "cerrada",
+          "adjudicatario": "Lote 1: Ferrovial + FCC. Lote 2: Dragados + Acciona",
+          "adjudicatarioFuente": {
+            "titulo": "El Debate",
+            "url": "https://www.eldebate.com/espana/madrid/capital/20240724/obras-empezaran-octubre-duraran-dos-anos-estas-son-grandes-constructoras-soterraran-5_215432_amp.html"
+          }
         },
         {
           "nombre": "Prolongación de la Castellana / Parque Castellana (Madrid Nuevo Norte)",
@@ -378,7 +561,17 @@
             "parque castellana",
             "prolongacion de la castellana",
             "nudo norte"
-          ]
+          ],
+          "coords": [
+            40.477,
+            -3.689
+          ],
+          "licitacion": "cerrada",
+          "adjudicatario": "UTE Ferrovial + Gyocivil + Licuas",
+          "adjudicatarioFuente": {
+            "titulo": "Forbes",
+            "url": "https://forbes.es/?p=631001"
+          }
         }
       ]
     },
@@ -401,7 +594,17 @@
           "keywords": [
             "bobadilla algeciras",
             "algeciras bobadilla"
-          ]
+          ],
+          "coords": [
+            36.74,
+            -5.17
+          ],
+          "licitacion": "cerrada",
+          "adjudicatario": "UTE GYO + Azvi + Convesa + Sacyr",
+          "adjudicatarioFuente": {
+            "titulo": "BOE-B-2025-25088",
+            "url": "https://boe.es/boe/dias/2025/07/03/pdfs/BOE-B-2025-25088.pdf"
+          }
         },
         {
           "nombre": "13 túneles Santa Cruz de Mudela–Córdoba/Jaén",
@@ -418,7 +621,17 @@
           "keywords": [
             "santa cruz de mudela cordoba",
             "alcazar de san juan cadiz"
-          ]
+          ],
+          "coords": [
+            38.04,
+            -4.06
+          ],
+          "licitacion": "cerrada",
+          "adjudicatario": "UTE Túneles Despeñaperros",
+          "adjudicatarioFuente": {
+            "titulo": "BOE-B-2025-17998",
+            "url": "https://boe.es/boe/dias/2025/05/19/pdfs/BOE-B-2025-17998.pdf"
+          }
         },
         {
           "nombre": "Túneles de la línea C-5 de Cercanías de Madrid",
@@ -436,7 +649,17 @@
             "linea c 5",
             "linea c5",
             "tunel de atocha mostoles"
-          ]
+          ],
+          "coords": [
+            40.39,
+            -3.74
+          ],
+          "licitacion": "cerrada",
+          "adjudicatarioFuente": {
+            "titulo": "BOE-B-2026-18586",
+            "url": "https://boe.es/boe/dias/2026/06/04/pdfs/BOE-B-2026-18586.pdf"
+          },
+          "licitacionNota": "Obra civil de adaptación de túneles licitada por ADIF en junio de 2026; adjudicación aún no publicada"
         },
         {
           "nombre": "Rehabilitación integral de los túneles de Artxanda (Bilbao)",
@@ -452,7 +675,18 @@
           "origen": "añadido",
           "keywords": [
             "artxanda"
-          ]
+          ],
+          "coords": [
+            43.275,
+            -2.93
+          ],
+          "licitacion": "cerrada",
+          "adjudicatario": "Túnel II (Ugasko–Txorierri): UTE Túnel II Artxanda (Bycam + Lurpelan)",
+          "adjudicatarioFuente": {
+            "titulo": "TED 46961-2026",
+            "url": "https://ted.europa.eu/es/notice/46961-2026/pdf"
+          },
+          "licitacionNota": "La fase del Túnel I (La Salve–Txorierri) se licitó en junio de 2026"
         }
       ]
     },
@@ -474,7 +708,13 @@
           "origen": "lista",
           "keywords": [
             "aguayo"
-          ]
+          ],
+          "coords": [
+            43.07,
+            -4.04
+          ],
+          "licitacion": "sin licitar",
+          "licitacionNota": "Promoción privada (Repsol) en tramitación; sin licitación pública"
         },
         {
           "nombre": "Central de bombeo reversible Conso II (Galicia)",
@@ -492,9 +732,16 @@
           "keywords": [
             "conso ii",
             "vilarino de conso"
-          ]
+          ],
+          "coords": [
+            42.17,
+            -7.06
+          ],
+          "licitacion": "sin licitar",
+          "licitacionNota": "Promoción privada (Iberdrola) en tramitación; sin licitación pública"
         }
       ]
     }
-  ]
+  ],
+  "nota_mapa": "coords = [lat, lon] aproximadas del centro de la obra. licitacion: 'abierta' (plazo de ofertas en curso), 'cerrada' (plazo vencido o adjudicada) o 'sin licitar' (estudio o promoción privada). adjudicatario solo si se conoce, con su fuente."
 }
