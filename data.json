@@ -1,5 +1,5 @@
 {
-  "lastUpdate": "2026-12-16T18:28:49+00:00",
+  "lastUpdate": "2026-12-16T21:52:11+01:00",
   "tenders": [
     {
       "id": "placsp-per-21110943",
@@ -27,12 +27,15 @@
       "updated": "2026-12-14T16:21:14.999000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=gnAxt2GXuf570UvEyYJSGw%3D%3D",
+      "clase": "obra",
+      "grupo": "Túnel de Otzaurte (línea Madrid–Hendaya)",
+      "grupoAuto": false,
       "geo": [
-        43.126,
-        -2.194
+        42.965,
+        -2.235
       ],
-      "geoPrec": "provincia",
-      "geoLabel": "Gipuzkoa"
+      "geoPrec": "proyecto",
+      "geoLabel": "Zegama (Gipuzkoa)"
     },
     {
       "id": "placsp-per-21087763",
@@ -60,12 +63,15 @@
       "updated": "2026-12-10T13:50:21.491000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=gEmgOlcdQkY%2FbjW6njtWLw%3D%3D",
+      "clase": "obra",
+      "grupo": "Paso inferior de la Cañada de la Horta (línea Chinchilla–Cartagena)",
+      "grupoAuto": false,
       "geo": [
-        37.961,
-        -1.473
+        38.24,
+        -1.42
       ],
-      "geoPrec": "provincia",
-      "geoLabel": "Murcia"
+      "geoPrec": "proyecto",
+      "geoLabel": "Cieza (Murcia)"
     },
     {
       "id": "placsp-per-21009398",
@@ -93,6 +99,9 @@
       "updated": "2026-12-11T09:50:31.329000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=fXe7Mq181Zz10HRJw8TEnQ%3D%3D",
+      "clase": "obra",
+      "grupo": "Galería de servicios del campus de Elche (UMH)",
+      "grupoAuto": false,
       "geo": [
         38.257,
         -0.673
@@ -126,12 +135,15 @@
       "updated": "2026-11-27T12:11:23.271000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contratos-publicos.comunidad.madrid/contrato-publico/obras-proyecto-consolidacion-diversos-tramos-tuneles-trasvase-embalses-acena",
+      "clase": "obra",
+      "grupo": "Túneles del trasvase La Aceña–La Jarosa (Canal de Isabel II)",
+      "grupoAuto": false,
       "geo": [
-        40.495,
-        -3.716
+        40.65,
+        -4.12
       ],
-      "geoPrec": "provincia",
-      "geoLabel": "Madrid"
+      "geoPrec": "proyecto",
+      "geoLabel": "Sierra de Guadarrama (Madrid y Ávila)"
     },
     {
       "id": "placsp-per-20983278",
@@ -159,6 +171,9 @@
       "updated": "2026-11-26T08:05:29.955000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=mrtVzneTAcheKgd8LfVV9g%3D%3D",
+      "clase": "obra",
+      "grupo": "Túnel nº 15 de Gravet (línea Lleida–Manresa–Barcelona)",
+      "grupoAuto": false,
       "geo": [
         41.721,
         1.825
@@ -191,7 +206,10 @@
       "published": "2026-11-24",
       "updated": "2026-11-24T11:22:25.922000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=WIfVcO%2FDk7pJ8Trn0ZPzLw%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=WIfVcO%2FDk7pJ8Trn0ZPzLw%3D%3D",
+      "clase": "obra",
+      "grupo": "Detectores de caída de objetos en túneles de la LAV Madrid–Zaragoza–Barcelona",
+      "grupoAuto": false
     },
     {
       "id": "placsp-agr-21011533",
@@ -219,6 +237,9 @@
       "updated": "2026-11-26T14:05:02.579000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/ec874062-71c4-4505-a4ac-5b132b13aab7/300952080",
+      "clase": "ingenieria",
+      "grupo": "Inspección de túneles de la red de FGC",
+      "grupoAuto": false,
       "geo": [
         41.798,
         1.529
@@ -252,12 +273,15 @@
       "updated": "2026-12-02T16:04:15.965000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/231c8398-f720-4179-8cc1-e36998bd3114/300958927",
+      "clase": "obra",
+      "grupo": "Paso bajo vías del puerto de Arenys de Mar",
+      "grupoAuto": false,
       "geo": [
-        41.582,
-        2.548
+        41.578,
+        2.553
       ],
-      "geoPrec": "municipio",
-      "geoLabel": "Arenys de Mar"
+      "geoPrec": "proyecto",
+      "geoLabel": "Arenys de Mar (Barcelona)"
     },
     {
       "id": "placsp-per-20836323",
@@ -285,12 +309,15 @@
       "updated": "2026-11-10T08:05:23.245000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=n0PyfH2lQKgXhk1FZxEyvw%3D%3D",
+      "clase": "ingenieria",
+      "grupo": "Túnel de penetración del ferrocarril en Gijón (Bibio–Viesques)",
+      "grupoAuto": false,
       "geo": [
-        43.503,
-        -5.679
+        43.53,
+        -5.65
       ],
-      "geoPrec": "municipio",
-      "geoLabel": "Gijón"
+      "geoPrec": "proyecto",
+      "geoLabel": "Gijón (Asturias)"
     },
     {
       "id": "placsp-per-20845743",
@@ -318,6 +345,9 @@
       "updated": "2026-12-03T12:59:54.475000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=0rrjfYi8UuyHCIsjvJ3rhQ%3D%3D",
+      "clase": "obra",
+      "grupo": "Minas de yeso de Hornillos de Cerrato (uso turístico)",
+      "grupoAuto": false,
       "geo": [
         41.984,
         -4.252
@@ -351,12 +381,15 @@
       "updated": "2026-12-01T12:05:27.398000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/38248a44-00e6-4a69-a4b9-0f05fc596434/300956566",
+      "clase": "obra",
+      "grupo": "Hinca bajo la línea R1 de Rodalies en Mataró (PMU-11 IVECO-Renfe/Farinera)",
+      "grupoAuto": false,
       "geo": [
-        41.798,
-        1.529
+        41.54,
+        2.44
       ],
-      "geoPrec": "comunidad",
-      "geoLabel": "Cataluña"
+      "geoPrec": "proyecto",
+      "geoLabel": "Mataró (Barcelona)"
     },
     {
       "id": "placsp-per-20571104",
@@ -384,11 +417,14 @@
       "updated": "2026-12-03T08:45:41.838000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=m3kRQyjsvG65HQrHoP3G5A%3D%3D",
+      "clase": "obra",
+      "grupo": "Soterramiento de la avenida de Valle-Inclán (Málaga)",
+      "grupoAuto": false,
       "geo": [
-        36.778,
-        -4.418
+        36.735,
+        -4.43
       ],
-      "geoPrec": "municipio",
+      "geoPrec": "proyecto",
       "geoLabel": "Málaga"
     },
     {
@@ -417,6 +453,9 @@
       "updated": "2026-11-25T12:04:49.027000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/c6ca44cc-62d4-46f3-84d1-793cc976d8e4/300949982",
+      "clase": "obra",
+      "grupo": "Acuerdo marco de obras en túneles de FGC",
+      "grupoAuto": false,
       "geo": [
         41.798,
         1.529
@@ -450,12 +489,15 @@
       "updated": "2026-12-03T17:21:24.787000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=dpnpfgm7YqkkJPJS%2BPS9vg%3D%3D",
+      "clase": "obra",
+      "grupo": "Pozo del Cortijo de Cuarto (Sevilla)",
+      "grupoAuto": false,
       "geo": [
-        37.397,
-        -5.76
+        37.34,
+        -5.97
       ],
-      "geoPrec": "provincia",
-      "geoLabel": "Sevilla"
+      "geoPrec": "proyecto",
+      "geoLabel": "Bellavista, Sevilla"
     },
     {
       "id": "placsp-per-20779759",
@@ -483,6 +525,9 @@
       "updated": "2026-12-04T15:27:59.271000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=i9ecpksvjjBQFSeKCRun4Q%3D%3D",
+      "clase": "obra",
+      "grupo": "Túnel de la avenida Valencia en Puçol",
+      "grupoAuto": false,
       "geo": [
         39.618,
         -0.303
@@ -516,12 +561,15 @@
       "updated": "2026-12-10T13:41:03.059000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=NYmQ7cUAly0Xhk1FZxEyvw%3D%3D",
+      "clase": "obra",
+      "grupo": "Emisario del Bajo Iregua (La Rioja)",
+      "grupoAuto": false,
       "geo": [
-        42.321,
-        -2.763
+        42.43,
+        -2.43
       ],
-      "geoPrec": "provincia",
-      "geoLabel": "La Rioja"
+      "geoPrec": "proyecto",
+      "geoLabel": "Bajo Iregua (La Rioja)"
     },
     {
       "id": "placsp-per-20743757",
@@ -549,12 +597,15 @@
       "updated": "2026-12-09T13:02:16.247000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=1bEyZCaCY0a9Hd5zqvq9cg%3D%3D",
+      "clase": "ingenieria",
+      "grupo": "Túneles de Pajares — obras complementarias",
+      "grupoAuto": false,
       "geo": [
         43.0,
         -5.78
       ],
       "geoPrec": "proyecto",
-      "geoLabel": "Túneles de Pajares — obras complementarias"
+      "geoLabel": "León / Asturias"
     },
     {
       "id": "placsp-per-20705750",
@@ -582,12 +633,15 @@
       "updated": "2026-12-14T11:07:43.408000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=TENTBVtYgf9%2BF6L2uCfUWg%3D%3D",
+      "clase": "ingenieria",
+      "grupo": "Túneles de Corbera y Barxeta (conducción Júcar–Vinalopó)",
+      "grupoAuto": false,
       "geo": [
-        39.345,
-        -0.783
+        39.09,
+        -0.39
       ],
-      "geoPrec": "provincia",
-      "geoLabel": "València"
+      "geoPrec": "proyecto",
+      "geoLabel": "Corbera y Barxeta (Valencia)"
     },
     {
       "id": "placsp-agr-20463742",
@@ -615,12 +669,15 @@
       "updated": "2026-11-02T13:11:26.084000+01:00",
       "boeUrl": null,
       "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso742777/es_doc/index.html",
+      "clase": "obra",
+      "grupo": "Variante Sur Ferroviaria de Bilbao (fase 1)",
+      "grupoAuto": false,
       "geo": [
-        43.254,
-        -2.939
+        43.265,
+        -2.975
       ],
-      "geoPrec": "municipio",
-      "geoLabel": "Bilbao"
+      "geoPrec": "proyecto",
+      "geoLabel": "Bilbao–Barakaldo (Bizkaia)"
     },
     {
       "id": "placsp-agr-20463684",
@@ -648,12 +705,15 @@
       "updated": "2026-11-10T13:26:23.964000+01:00",
       "boeUrl": null,
       "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso742695/es_doc/index.html",
+      "clase": "obra",
+      "grupo": "Variante Sur Ferroviaria de Bilbao (fase 1)",
+      "grupoAuto": false,
       "geo": [
-        43.254,
-        -2.939
+        43.265,
+        -2.975
       ],
-      "geoPrec": "municipio",
-      "geoLabel": "Bilbao"
+      "geoPrec": "proyecto",
+      "geoLabel": "Bilbao–Barakaldo (Bizkaia)"
     },
     {
       "id": "placsp-per-21009396",
@@ -681,11 +741,14 @@
       "updated": "2026-11-24T14:52:04.099000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=4ixVsHZbUFHLIx6q1oPaMg%3D%3D",
+      "clase": "obra",
+      "grupo": "Túneles de la M-30 · salida de emergencia (Madrid Calle 30)",
+      "grupoAuto": false,
       "geo": [
-        40.495,
-        -3.716
+        40.4,
+        -3.72
       ],
-      "geoPrec": "provincia",
+      "geoPrec": "proyecto",
       "geoLabel": "Madrid"
     },
     {
@@ -714,12 +777,15 @@
       "updated": "2026-11-16T08:05:26.334000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=4R%2BviErV4MAIYE3ZiZ%2BxmQ%3D%3D",
+      "clase": "obra",
+      "grupo": "Túnel de l'Olleria (autovía A-7)",
+      "grupoAuto": false,
       "geo": [
-        39.345,
-        -0.783
+        38.915,
+        -0.55
       ],
-      "geoPrec": "provincia",
-      "geoLabel": "València"
+      "geoPrec": "proyecto",
+      "geoLabel": "L'Olleria (Valencia)"
     },
     {
       "id": "placsp-per-19993868",
@@ -747,6 +813,9 @@
       "updated": "2026-12-09T13:30:33.700000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=b%2Ba6%2FWV%2FW%2BVVq4S9zvaQpQ%3D%3D",
+      "clase": "obra",
+      "grupo": "Túneles de Mirabel y del río Tajo (LAV Madrid–Extremadura)",
+      "grupoAuto": false,
       "geo": [
         39.863,
         -6.229
@@ -780,12 +849,15 @@
       "updated": "2026-12-01T15:12:11.024000+01:00",
       "boeUrl": null,
       "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso740622/es_doc/index.html",
+      "clase": "ingenieria",
+      "grupo": "Túneles 9 y 11 de la línea Donostia–Hendaia y entorno de Pasaia",
+      "grupoAuto": false,
       "geo": [
-        43.048,
-        -2.615
+        43.32,
+        -1.92
       ],
-      "geoPrec": "comunidad",
-      "geoLabel": "País Vasco"
+      "geoPrec": "proyecto",
+      "geoLabel": "Pasaia (Gipuzkoa)"
     },
     {
       "id": "placsp-per-20232522",
@@ -813,12 +885,15 @@
       "updated": "2026-11-17T15:50:10.974000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=s1ghpSOzUPw36J9Lctlsuw%3D%3D",
+      "clase": "obra",
+      "grupo": "Túneles de la línea C-5 de Cercanías de Madrid",
+      "grupoAuto": false,
       "geo": [
         40.39,
         -3.74
       ],
       "geoPrec": "proyecto",
-      "geoLabel": "Túneles de la línea C-5 de Cercanías de Madrid"
+      "geoLabel": "Madrid"
     },
     {
       "id": "placsp-per-20233511",
@@ -846,12 +921,15 @@
       "updated": "2026-11-25T10:19:18.866000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=mpvySKFKAs8ZDGvgaZEVxQ%3D%3D",
+      "clase": "ingenieria",
+      "grupo": "Túneles de la línea C-5 de Cercanías de Madrid",
+      "grupoAuto": false,
       "geo": [
         40.39,
         -3.74
       ],
       "geoPrec": "proyecto",
-      "geoLabel": "Túneles de la línea C-5 de Cercanías de Madrid"
+      "geoLabel": "Madrid"
     },
     {
       "id": "placsp-agr-20463502",
@@ -879,12 +957,15 @@
       "updated": "2026-11-20T14:06:33.753000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/af6c1dbc-e417-4ddf-bcf0-b1176e1c84d3/300945650",
+      "clase": "obra",
+      "grupo": "Paso bajo vías del puerto de Arenys de Mar",
+      "grupoAuto": false,
       "geo": [
-        41.798,
-        1.529
+        41.578,
+        2.553
       ],
-      "geoPrec": "comunidad",
-      "geoLabel": "Cataluña"
+      "geoPrec": "proyecto",
+      "geoLabel": "Arenys de Mar (Barcelona)"
     },
     {
       "id": "placsp-per-20836571",
@@ -911,7 +992,16 @@
       "published": "2026-11-04",
       "updated": "2026-11-10T08:48:46.677000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=VD0bafd3M8SGCFcHcNGIlQ%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=VD0bafd3M8SGCFcHcNGIlQ%3D%3D",
+      "clase": "ingenieria",
+      "grupo": "Galería de instalaciones de la Base Naval de Rota",
+      "grupoAuto": false,
+      "geo": [
+        36.64,
+        -6.33
+      ],
+      "geoPrec": "proyecto",
+      "geoLabel": "Rota (Cádiz)"
     },
     {
       "id": "placsp-per-20480084",
@@ -939,6 +1029,9 @@
       "updated": "2026-11-16T13:45:55.986000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=XPEydpRd4q67JOCXkOhcDg%3D%3D",
+      "clase": "obra",
+      "grupo": "Hinca bajo el canal de Lodosa (regadío de Ribaforada)",
+      "grupoAuto": false,
       "geo": [
         41.981,
         -1.517
@@ -972,12 +1065,15 @@
       "updated": "2026-12-02T09:26:25.107000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contratos-publicos.comunidad.madrid/contrato-publico/obras-construccion-ampliacion-red-metro-madrid-barrio-valdebebas-tramos-1-2",
+      "clase": "obra",
+      "grupo": "Ampliación del Metro de Madrid a Valdebebas",
+      "grupoAuto": false,
       "geo": [
-        40.445,
-        -3.696
+        40.48,
+        -3.615
       ],
-      "geoPrec": "municipio",
-      "geoLabel": "Madrid"
+      "geoPrec": "proyecto",
+      "geoLabel": "Valdebebas (Madrid)"
     },
     {
       "id": "placsp-agr-20529544",
@@ -1005,12 +1101,15 @@
       "updated": "2026-11-16T11:11:32.513000+01:00",
       "boeUrl": null,
       "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso739418/es_doc/index.html",
+      "clase": "obra",
+      "grupo": "Túneles 9 y 11 de la línea Donostia–Hendaia y entorno de Pasaia",
+      "grupoAuto": false,
       "geo": [
-        43.048,
-        -2.615
+        43.32,
+        -1.92
       ],
-      "geoPrec": "comunidad",
-      "geoLabel": "País Vasco"
+      "geoPrec": "proyecto",
+      "geoLabel": "Pasaia (Gipuzkoa)"
     },
     {
       "id": "placsp-agr-20508689",
@@ -1038,6 +1137,9 @@
       "updated": "2026-11-25T14:05:59.243000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/f000ccdb-7ca9-4e59-8ba3-7420189bcd9a/300950528",
+      "clase": "ingenieria",
+      "grupo": "Inspección de túneles de carreteras de la Generalitat de Catalunya",
+      "grupoAuto": false,
       "geo": [
         41.798,
         1.529
@@ -1050,7 +1152,7 @@
       "fuente": "PLACSP",
       "type": "revisar",
       "confidence": "baja",
-      "proyecto": "Línea 9/10 de Barcelona · tramo central (TBM)",
+      "proyecto": null,
       "title": "Execució de les obres del Projecte Base més l’Annex d’Actualització del Projecte constructiu per a la renovació del carril de la Línia 9 sud de metro de Barcelona. Substitució de carril a Tram I. Claus: R0-18308 i AA-R0-18308.12",
       "org": "Infraestructures de la Generalitat de Catalunya, SAU",
       "orgGroup": "",
@@ -1071,19 +1173,22 @@
       "updated": "2026-11-11T16:03:26.902000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/d941b120-eb2d-424c-b67f-c71b463bdfe4/300936267",
+      "clase": "obra",
+      "grupo": "Renovación del carril de la L9 Sud de Metro de Barcelona (tramo I)",
+      "grupoAuto": false,
       "geo": [
-        41.405,
-        2.14
+        41.345,
+        2.11
       ],
       "geoPrec": "proyecto",
-      "geoLabel": "Línea 9/10 de Barcelona · tramo central (TBM)"
+      "geoLabel": "L9 Sud (Barcelona)"
     },
     {
       "id": "placsp-agr-20154707",
       "fuente": "PLACSP",
       "type": "revisar",
       "confidence": "baja",
-      "proyecto": "Línea 9/10 de Barcelona · tramo central (TBM)",
+      "proyecto": null,
       "title": "Contracte de serveis per a la direcció de les obres del Projecte Base més l’Annex d’Actualització del \"Projecte constructiu per a la renovació del carril de la Línia 9 sud de metro de Barcelona. Substitució de carril a Tram I. Claus: R0-18308 i AA-R0-18308.1",
       "org": "Infraestructures de la Generalitat de Catalunya, SAU",
       "orgGroup": "",
@@ -1104,12 +1209,15 @@
       "updated": "2026-11-04T10:03:42.408000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/b7138aad-5bef-4422-a3f9-ee6993c26563/300928161",
+      "clase": "ingenieria",
+      "grupo": "Renovación del carril de la L9 Sud de Metro de Barcelona (tramo I)",
+      "grupoAuto": false,
       "geo": [
-        41.405,
-        2.14
+        41.345,
+        2.11
       ],
       "geoPrec": "proyecto",
-      "geoLabel": "Línea 9/10 de Barcelona · tramo central (TBM)"
+      "geoLabel": "L9 Sud (Barcelona)"
     },
     {
       "id": "placsp-agr-20194197",
@@ -1137,12 +1245,15 @@
       "updated": "2026-11-30T17:11:20.783000+01:00",
       "boeUrl": null,
       "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso733416/es_doc/index.html",
+      "clase": "ingenieria",
+      "grupo": "Conexión de la estación de Azbarren con la línea 2 de Metro Bilbao",
+      "grupoAuto": false,
       "geo": [
-        43.048,
-        -2.615
+        43.235,
+        -2.885
       ],
-      "geoPrec": "comunidad",
-      "geoLabel": "País Vasco"
+      "geoPrec": "proyecto",
+      "geoLabel": "Basauri (Bizkaia)"
     },
     {
       "id": "placsp-agr-19983286",
@@ -1170,12 +1281,15 @@
       "updated": "2026-11-11T09:12:05.857000+01:00",
       "boeUrl": null,
       "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso724055/es_doc/index.html",
+      "clase": "ingenieria",
+      "grupo": "Túneles de Zudugarai, San Esteban, Bizkarre y Txikierdi (Aia–Usurbil)",
+      "grupoAuto": false,
       "geo": [
-        43.277,
-        -2.064
+        43.27,
+        -2.06
       ],
-      "geoPrec": "municipio",
-      "geoLabel": "Usurbil"
+      "geoPrec": "proyecto",
+      "geoLabel": "Aia–Usurbil (Gipuzkoa)"
     },
     {
       "id": "placsp-per-20106921",
@@ -1202,7 +1316,10 @@
       "published": "2026-11-04",
       "updated": "2026-11-12T08:05:37.820000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=liIczt%2BqXrD5Rey58Yagpg%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=liIczt%2BqXrD5Rey58Yagpg%3D%3D",
+      "clase": "obra",
+      "grupo": "Túneles de Los Almadieros y Picanido (canal de Bardenas)",
+      "grupoAuto": false
     },
     {
       "id": "placsp-agr-20071546",
@@ -1230,6 +1347,9 @@
       "updated": "2026-11-06T13:11:54.901000+01:00",
       "boeUrl": null,
       "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expgebizkaia3518660/es_doc/index.html",
+      "clase": "obra",
+      "grupo": "Túnel de Gordexola",
+      "grupoAuto": false,
       "geo": [
         43.172,
         -3.08
@@ -1242,7 +1362,7 @@
       "fuente": "PLACSP",
       "type": "revisar",
       "confidence": "baja",
-      "proyecto": "Línea 9/10 de Barcelona · tramo central (TBM)",
+      "proyecto": null,
       "title": "Contracte de serveis per a l’assistència tècnica de control de qualitat de les obres del Projecte Base més l’Annex d’Actualització del \"Projecte constructiu per a la renovació del carril de la Línia 9 sud de metro de Barcelona. Substitució de carril a Tram I. Claus: R0-18308 i AA-R0-18308.1",
       "org": "Infraestructures de la Generalitat de Catalunya, SAU",
       "orgGroup": "",
@@ -1263,12 +1383,15 @@
       "updated": "2026-11-06T12:05:46.556000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/804f2449-85b2-4bb2-9709-de4d3ba5b70a/300930643",
+      "clase": "ingenieria",
+      "grupo": "Renovación del carril de la L9 Sud de Metro de Barcelona (tramo I)",
+      "grupoAuto": false,
       "geo": [
-        41.405,
-        2.14
+        41.345,
+        2.11
       ],
       "geoPrec": "proyecto",
-      "geoLabel": "Línea 9/10 de Barcelona · tramo central (TBM)"
+      "geoLabel": "L9 Sud (Barcelona)"
     },
     {
       "id": "placsp-agr-19896894",
@@ -1296,12 +1419,15 @@
       "updated": "2026-11-06T13:11:38.974000+01:00",
       "boeUrl": null,
       "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso722041/es_doc/index.html",
+      "clase": "obra",
+      "grupo": "Túneles 9 y 11 de la línea Donostia–Hendaia y entorno de Pasaia",
+      "grupoAuto": false,
       "geo": [
-        43.048,
-        -2.615
+        43.32,
+        -1.92
       ],
-      "geoPrec": "comunidad",
-      "geoLabel": "País Vasco"
+      "geoPrec": "proyecto",
+      "geoLabel": "Pasaia (Gipuzkoa)"
     },
     {
       "id": "placsp-agr-19935173",
@@ -1329,12 +1455,15 @@
       "updated": "2026-12-01T17:11:21.364000+01:00",
       "boeUrl": null,
       "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso723769/es_doc/index.html",
+      "clase": "obra",
+      "grupo": "Túneles de Zudugarai, San Esteban, Bizkarre y Txikierdi (Aia–Usurbil)",
+      "grupoAuto": false,
       "geo": [
-        43.048,
-        -2.615
+        43.27,
+        -2.06
       ],
-      "geoPrec": "comunidad",
-      "geoLabel": "País Vasco"
+      "geoPrec": "proyecto",
+      "geoLabel": "Aia–Usurbil (Gipuzkoa)"
     },
     {
       "id": "placsp-agr-19824669",
@@ -1362,6 +1491,9 @@
       "updated": "2026-11-09T15:11:25.681000+01:00",
       "boeUrl": null,
       "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso718523/es_doc/index.html",
+      "clase": "ingenieria",
+      "grupo": "Gestión de túneles de la red de carreteras de Bidegi",
+      "grupoAuto": false,
       "geo": [
         43.126,
         -2.194
@@ -1395,6 +1527,9 @@
       "updated": "2026-11-20T12:09:26.440000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/efc4f4c1-fba6-4b53-adec-98bc6f4adafb/300945324",
+      "clase": "obra",
+      "grupo": "Túnel de la Bauma (Castellbell i el Vilar)",
+      "grupoAuto": false,
       "geo": [
         41.638,
         1.854
@@ -1428,19 +1563,22 @@
       "updated": "2026-11-13T09:54:41.302000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2FU0igzxxPrHXOjazN1Dw9Q%3D%3D",
+      "clase": "obra",
+      "grupo": "Túnel de Calabazos (carretera AS-15)",
+      "grupoAuto": false,
       "geo": [
-        36.433,
-        -5.276
+        43.2,
+        -6.47
       ],
-      "geoPrec": "municipio",
-      "geoLabel": "Casares"
+      "geoPrec": "proyecto",
+      "geoLabel": "Tineo (Asturias)"
     },
     {
       "id": "placsp-agr-19701118",
       "fuente": "PLACSP",
       "type": "revisar",
       "confidence": "baja",
-      "proyecto": "Túneles urbanos de La Sagrera (Barcelona)",
+      "proyecto": "Línea 9/10 de Barcelona · tramo central (TBM)",
       "title": "Contrato de servicios para la asistencia técnica para la redacción del proyecto constructivo de la línea 9 de metro de Barcelona. Tramo 3º Zona Universitaria-Sagrera Meridiana. Estación de Sanllehy: estructuras metálicas, acondicionamiento e instalaciones. Clave: TM-00509.31C.1",
       "org": "Infraestructures de la Generalitat de Catalunya, SAU",
       "orgGroup": "",
@@ -1461,12 +1599,15 @@
       "updated": "2026-11-13T06:00:46.096000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/2b329825-b4b6-45b4-9739-60596dcd726e/300936882",
+      "clase": "ingenieria",
+      "grupo": "Línea 9/10 de Barcelona · tramo central (TBM)",
+      "grupoAuto": false,
       "geo": [
-        41.422,
-        2.19
+        41.405,
+        2.14
       ],
       "geoPrec": "proyecto",
-      "geoLabel": "Túneles urbanos de La Sagrera (Barcelona)"
+      "geoLabel": "Barcelona"
     },
     {
       "id": "placsp-agr-19684018",
@@ -1494,12 +1635,15 @@
       "updated": "2026-11-20T14:15:44.127000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/7e9e4ebf-4c5b-41ee-be82-a00cec6864e2/300945822",
+      "clase": "obra",
+      "grupo": "Túneles de la línea Lleida–La Pobla de Segur (FGC)",
+      "grupoAuto": false,
       "geo": [
-        41.798,
-        1.529
+        42.05,
+        0.86
       ],
-      "geoPrec": "comunidad",
-      "geoLabel": "Cataluña"
+      "geoPrec": "proyecto",
+      "geoLabel": "Línea Lleida–La Pobla de Segur"
     },
     {
       "id": "placsp-agr-19727804",
@@ -1527,12 +1671,15 @@
       "updated": "2026-11-04T14:03:25.721000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/33d7d344-1b1d-4413-9cc2-d90068848844/300928694",
+      "clase": "ingenieria",
+      "grupo": "Túnel de la L9 Sud entre el pozo de bifurcación y Europa | Fira",
+      "grupoAuto": false,
       "geo": [
-        41.4,
-        2.153
+        41.356,
+        2.128
       ],
-      "geoPrec": "municipio",
-      "geoLabel": "Barcelona"
+      "geoPrec": "proyecto",
+      "geoLabel": "L'Hospitalet de Llobregat (Barcelona)"
     },
     {
       "id": "boe-2026-13571",
@@ -1554,14 +1701,17 @@
       "placspUrl": null,
       "fuente": "BOE",
       "confidence": "alta",
-      "proyecto": null
+      "proyecto": null,
+      "clase": "ingenieria",
+      "grupo": "Revestimiento de túneles de la red de ancho métrico (ADIF)",
+      "grupoAuto": false
     },
     {
       "id": "placsp-agr-19326509",
       "fuente": "PLACSP",
       "type": "obra",
       "confidence": "media",
-      "proyecto": null,
+      "proyecto": "Metro de Sevilla · Línea 3 Norte (Pino Montano–Prado de San Sebastián)",
       "title": "línea 3 metro sevilla, tramo norte subtramo iv",
       "org": "Consejería de Fomento, Articulación del Territorio y Vivienda. Secretaría General Técnica (En Transición) (Junta de Andalucía)",
       "orgGroup": "",
@@ -1582,12 +1732,15 @@
       "updated": "2026-12-02T13:42:00.555000+01:00",
       "boeUrl": null,
       "placspUrl": "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec/perfiles-licitaciones/detalle-licitacion.jsf?idExpediente=939053",
+      "clase": "obra",
+      "grupo": "Metro de Sevilla · Línea 3 Norte (Pino Montano–Prado de San Sebastián)",
+      "grupoAuto": false,
       "geo": [
-        37.542,
-        -4.588
+        37.42,
+        -5.97
       ],
-      "geoPrec": "comunidad",
-      "geoLabel": "Andalucía"
+      "geoPrec": "proyecto",
+      "geoLabel": "Sevilla"
     },
     {
       "id": "placsp-agr-19574846",
@@ -1615,12 +1768,15 @@
       "updated": "2026-12-02T14:03:18.108000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/5132fe52-45c9-4fe9-b225-d8f0533ab885/300958572",
+      "clase": "obra",
+      "grupo": "Túneles de la línea Lleida–La Pobla de Segur (FGC)",
+      "grupoAuto": false,
       "geo": [
-        41.798,
-        1.529
+        42.05,
+        0.86
       ],
-      "geoPrec": "comunidad",
-      "geoLabel": "Cataluña"
+      "geoPrec": "proyecto",
+      "geoLabel": "Línea Lleida–La Pobla de Segur"
     },
     {
       "id": "placsp-per-19403772",
@@ -1647,7 +1803,16 @@
       "published": "2026-11-03",
       "updated": "2026-11-05T21:01:12.162000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=s%2B9zDCJ3glz5Rey58Yagpg%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=s%2B9zDCJ3glz5Rey58Yagpg%3D%3D",
+      "clase": "obra",
+      "grupo": "Túneles de Guadarrama y San Pedro (LAV Madrid–Valladolid)",
+      "grupoAuto": false,
+      "geo": [
+        40.82,
+        -3.96
+      ],
+      "geoPrec": "proyecto",
+      "geoLabel": "Sierra de Guadarrama"
     },
     {
       "id": "placsp-per-18897236",
@@ -1675,12 +1840,15 @@
       "updated": "2026-11-02T09:00:00+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=IZi1mvoKP5DzAq95uGTrDQ%3D%3D",
+      "clase": "ingenieria",
+      "grupo": "Soterramiento de la A-5 (Madrid)",
+      "grupoAuto": false,
       "geo": [
         40.405,
         -3.735
       ],
       "geoPrec": "proyecto",
-      "geoLabel": "Soterramiento de la A-5 (Madrid)"
+      "geoLabel": "Madrid (Paseo de Extremadura)"
     },
     {
       "id": "placsp-agr-19343542",
@@ -1708,12 +1876,15 @@
       "updated": "2026-11-18T18:01:00.152000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/1e61dd0d-927d-4998-b85d-540a698d07fb/300936692",
+      "clase": "ingenieria",
+      "grupo": "Línea 9/10 de Barcelona · tramo central (TBM)",
+      "grupoAuto": false,
       "geo": [
         41.405,
         2.14
       ],
       "geoPrec": "proyecto",
-      "geoLabel": "Línea 9/10 de Barcelona · tramo central (TBM)"
+      "geoLabel": "Barcelona"
     },
     {
       "id": "placsp-per-19187978",
@@ -1741,6 +1912,9 @@
       "updated": "2026-11-23T08:05:38.790000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=zPDKSDOMsqNt5r0ngvMetA%3D%3D",
+      "clase": "obra",
+      "grupo": "Drenaje de la línea Madrid–Valencia en Benifaió",
+      "grupoAuto": false,
       "geo": [
         39.285,
         -0.44
@@ -1767,12 +1941,16 @@
       "awarded": true,
       "boeUrl": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-8350",
       "placspUrl": "https://contrataciondelestado.es/wps/portal/licRecientes",
+      "clase": "ingenieria",
+      "proyecto": "Renovación integral de los túneles de Villabona (90 I y 90 II)",
+      "grupo": "Renovación integral de los túneles de Villabona (90 I y 90 II)",
+      "grupoAuto": false,
       "geo": [
-        43.181,
-        -2.032
+        43.47,
+        -5.84
       ],
-      "geoPrec": "municipio",
-      "geoLabel": "Villabona"
+      "geoPrec": "proyecto",
+      "geoLabel": "Asturias · Línea León–Gijón"
     },
     {
       "id": "placsp-per-19008732",
@@ -1800,6 +1978,9 @@
       "updated": "2026-12-14T08:06:01.070000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ltEuDNTmNoiP66GS%2BONYvQ%3D%3D",
+      "clase": "obra",
+      "grupo": "Supresión del paso a nivel de Manzanos (línea Madrid–Hendaya)",
+      "grupoAuto": false,
       "geo": [
         42.83,
         -2.452
@@ -1824,7 +2005,17 @@
       "obj": "Obras de ejecución del proyecto de tratamiento de la infraestructura del túnel 1 de Picamoixons. Plazo cerrado; apertura económica el 31/03/2026. Referencia útil de obra civil tipo en túnel ferroviario convencional.",
       "historical": true,
       "boeUrl": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-3253",
-      "placspUrl": "https://contrataciondelestado.es/wps/portal/licRecientes"
+      "placspUrl": "https://contrataciondelestado.es/wps/portal/licRecientes",
+      "clase": "obra",
+      "proyecto": null,
+      "grupo": "Túnel 1 de Picamoixons",
+      "grupoAuto": false,
+      "geo": [
+        41.315,
+        1.215
+      ],
+      "geoPrec": "proyecto",
+      "geoLabel": "Valls (Tarragona)"
     },
     {
       "id": "placsp-agr-18882966",
@@ -1852,12 +2043,15 @@
       "updated": "2026-11-12T14:41:21.868000+01:00",
       "boeUrl": null,
       "placspUrl": "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec/perfiles-licitaciones/detalle-licitacion.jsf?idExpediente=908586",
+      "clase": "obra",
+      "grupo": "Pozos del canal del Guadarranque (Campo de Gibraltar)",
+      "grupoAuto": false,
       "geo": [
-        37.542,
-        -4.588
+        36.21,
+        -5.43
       ],
-      "geoPrec": "comunidad",
-      "geoLabel": "Andalucía"
+      "geoPrec": "proyecto",
+      "geoLabel": "San Roque (Cádiz)"
     },
     {
       "id": "boe-2026-3256",
@@ -1876,14 +2070,24 @@
       "obj": "Asistencia técnica al control y vigilancia de la ejecución del tratamiento de infraestructura del túnel 1 de Picamoixons. Plazo cerrado; vinculada al expediente de obras BOE-B-2026-3253.",
       "historical": true,
       "boeUrl": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-3256",
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=dGivvkuICl%2FECtSnloz%2BZQ%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=dGivvkuICl%2FECtSnloz%2BZQ%3D%3D",
+      "clase": "ingenieria",
+      "proyecto": null,
+      "grupo": "Túnel 1 de Picamoixons",
+      "grupoAuto": false,
+      "geo": [
+        41.315,
+        1.215
+      ],
+      "geoPrec": "proyecto",
+      "geoLabel": "Valls (Tarragona)"
     },
     {
       "id": "placsp-agr-18912370",
       "fuente": "PLACSP",
       "type": "revisar",
       "confidence": "baja",
-      "proyecto": "Línea 9/10 de Barcelona · tramo central (TBM)",
+      "proyecto": null,
       "title": "El objeto del contrato es la redacción del Proyecto Constructivo correspondiente a una nueva estación de Metro a implantar en la reserva de trazado prevista para la línea 9 del Metro de Madrid, en el ámbito de los desarrollos de Los Ahijones y Los&nbsp;Berrocales, término municipal de Madrid.\n\nEl proyecto contemplará la ejecución de una gran estación que permita satisfacer parte de las futuras demandas de transporte de más de 300.000 personas que constituirán la población de los seis nuevos desarrollos urbanísticos del sureste de Madrid, que, de norte a sur, se denominan: Los Cerros, El Cañaveral, Los Ahijones, Los Berrocales, Ensanche de Vallecas y Valdecarros. Estas actuaciones estarán conectadas por un gran bulevar de 16 km de longitud. A lo largo de este eje discurrirá un nuevo BRT (Bus Rapid Transit) que se conectará en tres puntos con la red existente de transporte colectivo de Madrid.\n\nEn la reserva de trazado prevista de la línea 9 del Metro de Madrid se pretende construir, mediante una gran estación, una de las conexiones entre el nuevo BRT y la propia línea de Metro en coordinación con la planificación urbanística del Ayuntamiento de Madrid.",
       "org": "Consejería de Vivienda, Transportes e Infraestructuras (Comunidad de Madrid)",
       "orgGroup": "",
@@ -1904,12 +2108,15 @@
       "updated": "2026-11-30T14:11:42.268000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contratos-publicos.comunidad.madrid/contrato-publico/servicio-redaccion-proyecto-construccion-nueva-estacion-linea-9-metro-desarrollos",
+      "clase": "ingenieria",
+      "grupo": "Nueva estación de la L9 de Metro de Madrid en Los Ahijones–Los Berrocales",
+      "grupoAuto": false,
       "geo": [
-        41.405,
-        2.14
+        40.38,
+        -3.55
       ],
       "geoPrec": "proyecto",
-      "geoLabel": "Línea 9/10 de Barcelona · tramo central (TBM)"
+      "geoLabel": "Los Ahijones–Los Berrocales (Madrid)"
     },
     {
       "id": "boe-2026-5428",
@@ -1929,7 +2136,17 @@
       "historical": true,
       "awarded": true,
       "boeUrl": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-5428",
-      "placspUrl": "https://contrataciondelestado.es/wps/portal/licRecientes"
+      "placspUrl": "https://contrataciondelestado.es/wps/portal/licRecientes",
+      "clase": "obra",
+      "proyecto": "Renovación integral de los túneles de Villabona (90 I y 90 II)",
+      "grupo": "Renovación integral de los túneles de Villabona (90 I y 90 II)",
+      "grupoAuto": false,
+      "geo": [
+        43.47,
+        -5.84
+      ],
+      "geoPrec": "proyecto",
+      "geoLabel": "Asturias · Línea León–Gijón"
     },
     {
       "id": "placsp-agr-18900714",
@@ -1957,12 +2174,15 @@
       "updated": "2026-11-17T12:56:24.655000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contratos-publicos.comunidad.madrid/contrato-publico/contrato-servicios-redaccion-proyecto-construccion-nuevas-cocheras-madrid-nuevo",
+      "clase": "ingenieria",
+      "grupo": "Metro de Madrid · Línea 1 a Madrid Nuevo Norte",
+      "grupoAuto": false,
       "geo": [
         40.472,
         -3.682
       ],
       "geoPrec": "proyecto",
-      "geoLabel": "Metro de Madrid · Línea 1 a Madrid Nuevo Norte"
+      "geoLabel": "Madrid"
     },
     {
       "id": "boe-2026-3803",
@@ -1981,7 +2201,17 @@
       "obj": "Ejecución del proyecto de tratamiento del túnel nº3 de Rubí, pp.kk. 4+581 a 5+495. Publicado originalmente en agosto 2025; modificada apertura económica al 10/02/2026. Ya cerrada.",
       "historical": true,
       "boeUrl": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-3803",
-      "placspUrl": "https://contrataciondelestado.es/wps/portal/licRecientes"
+      "placspUrl": "https://contrataciondelestado.es/wps/portal/licRecientes",
+      "clase": "obra",
+      "proyecto": null,
+      "grupo": "Túnel nº 3 de Rubí (línea 246)",
+      "grupoAuto": false,
+      "geo": [
+        41.49,
+        2.03
+      ],
+      "geoPrec": "proyecto",
+      "geoLabel": "Rubí (Barcelona)"
     },
     {
       "id": "placsp-per-18358777",
@@ -2009,6 +2239,9 @@
       "updated": "2026-11-05T09:16:45.560000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=se3UoeFA55YzjChw4z%2FXvw%3D%3D",
+      "clase": "obra",
+      "grupo": "Muro del túnel del TRAM en Vistahermosa (Alicante)",
+      "grupoAuto": false,
       "geo": [
         38.354,
         -0.555
@@ -2042,6 +2275,9 @@
       "updated": "2026-11-10T13:31:50.380000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=KQfCxiUXSHTkY6rls5tG9A%3D%3D",
+      "clase": "ingenieria",
+      "grupo": "Túnel viario bajo la plaza del Mío Cid (Burgos)",
+      "grupoAuto": false,
       "geo": [
         42.35,
         -3.683
@@ -2075,6 +2311,9 @@
       "updated": "2026-11-04T13:47:42.211000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=06aWrh0Kci9LAIVZdUs8KA%3D%3D",
+      "clase": "obra",
+      "grupo": "Hinca bajo la carretera A-126 en Remolinos",
+      "grupoAuto": false,
       "geo": [
         41.621,
         -1.064
@@ -2108,6 +2347,9 @@
       "updated": "2026-11-20T09:12:07.632000+01:00",
       "boeUrl": null,
       "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso564550/es_doc/index.html",
+      "clase": "obra",
+      "grupo": "Túnel Karmelo Bernaola (Bilbao)",
+      "grupoAuto": false,
       "geo": [
         43.254,
         -2.939
@@ -2141,6 +2383,9 @@
       "updated": "2026-12-02T16:30:56.820000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=lj43I6T50kl9Zh%2FyRJgM8w%3D%3D",
+      "clase": "ingenieria",
+      "grupo": "Aletas aerodinámicas en la LAV Madrid–Galicia (Pedralba–Ourense)",
+      "grupoAuto": false,
       "geo": [
         39.602,
         -0.724
@@ -2174,12 +2419,15 @@
       "updated": "2026-11-20T14:42:26.632000+01:00",
       "boeUrl": null,
       "placspUrl": "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec/perfiles-licitaciones/detalle-licitacion.jsf?idExpediente=661618",
+      "clase": "obra",
+      "grupo": "Metro de Sevilla · Línea 3 Norte (Pino Montano–Prado de San Sebastián)",
+      "grupoAuto": false,
       "geo": [
         37.42,
         -5.97
       ],
       "geoPrec": "proyecto",
-      "geoLabel": "Metro de Sevilla · Línea 3 Norte (Pino Montano–Prado de San Sebastián)"
+      "geoLabel": "Sevilla"
     },
     {
       "id": "placsp-agr-14631320",
@@ -2207,12 +2455,15 @@
       "updated": "2026-11-30T17:11:26.098000+01:00",
       "boeUrl": null,
       "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso502548/es_doc/index.html",
+      "clase": "obra",
+      "grupo": "Túnel de Aginaga",
+      "grupoAuto": false,
       "geo": [
-        43.048,
-        -2.615
+        43.285,
+        -2.06
       ],
-      "geoPrec": "comunidad",
-      "geoLabel": "País Vasco"
+      "geoPrec": "proyecto",
+      "geoLabel": "Aginaga, Usurbil (Gipuzkoa)"
     },
     {
       "id": "placsp-agr-14505141",
@@ -2240,19 +2491,22 @@
       "updated": "2026-11-23T17:11:19.198000+01:00",
       "boeUrl": null,
       "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expgebizkaia2514437/es_doc/index.html",
+      "clase": "ingenieria",
+      "grupo": "Rehabilitación integral de los túneles de Artxanda (Bilbao)",
+      "grupoAuto": false,
       "geo": [
         43.275,
         -2.93
       ],
       "geoPrec": "proyecto",
-      "geoLabel": "Rehabilitación integral de los túneles de Artxanda (Bilbao)"
+      "geoLabel": "Bilbao (Bizkaia)"
     },
     {
       "id": "placsp-per-14334432",
       "fuente": "PLACSP",
       "type": "revisar",
       "confidence": "baja",
-      "proyecto": "Prolongación de la Castellana / Parque Castellana (Madrid Nuevo Norte)",
+      "proyecto": null,
       "title": "Consultoría y asistencia para el control de las obras del \"Proyecto de construcción de duplicación de vía de ancho estándar al norte de la estación de Valladolid Campo Grande hasta el nudo norte de Valladolid- Variante este. Infraestructura, vía y electrificación”",
       "org": "ADIF Alta Velocidad - Presidencia",
       "orgGroup": "adif",
@@ -2273,12 +2527,15 @@
       "updated": "2026-11-23T11:51:17.284000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=XsaUM%2BYlqaN4zIRvjBVCSw%3D%3D",
+      "clase": "ingenieria",
+      "grupo": "Duplicación de vía al norte de Valladolid Campo Grande (variante este)",
+      "grupoAuto": false,
       "geo": [
-        40.477,
-        -3.689
+        41.67,
+        -4.71
       ],
       "geoPrec": "proyecto",
-      "geoLabel": "Prolongación de la Castellana / Parque Castellana (Madrid Nuevo Norte)"
+      "geoLabel": "Valladolid"
     },
     {
       "id": "placsp-per-12710920",
@@ -2306,12 +2563,15 @@
       "updated": "2026-12-05T00:18:08.885000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ZNOkRT%2BsbnLjHF5qKI4aaw%3D%3D",
+      "clase": "obra",
+      "grupo": "Renovación de la red de Metrovalencia (fase 1, tramos 3 y 4)",
+      "grupoAuto": false,
       "geo": [
-        41.798,
-        1.529
+        39.47,
+        -0.38
       ],
-      "geoPrec": "comunidad",
-      "geoLabel": "Cataluña"
+      "geoPrec": "proyecto",
+      "geoLabel": "Valencia"
     },
     {
       "id": "placsp-agr-12147493",
@@ -2339,19 +2599,22 @@
       "updated": "2026-11-23T17:11:18.106000+01:00",
       "boeUrl": null,
       "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expgebizkaia1917841/es_doc/index.html",
+      "clase": "obra",
+      "grupo": "Túnel de la Avanzada (BI-637)",
+      "grupoAuto": false,
       "geo": [
-        43.26,
-        -2.801
+        43.335,
+        -2.985
       ],
-      "geoPrec": "provincia",
-      "geoLabel": "Bizkaia"
+      "geoPrec": "proyecto",
+      "geoLabel": "Leioa–Getxo (Bizkaia)"
     },
     {
       "id": "placsp-agr-11946583",
       "fuente": "PLACSP",
       "type": "revisar",
       "confidence": "baja",
-      "proyecto": "Metro de Madrid · Línea 11 (Gran Diagonal)",
+      "proyecto": null,
       "title": "El objeto del contrato consiste en la redacción del Proyecto Constructivo correspondiente a la ampliación sur de la línea 11 del Metro de Madrid, desde la estación de La Fortuna hasta la línea 10. El proyecto contemplará un máximo de 2 estaciones, nuevas o de intercambio. Se estudiarán las conexiones con la red de Metro existente, Cercanías y otros medios de transporte. \n\nLa ampliación de la red de Metro deberá materializarse a través de las líneas de Metro ya existentes. \n\nEl contrato incluye tanto la redacción del Proyecto Constructivo como la de los documentos necesarios para la tramitación ambiental, de acuerdo a la Ley 21/2013 de Evaluación de Impacto Ambiental, y la realización de todos los trabajos previos de diagnóstico de la situación actual, necesarios para la selección y definición de la solución constructiva a desarrollar mediante la redacción del proyecto Constructivo y la elaboración de los documentos que lo componen: Memoria junto con sus Anejos, Planos, Pliego, Mediciones y Presupuesto.",
       "org": "Consejería de Vivienda, Transportes e Infraestructuras (Comunidad de Madrid)",
       "orgGroup": "",
@@ -2372,12 +2635,15 @@
       "updated": "2026-11-19T12:42:07.760000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contratos-publicos.comunidad.madrid/contrato-publico/servicio-redaccion-proyecto-ampliacion-sur-linea-11-metro-madrid",
+      "clase": "ingenieria",
+      "grupo": "Ampliación sur de la L11 de Metro de Madrid (La Fortuna–L10)",
+      "grupoAuto": false,
       "geo": [
-        40.395,
-        -3.69
+        40.355,
+        -3.775
       ],
       "geoPrec": "proyecto",
-      "geoLabel": "Metro de Madrid · Línea 11 (Gran Diagonal)"
+      "geoLabel": "La Fortuna, Leganés (Madrid)"
     },
     {
       "id": "boe-b-2026-26826",
@@ -2402,12 +2668,15 @@
       "proyecto": null,
       "awarded": true,
       "cerrada": true,
+      "clase": "obra",
+      "grupo": "Túnel nº 3 de Rubí (línea 246)",
+      "grupoAuto": false,
       "geo": [
-        41.731,
-        1.984
+        41.49,
+        2.03
       ],
-      "geoPrec": "provincia",
-      "geoLabel": "Barcelona"
+      "geoPrec": "proyecto",
+      "geoLabel": "Rubí (Barcelona)"
     },
     {
       "id": "boe-b-2026-28292",
@@ -2431,7 +2700,10 @@
       "fuente": "BOE",
       "proyecto": null,
       "awarded": true,
-      "cerrada": true
+      "cerrada": true,
+      "clase": "ingenieria",
+      "grupo": "Inspecciones de túneles de la red de alta velocidad de ADIF",
+      "grupoAuto": false
     },
     {
       "id": "boe-b-2026-29785",
@@ -2455,7 +2727,16 @@
       "fuente": "BOE",
       "proyecto": null,
       "awarded": true,
-      "cerrada": true
+      "cerrada": true,
+      "clase": "obra",
+      "grupo": "Acceso norte al puerto Bahía de Algeciras (N-340)",
+      "grupoAuto": false,
+      "geo": [
+        36.15,
+        -5.44
+      ],
+      "geoPrec": "proyecto",
+      "geoLabel": "Algeciras (Cádiz)"
     },
     {
       "id": "boe-b-2026-29403",
@@ -2480,12 +2761,15 @@
       "proyecto": null,
       "awarded": true,
       "cerrada": true,
+      "clase": "ingenieria",
+      "grupo": "Acceso norte al puerto Bahía de Algeciras (N-340)",
+      "grupoAuto": false,
       "geo": [
-        36.565,
-        -5.866
+        36.15,
+        -5.44
       ],
-      "geoPrec": "provincia",
-      "geoLabel": "Cádiz"
+      "geoPrec": "proyecto",
+      "geoLabel": "Algeciras (Cádiz)"
     },
     {
       "id": "boe-b-2026-30914",
@@ -2509,7 +2793,10 @@
       "fuente": "BOE",
       "proyecto": null,
       "awarded": true,
-      "cerrada": true
+      "cerrada": true,
+      "clase": "ingenieria",
+      "grupo": "Proyectos de tratamiento de la infraestructura de la red ferroviaria de interés general (ADIF)",
+      "grupoAuto": false
     },
     {
       "id": "boe-b-2026-33373",
@@ -2534,12 +2821,15 @@
       "proyecto": null,
       "awarded": true,
       "cerrada": true,
+      "clase": "obra",
+      "grupo": "Túneles T3, T4 y T7 de la línea Zaragoza–Teruel",
+      "grupoAuto": false,
       "geo": [
-        41.67,
-        -0.913
+        40.95,
+        -1.2
       ],
-      "geoPrec": "municipio",
-      "geoLabel": "Zaragoza"
+      "geoPrec": "proyecto",
+      "geoLabel": "Línea Zaragoza–Teruel"
     },
     {
       "id": "boe-b-2026-33217",
@@ -2564,12 +2854,15 @@
       "proyecto": null,
       "awarded": true,
       "cerrada": true,
+      "clase": "ingenieria",
+      "grupo": "Túnel de l'Olleria (autovía A-7)",
+      "grupoAuto": false,
       "geo": [
-        39.345,
-        -0.783
+        38.915,
+        -0.55
       ],
-      "geoPrec": "provincia",
-      "geoLabel": "València"
+      "geoPrec": "proyecto",
+      "geoLabel": "L'Olleria (Valencia)"
     },
     {
       "id": "placsp-per-20798166",
@@ -2597,12 +2890,15 @@
       "updated": "2026-11-06T08:05:25.568000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Yz2KFcxlI%2Fu5HQrHoP3G5A%3D%3D",
+      "clase": "ingenieria",
+      "grupo": "Túneles nº 15 (Planoles) y nº 36 (Toses) de la línea R3",
+      "grupoAuto": false,
       "geo": [
-        42.329,
-        2.105
+        42.32,
+        2.1
       ],
-      "geoPrec": "municipio",
-      "geoLabel": "Planoles"
+      "geoPrec": "proyecto",
+      "geoLabel": "Planoles y Toses (Girona)"
     },
     {
       "id": "placsp-per-20798170",
@@ -2630,19 +2926,22 @@
       "updated": "2026-11-06T08:05:24.941000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=nJOwtz8DQkweIBJRHQiPkQ%3D%3D",
+      "clase": "obra",
+      "grupo": "Túneles nº 15 (Planoles) y nº 36 (Toses) de la línea R3",
+      "grupoAuto": false,
       "geo": [
-        42.329,
-        2.105
+        42.32,
+        2.1
       ],
-      "geoPrec": "municipio",
-      "geoLabel": "Planoles"
+      "geoPrec": "proyecto",
+      "geoLabel": "Planoles y Toses (Girona)"
     },
     {
       "id": "placsp-per-20934349",
       "fuente": "PLACSP",
       "type": "revisar",
       "confidence": "baja",
-      "proyecto": "Túnel de Rante (Ourense)",
+      "proyecto": null,
       "title": "Quinto pedido contra acuerdo marco del contrato anexo al 4.22/28520.0014 (Lote 4) para la mejora y reparación del viaducto de Vilavella Vd, pk 372+470, Línea 982 Bifurcación Medina – Taboadela ag. Km 234",
       "org": "ADIF - Presidencia",
       "orgGroup": "adif",
@@ -2663,12 +2962,15 @@
       "updated": "2026-11-17T21:01:21.926000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=RMemfkxlBB%2BP66GS%2BONYvQ%3D%3D",
+      "clase": "obra",
+      "grupo": "Viaducto de Vilavella (línea Medina–Taboadela)",
+      "grupoAuto": false,
       "geo": [
-        42.32,
-        -7.82
+        42.03,
+        -7.06
       ],
       "geoPrec": "proyecto",
-      "geoLabel": "Túnel de Rante (Ourense)"
+      "geoLabel": "A Mezquita (Ourense)"
     },
     {
       "id": "placsp-per-20934755",
@@ -2696,11 +2998,14 @@
       "updated": "2026-11-17T11:15:41.316000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=EZLb04ni8Rfmnwcj%2BxbdTg%3D%3D",
+      "clase": "obra",
+      "grupo": "Mejora de rodadura en túneles urbanos de Madrid",
+      "grupoAuto": false,
       "geo": [
-        40.445,
-        -3.696
+        40.42,
+        -3.69
       ],
-      "geoPrec": "municipio",
+      "geoPrec": "proyecto",
       "geoLabel": "Madrid"
     },
     {
@@ -2728,7 +3033,16 @@
       "published": "2026-11-05",
       "updated": "2026-11-17T11:02:44.115000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=7ASEKGTIdDJ%2FP7lJ7Fu0SA%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=7ASEKGTIdDJ%2FP7lJ7Fu0SA%3D%3D",
+      "clase": "ingenieria",
+      "grupo": "Túnel de la Atlántida (Lanzarote)",
+      "grupoAuto": false,
+      "geo": [
+        29.16,
+        -13.44
+      ],
+      "geoPrec": "proyecto",
+      "geoLabel": "Haría (Lanzarote)"
     },
     {
       "id": "placsp-per-18309398",
@@ -2755,7 +3069,16 @@
       "published": "2025-11-05",
       "updated": "2026-11-27T10:24:27.136000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=uMOx727NOtnL1rX3q%2FMAPA%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=uMOx727NOtnL1rX3q%2FMAPA%3D%3D",
+      "clase": "ingenieria",
+      "grupo": "Túnel este de Abdalajís (LAV Córdoba–Málaga)",
+      "grupoAuto": false,
+      "geo": [
+        36.93,
+        -4.68
+      ],
+      "geoPrec": "proyecto",
+      "geoLabel": "Valle de Abdalajís (Málaga)"
     },
     {
       "id": "placsp-per-18309396",
@@ -2782,7 +3105,16 @@
       "published": "2025-11-05",
       "updated": "2026-11-27T10:28:28.190000+01:00",
       "boeUrl": null,
-      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=mKHIW7hB8lFq1DdmE7eaXg%3D%3D"
+      "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=mKHIW7hB8lFq1DdmE7eaXg%3D%3D",
+      "clase": "obra",
+      "grupo": "Túnel este de Abdalajís (LAV Córdoba–Málaga)",
+      "grupoAuto": false,
+      "geo": [
+        36.93,
+        -4.68
+      ],
+      "geoPrec": "proyecto",
+      "geoLabel": "Valle de Abdalajís (Málaga)"
     },
     {
       "id": "placsp-per-20967789",
@@ -2810,11 +3142,14 @@
       "updated": "2026-11-20T12:27:10.509000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=knu4%2B%2BH71duExvMJXBMHHQ%3D%3D",
+      "clase": "obra",
+      "grupo": "Mejora de rodadura en túneles urbanos de Madrid",
+      "grupoAuto": false,
       "geo": [
-        40.445,
-        -3.696
+        40.42,
+        -3.69
       ],
-      "geoPrec": "municipio",
+      "geoPrec": "proyecto",
       "geoLabel": "Madrid"
     },
     {
@@ -2843,11 +3178,14 @@
       "updated": "2026-11-24T08:20:31.655000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=3YUXGBJvLQ9Vq4S9zvaQpQ%3D%3D",
+      "clase": "obra",
+      "grupo": "Mejora de rodadura en túneles urbanos de Madrid",
+      "grupoAuto": false,
       "geo": [
-        40.445,
-        -3.696
+        40.42,
+        -3.69
       ],
-      "geoPrec": "municipio",
+      "geoPrec": "proyecto",
       "geoLabel": "Madrid"
     },
     {
@@ -2876,6 +3214,9 @@
       "updated": "2026-11-11T14:08:57.091000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/402f4c1b-c6d7-4382-a9e9-f08b040d103d/300936010",
+      "clase": "ingenieria",
+      "grupo": "Consolidación de la cavidad del túnel de la L9 (Infraestructures.cat)",
+      "grupoAuto": false,
       "geo": [
         41.798,
         1.529
@@ -2909,12 +3250,15 @@
       "updated": "2026-11-11T14:05:00.966000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/7d3185f0-6e00-420c-886f-cdfa8e4034e3/300935619",
+      "clase": "obra",
+      "grupo": "Inyecciones en la losa de Artigues (L2 de Metro de Barcelona)",
+      "grupoAuto": false,
       "geo": [
-        41.4,
-        2.153
+        41.45,
+        2.22
       ],
-      "geoPrec": "municipio",
-      "geoLabel": "Barcelona"
+      "geoPrec": "proyecto",
+      "geoLabel": "Badalona (Barcelona)"
     },
     {
       "id": "placsp-agr-20909933",
@@ -2942,6 +3286,9 @@
       "updated": "2026-11-13T12:04:26.619000+01:00",
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/6ded6fb4-de89-43d0-8d72-70c0a9937f2d/300938100",
+      "clase": "ingenieria",
+      "grupo": "Consolidación de la cavidad del túnel de la L9 (Infraestructures.cat)",
+      "grupoAuto": false,
       "geo": [
         41.798,
         1.529

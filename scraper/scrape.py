@@ -56,6 +56,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from geo import geolocate  # noqa: E402
+from grupos import apply_groups, load_grupos  # noqa: E402
 
 # =====================================================================
 # CONFIGURACIÓN
@@ -766,15 +767,21 @@ def main():
 
     final = sorted(by_id.values(), key=lambda t: (t.get("deadline") or ""), reverse=True)
 
-    # Geolocalización para la sección MAPA
-    pcoords = {}
+    # Proyecto de cada licitación y geolocalización para la sección MAPA
+    pcoords: dict = {}
+    curated: set = set()
     try:
         for c in json.loads(PROYECTOS_JSON.read_text(encoding="utf-8")).get("categorias", []):
             for p in c.get("proyectos", []):
+                curated.add(p["nombre"])
                 if isinstance(p.get("coords"), list) and len(p["coords"]) == 2:
-                    pcoords[p["nombre"]] = p["coords"]
+                    pcoords[p["nombre"]] = (p["coords"], p.get("ubicacion") or p["nombre"])
     except Exception as ex:  # noqa: BLE001
         print(f"  ! proyectos.json: {ex}", file=sys.stderr)
+    for name, info in load_grupos().get("proyectos", {}).items():
+        if isinstance(info.get("coords"), list) and len(info["coords"]) == 2:
+            pcoords[name] = (info["coords"], info.get("ubicacion") or name)
+    print("Agrupación en proyectos:", apply_groups(final, curated))
     from collections import Counter as _C
     gstats = _C()
     for t in final:

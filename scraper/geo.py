@@ -191,6 +191,7 @@ ORG_AREA = [
     (r"diputacion foral de gipuzkoa|gipuzkoako foru|bidegi", ("prov", "20")),
     (r"diputacion foral de alava|arabako foru", ("prov", "01")),
     (r"comunidad de madrid|consorcio regional de transportes de madrid", ("ccaa", "13")),
+    (r"generalitat valenciana|ferrocarrils de la generalitat valenciana|metrovalencia", ("ccaa", "10")),
     (r"generalitat de catalunya|infraestructures ferroviaries de catalunya|ferrocarrils de la generalitat", ("ccaa", "09")),
     (r"junta de andalucia|agencia de obra publica de la junta", ("ccaa", "01")),
     (r"xunta de galicia", ("ccaa", "12")),
@@ -228,11 +229,12 @@ def _org_area(org: str):
     return None
 
 
-def geolocate(rec: dict, project_coords: dict[str, list[float]]) -> dict | None:
+def geolocate(rec: dict, project_coords: dict) -> dict | None:
     """-> {"geo": [lat, lon], "geoPrec": ..., "geoLabel": ...} o None."""
-    p = rec.get("proyecto")
+    p = rec.get("grupo") or rec.get("proyecto")
     if p and p in project_coords:
-        return {"geo": project_coords[p], "geoPrec": "proyecto", "geoLabel": p}
+        coords, label = project_coords[p]
+        return {"geo": list(coords), "geoPrec": "proyecto", "geoLabel": label}
 
     title = rec.get("title") or ""
     text = f"{title}. {rec.get('obj') or ''}"

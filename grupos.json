@@ -1,0 +1,373 @@
+{
+  "nota": "Agrupación de licitaciones en proyectos. 'asignaciones': id de licitación (data.json) -> nombre del proyecto. Si el nombre coincide con un proyecto de proyectos.json, la licitación se vincula a él. 'proyectos': ubicación [lat, lon] y texto de localización de los proyectos que no están en proyectos.json. Las licitaciones sin asignación se agrupan automáticamente a partir del título.",
+  "asignaciones": {
+    "placsp-per-21110943": "Túnel de Otzaurte (línea Madrid–Hendaya)",
+    "placsp-per-21087763": "Paso inferior de la Cañada de la Horta (línea Chinchilla–Cartagena)",
+    "placsp-per-21009398": "Galería de servicios del campus de Elche (UMH)",
+    "placsp-agr-20881310": "Túneles del trasvase La Aceña–La Jarosa (Canal de Isabel II)",
+    "placsp-per-20983278": "Túnel nº 15 de Gravet (línea Lleida–Manresa–Barcelona)",
+    "placsp-per-21009699": "Detectores de caída de objetos en túneles de la LAV Madrid–Zaragoza–Barcelona",
+    "placsp-agr-21011533": "Inspección de túneles de la red de FGC",
+    "placsp-agr-21048181": "Paso bajo vías del puerto de Arenys de Mar",
+    "placsp-agr-20463502": "Paso bajo vías del puerto de Arenys de Mar",
+    "placsp-per-20836323": "Túnel de penetración del ferrocarril en Gijón (Bibio–Viesques)",
+    "placsp-per-20845743": "Minas de yeso de Hornillos de Cerrato (uso turístico)",
+    "placsp-agr-20819933": "Hinca bajo la línea R1 de Rodalies en Mataró (PMU-11 IVECO-Renfe/Farinera)",
+    "placsp-per-20571104": "Soterramiento de la avenida de Valle-Inclán (Málaga)",
+    "placsp-agr-20762114": "Acuerdo marco de obras en túneles de FGC",
+    "placsp-per-20797989": "Pozo del Cortijo de Cuarto (Sevilla)",
+    "placsp-per-20779759": "Túnel de la avenida Valencia en Puçol",
+    "placsp-per-20603085": "Emisario del Bajo Iregua (La Rioja)",
+    "placsp-per-20705750": "Túneles de Corbera y Barxeta (conducción Júcar–Vinalopó)",
+    "placsp-agr-20463742": "Variante Sur Ferroviaria de Bilbao (fase 1)",
+    "placsp-agr-20463684": "Variante Sur Ferroviaria de Bilbao (fase 1)",
+    "placsp-per-21009396": "Túneles de la M-30 · salida de emergencia (Madrid Calle 30)",
+    "placsp-per-20824282": "Túnel de l'Olleria (autovía A-7)",
+    "boe-b-2026-33217": "Túnel de l'Olleria (autovía A-7)",
+    "placsp-per-19993868": "Túneles de Mirabel y del río Tajo (LAV Madrid–Extremadura)",
+    "placsp-agr-20404733": "Túneles 9 y 11 de la línea Donostia–Hendaia y entorno de Pasaia",
+    "placsp-agr-20529544": "Túneles 9 y 11 de la línea Donostia–Hendaia y entorno de Pasaia",
+    "placsp-agr-19896894": "Túneles 9 y 11 de la línea Donostia–Hendaia y entorno de Pasaia",
+    "placsp-per-20836571": "Galería de instalaciones de la Base Naval de Rota",
+    "placsp-per-20480084": "Hinca bajo el canal de Lodosa (regadío de Ribaforada)",
+    "placsp-agr-20096028": "Ampliación del Metro de Madrid a Valdebebas",
+    "placsp-agr-20508689": "Inspección de túneles de carreteras de la Generalitat de Catalunya",
+    "placsp-agr-20194197": "Conexión de la estación de Azbarren con la línea 2 de Metro Bilbao",
+    "placsp-agr-19983286": "Túneles de Zudugarai, San Esteban, Bizkarre y Txikierdi (Aia–Usurbil)",
+    "placsp-agr-19935173": "Túneles de Zudugarai, San Esteban, Bizkarre y Txikierdi (Aia–Usurbil)",
+    "placsp-per-20106921": "Túneles de Los Almadieros y Picanido (canal de Bardenas)",
+    "placsp-agr-20071546": "Túnel de Gordexola",
+    "placsp-agr-19824669": "Gestión de túneles de la red de carreteras de Bidegi",
+    "placsp-agr-19787649": "Túnel de la Bauma (Castellbell i el Vilar)",
+    "placsp-per-19706008": "Túnel de Calabazos (carretera AS-15)",
+    "placsp-agr-19684018": "Túneles de la línea Lleida–La Pobla de Segur (FGC)",
+    "placsp-agr-19574846": "Túneles de la línea Lleida–La Pobla de Segur (FGC)",
+    "placsp-agr-19727804": "Túnel de la L9 Sud entre el pozo de bifurcación y Europa | Fira",
+    "boe-2026-13571": "Revestimiento de túneles de la red de ancho métrico (ADIF)",
+    "placsp-agr-19326509": "Metro de Sevilla · Línea 3 Norte (Pino Montano–Prado de San Sebastián)",
+    "placsp-per-19403772": "Túneles de Guadarrama y San Pedro (LAV Madrid–Valladolid)",
+    "placsp-per-19187978": "Drenaje de la línea Madrid–Valencia en Benifaió",
+    "boe-2026-8350": "Renovación integral de los túneles de Villabona (90 I y 90 II)",
+    "boe-2026-5428": "Renovación integral de los túneles de Villabona (90 I y 90 II)",
+    "placsp-per-19008732": "Supresión del paso a nivel de Manzanos (línea Madrid–Hendaya)",
+    "boe-2026-3253": "Túnel 1 de Picamoixons",
+    "boe-2026-3256": "Túnel 1 de Picamoixons",
+    "placsp-agr-18882966": "Pozos del canal del Guadarranque (Campo de Gibraltar)",
+    "boe-2026-3803": "Túnel nº 3 de Rubí (línea 246)",
+    "boe-b-2026-26826": "Túnel nº 3 de Rubí (línea 246)",
+    "placsp-per-18358777": "Muro del túnel del TRAM en Vistahermosa (Alicante)",
+    "placsp-per-17890599": "Túnel viario bajo la plaza del Mío Cid (Burgos)",
+    "placsp-per-17261077": "Hinca bajo la carretera A-126 en Remolinos",
+    "placsp-agr-16109695": "Túnel Karmelo Bernaola (Bilbao)",
+    "placsp-per-15939053": "Aletas aerodinámicas en la LAV Madrid–Galicia (Pedralba–Ourense)",
+    "placsp-agr-14631320": "Túnel de Aginaga",
+    "placsp-per-12710920": "Renovación de la red de Metrovalencia (fase 1, tramos 3 y 4)",
+    "placsp-agr-12147493": "Túnel de la Avanzada (BI-637)",
+    "boe-b-2026-28292": "Inspecciones de túneles de la red de alta velocidad de ADIF",
+    "boe-b-2026-29785": "Acceso norte al puerto Bahía de Algeciras (N-340)",
+    "boe-b-2026-29403": "Acceso norte al puerto Bahía de Algeciras (N-340)",
+    "boe-b-2026-30914": "Proyectos de tratamiento de la infraestructura de la red ferroviaria de interés general (ADIF)",
+    "boe-b-2026-33373": "Túneles T3, T4 y T7 de la línea Zaragoza–Teruel",
+    "placsp-per-20798166": "Túneles nº 15 (Planoles) y nº 36 (Toses) de la línea R3",
+    "placsp-per-20798170": "Túneles nº 15 (Planoles) y nº 36 (Toses) de la línea R3",
+    "placsp-per-20934755": "Mejora de rodadura en túneles urbanos de Madrid",
+    "placsp-per-20967789": "Mejora de rodadura en túneles urbanos de Madrid",
+    "placsp-per-21009907": "Mejora de rodadura en túneles urbanos de Madrid",
+    "placsp-per-20934774": "Túnel de la Atlántida (Lanzarote)",
+    "placsp-per-18309398": "Túnel este de Abdalajís (LAV Córdoba–Málaga)",
+    "placsp-per-18309396": "Túnel este de Abdalajís (LAV Córdoba–Málaga)",
+    "placsp-agr-20891281": "Consolidación de la cavidad del túnel de la L9 (Infraestructures.cat)",
+    "placsp-agr-20909933": "Consolidación de la cavidad del túnel de la L9 (Infraestructures.cat)",
+    "placsp-agr-20891299": "Inyecciones en la losa de Artigues (L2 de Metro de Barcelona)",
+    "placsp-agr-20133141": "Renovación del carril de la L9 Sud de Metro de Barcelona (tramo I)",
+    "placsp-agr-20154707": "Renovación del carril de la L9 Sud de Metro de Barcelona (tramo I)",
+    "placsp-agr-20132382": "Renovación del carril de la L9 Sud de Metro de Barcelona (tramo I)",
+    "placsp-agr-19701118": "Línea 9/10 de Barcelona · tramo central (TBM)",
+    "placsp-agr-18912370": "Nueva estación de la L9 de Metro de Madrid en Los Ahijones–Los Berrocales",
+    "placsp-per-14334432": "Duplicación de vía al norte de Valladolid Campo Grande (variante este)",
+    "placsp-agr-11946583": "Ampliación sur de la L11 de Metro de Madrid (La Fortuna–L10)",
+    "placsp-per-20934349": "Viaducto de Vilavella (línea Medina–Taboadela)"
+  },
+  "proyectos": {
+    "Túnel de Otzaurte (línea Madrid–Hendaya)": {
+      "coords": [
+        42.965,
+        -2.235
+      ],
+      "ubicacion": "Zegama (Gipuzkoa)"
+    },
+    "Paso inferior de la Cañada de la Horta (línea Chinchilla–Cartagena)": {
+      "coords": [
+        38.24,
+        -1.42
+      ],
+      "ubicacion": "Cieza (Murcia)"
+    },
+    "Túneles del trasvase La Aceña–La Jarosa (Canal de Isabel II)": {
+      "coords": [
+        40.65,
+        -4.12
+      ],
+      "ubicacion": "Sierra de Guadarrama (Madrid y Ávila)"
+    },
+    "Paso bajo vías del puerto de Arenys de Mar": {
+      "coords": [
+        41.578,
+        2.553
+      ],
+      "ubicacion": "Arenys de Mar (Barcelona)"
+    },
+    "Túnel de penetración del ferrocarril en Gijón (Bibio–Viesques)": {
+      "coords": [
+        43.53,
+        -5.65
+      ],
+      "ubicacion": "Gijón (Asturias)"
+    },
+    "Hinca bajo la línea R1 de Rodalies en Mataró (PMU-11 IVECO-Renfe/Farinera)": {
+      "coords": [
+        41.54,
+        2.44
+      ],
+      "ubicacion": "Mataró (Barcelona)"
+    },
+    "Soterramiento de la avenida de Valle-Inclán (Málaga)": {
+      "coords": [
+        36.735,
+        -4.43
+      ],
+      "ubicacion": "Málaga"
+    },
+    "Pozo del Cortijo de Cuarto (Sevilla)": {
+      "coords": [
+        37.34,
+        -5.97
+      ],
+      "ubicacion": "Bellavista, Sevilla"
+    },
+    "Emisario del Bajo Iregua (La Rioja)": {
+      "coords": [
+        42.43,
+        -2.43
+      ],
+      "ubicacion": "Bajo Iregua (La Rioja)"
+    },
+    "Túneles de Corbera y Barxeta (conducción Júcar–Vinalopó)": {
+      "coords": [
+        39.09,
+        -0.39
+      ],
+      "ubicacion": "Corbera y Barxeta (Valencia)"
+    },
+    "Variante Sur Ferroviaria de Bilbao (fase 1)": {
+      "coords": [
+        43.265,
+        -2.975
+      ],
+      "ubicacion": "Bilbao–Barakaldo (Bizkaia)"
+    },
+    "Túneles de la M-30 · salida de emergencia (Madrid Calle 30)": {
+      "coords": [
+        40.4,
+        -3.72
+      ],
+      "ubicacion": "Madrid"
+    },
+    "Túnel de l'Olleria (autovía A-7)": {
+      "coords": [
+        38.915,
+        -0.55
+      ],
+      "ubicacion": "L'Olleria (Valencia)"
+    },
+    "Túneles 9 y 11 de la línea Donostia–Hendaia y entorno de Pasaia": {
+      "coords": [
+        43.32,
+        -1.92
+      ],
+      "ubicacion": "Pasaia (Gipuzkoa)"
+    },
+    "Galería de instalaciones de la Base Naval de Rota": {
+      "coords": [
+        36.64,
+        -6.33
+      ],
+      "ubicacion": "Rota (Cádiz)"
+    },
+    "Ampliación del Metro de Madrid a Valdebebas": {
+      "coords": [
+        40.48,
+        -3.615
+      ],
+      "ubicacion": "Valdebebas (Madrid)"
+    },
+    "Conexión de la estación de Azbarren con la línea 2 de Metro Bilbao": {
+      "coords": [
+        43.235,
+        -2.885
+      ],
+      "ubicacion": "Basauri (Bizkaia)"
+    },
+    "Túneles de Zudugarai, San Esteban, Bizkarre y Txikierdi (Aia–Usurbil)": {
+      "coords": [
+        43.27,
+        -2.06
+      ],
+      "ubicacion": "Aia–Usurbil (Gipuzkoa)"
+    },
+    "Túnel de Calabazos (carretera AS-15)": {
+      "coords": [
+        43.2,
+        -6.47
+      ],
+      "ubicacion": "Tineo (Asturias)"
+    },
+    "Túneles de la línea Lleida–La Pobla de Segur (FGC)": {
+      "coords": [
+        42.05,
+        0.86
+      ],
+      "ubicacion": "Línea Lleida–La Pobla de Segur"
+    },
+    "Túnel de la L9 Sud entre el pozo de bifurcación y Europa | Fira": {
+      "coords": [
+        41.356,
+        2.128
+      ],
+      "ubicacion": "L'Hospitalet de Llobregat (Barcelona)"
+    },
+    "Túneles de Guadarrama y San Pedro (LAV Madrid–Valladolid)": {
+      "coords": [
+        40.82,
+        -3.96
+      ],
+      "ubicacion": "Sierra de Guadarrama"
+    },
+    "Túnel 1 de Picamoixons": {
+      "coords": [
+        41.315,
+        1.215
+      ],
+      "ubicacion": "Valls (Tarragona)"
+    },
+    "Pozos del canal del Guadarranque (Campo de Gibraltar)": {
+      "coords": [
+        36.21,
+        -5.43
+      ],
+      "ubicacion": "San Roque (Cádiz)"
+    },
+    "Túnel nº 3 de Rubí (línea 246)": {
+      "coords": [
+        41.49,
+        2.03
+      ],
+      "ubicacion": "Rubí (Barcelona)"
+    },
+    "Túnel de Aginaga": {
+      "coords": [
+        43.285,
+        -2.06
+      ],
+      "ubicacion": "Aginaga, Usurbil (Gipuzkoa)"
+    },
+    "Renovación de la red de Metrovalencia (fase 1, tramos 3 y 4)": {
+      "coords": [
+        39.47,
+        -0.38
+      ],
+      "ubicacion": "Valencia"
+    },
+    "Túnel de la Avanzada (BI-637)": {
+      "coords": [
+        43.335,
+        -2.985
+      ],
+      "ubicacion": "Leioa–Getxo (Bizkaia)"
+    },
+    "Acceso norte al puerto Bahía de Algeciras (N-340)": {
+      "coords": [
+        36.15,
+        -5.44
+      ],
+      "ubicacion": "Algeciras (Cádiz)"
+    },
+    "Túneles T3, T4 y T7 de la línea Zaragoza–Teruel": {
+      "coords": [
+        40.95,
+        -1.2
+      ],
+      "ubicacion": "Línea Zaragoza–Teruel"
+    },
+    "Túneles nº 15 (Planoles) y nº 36 (Toses) de la línea R3": {
+      "coords": [
+        42.32,
+        2.1
+      ],
+      "ubicacion": "Planoles y Toses (Girona)"
+    },
+    "Mejora de rodadura en túneles urbanos de Madrid": {
+      "coords": [
+        40.42,
+        -3.69
+      ],
+      "ubicacion": "Madrid"
+    },
+    "Túnel de la Atlántida (Lanzarote)": {
+      "coords": [
+        29.16,
+        -13.44
+      ],
+      "ubicacion": "Haría (Lanzarote)"
+    },
+    "Túnel este de Abdalajís (LAV Córdoba–Málaga)": {
+      "coords": [
+        36.93,
+        -4.68
+      ],
+      "ubicacion": "Valle de Abdalajís (Málaga)"
+    },
+    "Inyecciones en la losa de Artigues (L2 de Metro de Barcelona)": {
+      "coords": [
+        41.45,
+        2.22
+      ],
+      "ubicacion": "Badalona (Barcelona)"
+    },
+    "Renovación del carril de la L9 Sud de Metro de Barcelona (tramo I)": {
+      "coords": [
+        41.345,
+        2.11
+      ],
+      "ubicacion": "L9 Sud (Barcelona)"
+    },
+    "Nueva estación de la L9 de Metro de Madrid en Los Ahijones–Los Berrocales": {
+      "coords": [
+        40.38,
+        -3.55
+      ],
+      "ubicacion": "Los Ahijones–Los Berrocales (Madrid)"
+    },
+    "Duplicación de vía al norte de Valladolid Campo Grande (variante este)": {
+      "coords": [
+        41.67,
+        -4.71
+      ],
+      "ubicacion": "Valladolid"
+    },
+    "Ampliación sur de la L11 de Metro de Madrid (La Fortuna–L10)": {
+      "coords": [
+        40.355,
+        -3.775
+      ],
+      "ubicacion": "La Fortuna, Leganés (Madrid)"
+    },
+    "Viaducto de Vilavella (línea Medina–Taboadela)": {
+      "coords": [
+        42.03,
+        -7.06
+      ],
+      "ubicacion": "A Mezquita (Ourense)"
+    }
+  }
+}
