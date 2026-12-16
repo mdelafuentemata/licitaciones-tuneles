@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Túneles y obra subterránea en España · proyectos, licitaciones y noticias</title>
-<meta name="claude:search" content="Portal de seguimiento de túneles y obra subterránea en España. Cuatro secciones: Proyectos en curso (ferrocarril, carretera, metros, soterramientos, rehabilitación e hidroeléctricas), Licitaciones del BOE y la PLACSP clasificadas en obra e ingeniería, Noticias de relevancia y un Mapa interactivo con los proyectos y las licitaciones (obra o ingeniería, abiertas o cerradas) y el adjudicatario. Incluye menú inicial, buscador, filtros y modo claro/oscuro." />
-<meta name="description" content="Túneles y obra subterránea en España: proyectos en curso, licitaciones (BOE/PLACSP) y noticias de relevancia." />
+<meta name="claude:search" content="Portal de seguimiento de túneles y obra subterránea en España. Cuatro secciones: Proyectos relevantes (ferrocarril, carretera, metros, soterramientos, rehabilitación e hidroeléctricas), Licitaciones del BOE y la PLACSP clasificadas en obra e ingeniería, Noticias de relevancia y un Mapa interactivo con los proyectos y las licitaciones (obra o ingeniería, abiertas o cerradas) y el adjudicatario. Incluye menú inicial, buscador, filtros y modo claro/oscuro." />
+<meta name="description" content="Túneles y obra subterránea en España: proyectos relevantes, licitaciones (BOE/PLACSP) y noticias de relevancia." />
 <style>
   :root {
     color-scheme: light;
@@ -283,7 +283,7 @@
       <span>Túneles · España</span>
     </a>
     <div class="nav-links" id="navLinks">
-      <a href="#proyectos">Proyectos en curso</a>
+      <a href="#proyectos">Proyectos relevantes</a>
       <a href="#licitaciones">Licitaciones</a>
       <a href="#noticias">Noticias</a>
       <a href="#mapa">Mapa</a>
@@ -304,7 +304,7 @@
     <div class="menu">
       <a class="menu-card" href="#proyectos" style="--mc:var(--proyectos)">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-8h6v8"/></svg>
-        <h2>Proyectos en curso</h2>
+        <h2>Proyectos relevantes</h2>
         <p>Los túneles y obras subterráneas más relevantes que se construyen ahora mismo en España: ferrocarril, carretera, metros, soterramientos, rehabilitación e hidroeléctricas.</p>
         <div class="foot"><span>Ver proyectos →</span><span class="cnt" id="cntProyectos">—</span></div>
       </a>
@@ -323,7 +323,7 @@
       <a class="menu-card" href="#mapa" style="--mc:var(--mapa)">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
         <h2>Mapa</h2>
-        <p>Proyectos en curso y licitaciones de obra e ingeniería sobre el mapa de España, abiertas o cerradas, con la empresa adjudicataria cuando se conoce.</p>
+        <p>Proyectos y licitaciones de obra e ingeniería sobre el mapa de España, abiertas o cerradas, con la empresa adjudicataria cuando se conoce.</p>
         <div class="foot"><span>Ver mapa →</span><span class="cnt" id="cntMapa">—</span></div>
       </a>
     </div>
@@ -332,7 +332,7 @@
   <!-- PROYECTOS -->
   <section class="view" id="view-proyectos">
     <div class="view-head">
-      <h1>Proyectos en curso</h1>
+      <h1>Proyectos relevantes</h1>
       <p>Principales túneles y obras subterráneas en construcción (o en tramitación avanzada) en España. Lista curada a partir de fuentes públicas y revisada cada lunes; cada ficha enlaza a su fuente.</p>
     </div>
     <div id="proyectosWrap"></div>
@@ -369,7 +369,7 @@
     <div class="section" id="sec-ing-open"><div class="section-head"><span class="marker" style="background:var(--noticias)"></span><h2>Ingeniería en plazo</h2><span class="count" id="cnt-ing-open">0</span></div><p class="section-intro">Servicios técnicos con el plazo abierto: redacción de proyectos, dirección facultativa, asistencia técnica, control y vigilancia.</p><div id="list-ing-open"></div></div>
     <div class="section" id="sec-obra-closed"><div class="section-head"><span class="marker" style="background:var(--blue);opacity:.45"></span><h2>Obra cerrada</h2><span class="count" id="cnt-obra-closed">0</span></div><p class="section-intro">Obra civil con el plazo ya vencido o adjudicada. Referencias de obra tipo. Se ocultan las cerradas hace más de 365 días.</p><div id="list-obra-closed"></div></div>
     <div class="section" id="sec-ing-closed"><div class="section-head"><span class="marker" style="background:var(--noticias);opacity:.45"></span><h2>Ingeniería cerrada</h2><span class="count" id="cnt-ing-closed">0</span></div><p class="section-intro">Servicios de ingeniería con el plazo ya vencido o adjudicados. Se ocultan los cerrados hace más de 365 días.</p><div id="list-ing-closed"></div></div>
-    <div class="section review" id="sec-review"><div class="section-head"><span class="marker" style="background:var(--violet)"></span><h2>Para revisión manual</h2><span class="count" id="cnt-review">0</span></div><p class="review-note">Licitaciones que coinciden con un proyecto en curso (por su nombre o tramo) pero cuyo objeto no menciona túneles. Revisa si incluyen obra subterránea.</p><div id="list-review"></div></div>
+    <div class="section review" id="sec-review"><div class="section-head"><span class="marker" style="background:var(--violet)"></span><h2>Para revisión manual</h2><span class="count" id="cnt-review">0</span></div><p class="review-note">Licitaciones que coinciden con un proyecto relevante (por su nombre o tramo) pero cuyo objeto no menciona túneles. Revisa si incluyen obra subterránea.</p><div id="list-review"></div></div>
   </section>
 
   <!-- NOTICIAS -->
@@ -399,7 +399,7 @@
   </section>
 
   <div class="footer wrap" style="padding-left:0;padding-right:0">
-    <p>Licitaciones extraídas automáticamente cada lunes de la Plataforma de Contratación del Sector Público (datos abiertos) y del BOE Sección V·A mediante GitHub Actions. Proyectos en curso y noticias se revisan cada lunes a partir de fuentes públicas.</p>
+    <p>Licitaciones extraídas automáticamente cada lunes de la Plataforma de Contratación del Sector Público (datos abiertos) y del BOE Sección V·A mediante GitHub Actions. Proyectos relevantes y noticias se revisan cada lunes a partir de fuentes públicas.</p>
     <p><a href="https://contrataciondelestado.es/wps/portal/licRecientes" target="_blank" rel="noopener">Licitaciones recientes (PLACSP)</a> &middot; <a href="https://www.boe.es/buscar/anuncios_contratacion.php" target="_blank" rel="noopener">Buscador BOE</a> &middot; <a href="https://github.com/mdelafuentemata/licitaciones-tuneles" target="_blank" rel="noopener">Repositorio</a></p>
   </div>
 
