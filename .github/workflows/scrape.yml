@@ -17,6 +17,9 @@ on:
       placsp_minutos:
         description: "Tiempo máximo (min) dedicado a la PLACSP antes de publicar con lo que haya (por defecto 60)"
         default: "60"
+      solo_publicar:
+        description: "Publicar la web sin buscar licitaciones (true/false)"
+        default: "false"
 
 permissions:
   contents: write          # Necesario para hacer push del data.json actualizado
@@ -50,6 +53,7 @@ jobs:
         run: pip install -r scraper/requirements.txt
 
       - name: Run scraper (PLACSP + BOE)
+        if: ${{ inputs.solo_publicar != 'true' }}
         env:
           PLACSP_DAYS: ${{ inputs.placsp_dias }}
           PLACSP_ZIP_MONTHS: ${{ inputs.placsp_meses_zip }}
@@ -57,6 +61,7 @@ jobs:
         run: python scraper/scrape.py
 
       - name: Commit changes
+        if: ${{ inputs.solo_publicar != 'true' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
