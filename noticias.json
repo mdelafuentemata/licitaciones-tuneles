@@ -1,6 +1,62 @@
 {
-  "lastUpdate": "2026-12-15",
+  "lastUpdate": "2026-12-21",
   "noticias": [
+    {
+      "titulo": "Un recurso mantiene bloqueada la firma del contrato de la variante de Jaca",
+      "fuente": "JacaTimes",
+      "fecha": "2026-12-21",
+      "proyecto": "Eje A-23 / Variante de Jaca",
+      "resumen": "La obra, adjudicada en agosto a Sacyr y Papsa por 135 M€ y con un falso túnel junto al hospital, acumula unos tres meses de retraso por el recurso de un hotel afectado.",
+      "url": "https://www.jacatimes.es/2026/12/transportes-preve-resolver-en-breve-el.html"
+    },
+    {
+      "titulo": "El túnel de Parque Castellana abre al tráfico entre Sinesio Delgado y el Nudo Norte",
+      "fuente": "Madrid Secreto",
+      "fecha": "2026-12-17",
+      "proyecto": "Prolongación de la Castellana / Parque Castellana",
+      "resumen": "Entra en servicio el paso soterrado de 571 m y tres carriles por sentido; el parque en superficie queda para la primavera de 2027.",
+      "url": "https://madridsecreto.co/abre-tunel-castellana-madrid-metros-sinesio-delgado-nudo-norte/"
+    },
+    {
+      "titulo": "El Metro de Málaga une bajo tierra los dos primeros tramos hacia el Hospital Civil",
+      "fuente": "El Español",
+      "fecha": "2026-12-17",
+      "proyecto": "Metro de Málaga · Línea 2",
+      "resumen": "El cale entre Guadalmedina–Hilera e Hilera–Eugenio Gross llega con la obra civil de la prolongación al 48%.",
+      "url": "https://www.elespanol.com/malaga/malaga-ciudad/20261217/nuevo-hito-obra-metro-malaga-civil-primeros-tramos-conectados-tierra/1003744499148_0.html"
+    },
+    {
+      "titulo": "El túnel pasante de Valencia sigue sin proyecto constructivo ni calendario de obras",
+      "fuente": "Moncloa.com",
+      "fecha": "2026-12-17",
+      "proyecto": "Túnel pasante de Valencia",
+      "resumen": "Adif no puede licitar el proyecto, estimado en unos 1.000 M€, hasta que se aprueben el estudio informativo modificado y su declaración ambiental.",
+      "url": "https://www.moncloa.com/2026/12/17/tunel-pasante-valencia-sin-fecha-3488492"
+    },
+    {
+      "titulo": "La Junta licitará en 2027 el tramo María Auxiliadora–Menéndez Pelayo de la L3 de Sevilla",
+      "fuente": "101TV",
+      "fecha": "2026-12-16",
+      "proyecto": "Metro de Sevilla · Línea 3",
+      "resumen": "El subtramo IV, con una propuesta de 141 M€, espera su adjudicación definitiva a final de año; la apertura de la línea se mantiene en 2030.",
+      "url": "https://www.101tv.es/sevilla/el-metro-de-sevilla-una-obra-interminable-nuevo-retraso-y-casi-ocho-anos-para-construir-la-linea-3/"
+    },
+    {
+      "titulo": "Primer cale del túnel de la Línea 5 de Metro de Madrid hacia el aeropuerto",
+      "fuente": "CRTM",
+      "fecha": "2026-12-15",
+      "proyecto": "Metro de Madrid · Línea 5",
+      "resumen": "Se unen dos de los cinco frentes de excavación, entre Alameda de Osuna y la estación de T1-T2-T3; la apertura se prevé a mediados de 2028.",
+      "url": "https://crtm.es/comunicacion/sala-de-prensa/noticias/noticias/15122026-la-comunidad-de-madrid-completa-el-primer-cale-del-tunel-que-llevara-la-linea-5-de-metro-al-aeropuerto-adolfo-suarez-madrid-barajas/"
+    },
+    {
+      "titulo": "Cala el túnel Galdakao–Hospital de la Línea 5 de Metro Bilbao",
+      "fuente": "Orain (EITB)",
+      "fecha": "2026-12-14",
+      "proyecto": "Metro de Bilbao · Línea 5",
+      "resumen": "Los dos frentes del tercer tramo se encuentran bajo la N-240 y la línea alcanza el 82% de su túnel excavado.",
+      "url": "https://orain.eus/es/actualidad/sociedad/2026/12/14/el-tunel-del-tramo-galdakao-hospital-la-linea-5-metro-bilbao-alcanza-el-cale/"
+    },
     {
       "titulo": "El nuevo Topo de San Sebastián entra en servicio: 4,2 km de túnel y tres estaciones soterradas",
       "fuente": "Vozpópuli",
@@ -8,14 +64,6 @@
       "proyecto": "Túnel pasante del Topo (Donostia)",
       "resumen": "Euskotren estrena la pasante soterrada de Donostia, con una estación a 40 m de profundidad, tras nueve años de obras.",
       "url": "https://www.vozpopuli.com/indux/en-1954-el-ayuntamiento-de-san-sebastian-prohibio-al-topo-cruzar-el-centro-por-sus-calles-72-anos-despues-vuelve-por-un-tunel-de-42-kilometros-con-una-estacion-a-40-metros-bajo-tierra.html"
-    },
-    {
-      "titulo": "Madrid termina la excavación del túnel del soterramiento de la A-5",
-      "fuente": "Madrid Informa",
-      "fecha": "2026-05-31",
-      "proyecto": "Soterramiento de la A-5",
-      "resumen": "Finaliza la excavación del túnel de la A-5; la apertura al tráfico se mantiene para finales de 2026, pendiente de instalaciones y conexión con la M-30.",
-      "url": "https://madridinforma.eldiario.es/?p=57563"
     },
     {
       "titulo": "Una segunda tuneladora perforará Barcelona: el túnel de la L8 entre plaza España y Gràcia",
@@ -42,6 +90,30 @@
       "url": "https://www.elespanol.com/quincemil/opinion/20260606/ferrocarril-conecta-puerto-exterior-coruna-futuro-galicia/1003744275617_12.html"
     },
     {
+      "titulo": "Madrid termina la excavación del túnel del soterramiento de la A-5",
+      "fuente": "Madrid Informa",
+      "fecha": "2026-05-31",
+      "proyecto": "Soterramiento de la A-5",
+      "resumen": "Finaliza la excavación del túnel de la A-5; la apertura al tráfico se mantiene para finales de 2026, pendiente de instalaciones y conexión con la M-30.",
+      "url": "https://madridinforma.eldiario.es/?p=57563"
+    },
+    {
+      "titulo": "72 millones para modernizar la Bobadilla–Algeciras, con ampliación de 21 túneles",
+      "fuente": "El Español",
+      "fecha": "2026-05-19",
+      "proyecto": "Túneles Bobadilla–Algeciras",
+      "resumen": "Nuevos contratos de ADIF para electrificar y adaptar el gálibo de la línea, clave para la autopista ferroviaria Algeciras–Zaragoza.",
+      "url": "https://www.elespanol.com/malaga/20260519/gran-corredor-ferroviario-sur-da-paso-decisivo-millones-modernizar-linea-bobadilla-algeciras/1003744251554_0.html"
+    },
+    {
+      "titulo": "La Junta formaliza con Sando el último tramo del Metro de Málaga al Hospital Civil por 48,2 millones",
+      "fuente": "El Español",
+      "fecha": "2026-05-19",
+      "proyecto": "Metro de Málaga · Línea 2",
+      "resumen": "El tramo Eugenio Gross–Hospital Civil se ejecutará con muros pantalla y losa de cubrición (cut & cover).",
+      "url": "https://www.elespanol.com/malaga/malaga-ciudad/20260519/junta-formaliza-sando-contrato-ultimo-tramo-metro-malaga-civil-millones/1003744250835_0.html"
+    },
+    {
       "titulo": "Una caverna en Galicia será la mayor 'batería' de Europa: Conso II, 1.800 MW",
       "fuente": "Xataka",
       "fecha": "2026-05-01",
@@ -56,62 +128,6 @@
       "proyecto": "Central reversible Aguayo II",
       "resumen": "La ampliación subterránea de bombeo de Repsol en Cantabria recibe el mayor cheque del paquete energético europeo; puesta en marcha hacia 2030.",
       "url": "https://www.hibridosyelectricos.com/energia/900000000-inversion-2000-gwh-ano-mas-800000-hogares-abastecidos-repsol-acelera-su-gran-proyecto-en-cantabria_84903_102.html"
-    },
-    {
-      "titulo": "Las obras del subfluvial de Lamiako arrancan en 2026 con 543 millones",
-      "fuente": "Diputación Foral de Bizkaia",
-      "fecha": "2025-07-17",
-      "proyecto": "Subfluvial de Lamiako",
-      "resumen": "El túnel bajo la ría unirá Leioa y Portugalete en cuatro minutos; comienza con el vaciado de Artatza en el primer semestre de 2026.",
-      "url": "https://www.bizkaia.eus/es/web/comunicacion/noticias/-/news/detailView/26987"
-    },
-    {
-      "titulo": "72 millones para modernizar la Bobadilla–Algeciras, con ampliación de 21 túneles",
-      "fuente": "El Español",
-      "fecha": "2026-05-19",
-      "proyecto": "Túneles Bobadilla–Algeciras",
-      "resumen": "Nuevos contratos de ADIF para electrificar y adaptar el gálibo de la línea, clave para la autopista ferroviaria Algeciras–Zaragoza.",
-      "url": "https://www.elespanol.com/malaga/20260519/gran-corredor-ferroviario-sur-da-paso-decisivo-millones-modernizar-linea-bobadilla-algeciras/1003744251554_0.html"
-    },
-    {
-      "titulo": "Transportes adjudica la adaptación de 13 túneles entre Santa Cruz de Mudela, Jaén y Córdoba",
-      "fuente": "Vozpópuli",
-      "fecha": "2025",
-      "proyecto": "Túneles Santa Cruz de Mudela–Córdoba",
-      "resumen": "Contrato de 26,55 M€ para ampliar la sección de 13 túneles (el de Andújar, 1.024 m) de la línea Alcázar de San Juan–Cádiz.",
-      "url": "https://www.vozpopuli.com/economia/transporte/transportes-adjudica-por-265-millones-de-euros-las-obras-para-adaptar-13-tuneles-de-ciudad-real-jaen-y-cordoba-sg.html"
-    },
-    {
-      "titulo": "La Junta formaliza con Sando el último tramo del Metro de Málaga al Hospital Civil por 48,2 millones",
-      "fuente": "El Español",
-      "fecha": "2026-05-19",
-      "proyecto": "Metro de Málaga · Línea 2",
-      "resumen": "El tramo Eugenio Gross–Hospital Civil se ejecutará con muros pantalla y losa de cubrición (cut & cover).",
-      "url": "https://www.elespanol.com/malaga/malaga-ciudad/20260519/junta-formaliza-sando-contrato-ultimo-tramo-metro-malaga-civil-millones/1003744250835_0.html"
-    },
-    {
-      "titulo": "Arrancan las obras del segundo subtramo del tramo norte de la L3 del Metro de Sevilla",
-      "fuente": "elDiario.es",
-      "fecha": "2026",
-      "proyecto": "Metro de Sevilla · Línea 3",
-      "resumen": "El tramo norte (1.301 M€, 50% del Estado) avanza por subtramos en Pino Montano con ejecución entre pantallas.",
-      "url": "https://www.eldiario.es/sevilla/arrancan-obras-segundo-tramo-subterraneo-metro-pino-montano-prolongaran-tres-anos_1_11681228.html"
-    },
-    {
-      "titulo": "Concluye en Erjos la excavación del mayor túnel de Canarias",
-      "fuente": "Diario de Avisos",
-      "fecha": "2024-11",
-      "proyecto": "Túnel de Erjos",
-      "resumen": "Finaliza la excavación del doble túnel de Erjos, pieza central del cierre del Anillo Insular de Tenerife.",
-      "url": "https://diariodeavisos.elespanol.com/2024/11/concluye-en-erjos-la-excavacion-del-mayor-tunel-de-canarias/"
-    },
-    {
-      "titulo": "Calado final del túnel de Rante en la variante exterior de Ourense",
-      "fuente": "Tunnelbuilder",
-      "fecha": "2024-11-11",
-      "proyecto": "Túnel de Rante",
-      "resumen": "Se completa la excavación del túnel de Rante (3.410 m) en la nueva ruta Taboadela–Seixalbo de la LAV.",
-      "url": "https://tunnelbuilder.com/News/Final-breakthrough-for-the-Rante-tunnel-on-the-Ourense-LAV-bypass.aspx"
     }
   ]
 }
