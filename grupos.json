@@ -86,7 +86,10 @@
     "placsp-agr-18912370": "Nueva estación de la L9 de Metro de Madrid en Los Ahijones–Los Berrocales",
     "placsp-per-14334432": "Duplicación de vía al norte de Valladolid Campo Grande (variante este)",
     "placsp-agr-11946583": "Ampliación sur de la L11 de Metro de Madrid (La Fortuna–L10)",
-    "placsp-per-20934349": "Viaducto de Vilavella (línea Medina–Taboadela)"
+    "placsp-per-20934349": "Viaducto de Vilavella (línea Medina–Taboadela)",
+    "placsp-agr-21158507": "Inventario de túneles de la red de Euskal Trenbide Sarea (ETS)",
+    "placsp-agr-21158503": "Duplicación de vía del túnel de Arriagas (línea Lutxana–Sondika)",
+    "boe-b-2026-41462": "Túnel de l'Olleria (autovía A-7)"
   },
   "proyectos": {
     "Túnel de Otzaurte (línea Madrid–Hendaya)": {
@@ -368,6 +371,76 @@
         -7.06
       ],
       "ubicacion": "A Mezquita (Ourense)"
+    },
+    "Duplicación de vía del túnel de Arriagas (línea Lutxana–Sondika)": {
+      "coords": [
+        43.295,
+        -2.945
+      ],
+      "ubicacion": "Erandio–Sondika (Bizkaia)"
+    },
+    "Galería de servicios del campus de Elche (UMH)": {
+      "coords": [
+        38.276,
+        -0.687
+      ],
+      "ubicacion": "Elche (Alicante)"
+    },
+    "Hinca bajo la carretera A-126 en Remolinos": {
+      "coords": [
+        41.84,
+        -1.17
+      ],
+      "ubicacion": "Remolinos (Zaragoza)"
+    },
+    "Minas de yeso de Hornillos de Cerrato (uso turístico)": {
+      "coords": [
+        41.98,
+        -4.29
+      ],
+      "ubicacion": "Hornillos de Cerrato (Palencia)"
+    },
+    "Túnel de la avenida Valencia en Puçol": {
+      "coords": [
+        39.62,
+        -0.3
+      ],
+      "ubicacion": "Puçol (Valencia)"
+    },
+    "Túnel viario bajo la plaza del Mío Cid (Burgos)": {
+      "coords": [
+        42.34,
+        -3.7
+      ],
+      "ubicacion": "Burgos"
+    },
+    "Túnel de Gordexola": {
+      "coords": [
+        43.18,
+        -3.08
+      ],
+      "ubicacion": "Gordexola (Bizkaia)"
+    },
+    "Túnel de la Bauma (Castellbell i el Vilar)": {
+      "coords": [
+        41.63,
+        1.86
+      ],
+      "ubicacion": "Castellbell i el Vilar (Barcelona)"
+    },
+    "Drenaje de la línea Madrid–Valencia en Benifaió": {
+      "coords": [
+        39.28,
+        -0.43
+      ],
+      "ubicacion": "Benifaió (Valencia)"
+    },
+    "Túneles de Mirabel y del río Tajo (LAV Madrid–Extremadura)": {
+      "coords": [
+        39.86,
+        -6.23
+      ],
+      "ubicacion": "Mirabel (Cáceres)"
     }
   }
 }

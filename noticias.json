@@ -1,6 +1,22 @@
 {
-  "lastUpdate": "2026-12-21",
+  "lastUpdate": "2026-12-28",
   "noticias": [
+    {
+      "titulo": "Copasa reformará cuatro túneles de la C-5 de Cercanías de Madrid por 89,75 millones",
+      "fuente": "Madrid Actual",
+      "fecha": "2026-12-24",
+      "proyecto": "Túneles de la línea C-5 de Cercanías de Madrid",
+      "resumen": "Adif adjudica a Copasa, con un plazo de 40 meses, la adaptación de los túneles Atocha–Las Águilas, Méndez Álvaro, Doce de Octubre y Puente Alcocer, que sumarán 17 salidas de emergencia y 24 zonas seguras sin interrumpir el servicio.",
+      "url": "https://www.madridactual.es/noticias-regionales/transportes/transportes-adjudica-mejora-tuneles-c-5-20261224-8135885.html"
+    },
+    {
+      "titulo": "El túnel de la A-5 abre al tráfico tras 803 días de obras",
+      "fuente": "Moncloa.com",
+      "fecha": "2026-12-23",
+      "proyecto": "Soterramiento de la A-5",
+      "resumen": "El soterramiento de la A-5 entre Padre Piquer y la M-30 entra en servicio el 23 de diciembre y permite que 28 líneas interurbanas vuelvan a Príncipe Pío, mientras sigue la obra del paseo en superficie.",
+      "url": "https://www.moncloa.com/2026/12/23/tunel-a-5-apertura-principe-pio-3492697/"
+    },
     {
       "titulo": "Un recurso mantiene bloqueada la firma del contrato de la variante de Jaca",
       "fuente": "JacaTimes",
@@ -8,6 +24,14 @@
       "proyecto": "Eje A-23 / Variante de Jaca",
       "resumen": "La obra, adjudicada en agosto a Sacyr y Papsa por 135 M€ y con un falso túnel junto al hospital, acumula unos tres meses de retraso por el recurso de un hotel afectado.",
       "url": "https://www.jacatimes.es/2026/12/transportes-preve-resolver-en-breve-el.html"
+    },
+    {
+      "titulo": "El tren al Puerto Exterior de A Coruña, terminado, espera a las pruebas de Adif",
+      "fuente": "El Español (Quincemil)",
+      "fecha": "2026-12-21",
+      "proyecto": "Acceso ferroviario al Puerto Exterior de A Coruña",
+      "resumen": "Con la obra ya concluida, la puesta en marcha del tráfico de mercancías hacia Punta Langosteira queda pendiente de las pruebas y la seguridad en la estación de San Cristóbal, previsiblemente en primavera.",
+      "url": "https://www.elespanol.com/quincemil/a-coruna/20261221/tren-puerto-exterior-coruna-depende-obra-seguridad-intermodal/1003744501851_0.html"
     },
     {
       "titulo": "El túnel de Parque Castellana abre al tráfico entre Sinesio Delgado y el Nudo Norte",
@@ -32,6 +56,14 @@
       "proyecto": "Túnel pasante de Valencia",
       "resumen": "Adif no puede licitar el proyecto, estimado en unos 1.000 M€, hasta que se aprueben el estudio informativo modificado y su declaración ambiental.",
       "url": "https://www.moncloa.com/2026/12/17/tunel-pasante-valencia-sin-fecha-3488492"
+    },
+    {
+      "titulo": "Adif licita el tratamiento del túnel de Otzaurte en la línea Madrid–Hendaya",
+      "fuente": "BOE",
+      "fecha": "2026-12-17",
+      "proyecto": "Túnel de Otzaurte (línea Madrid–Hendaya)",
+      "resumen": "Adif saca a concurso por unos 2,96 millones y 8 meses de plazo las obras de tratamiento del túnel de Otzaurte, en Zegama (Gipuzkoa), con ofertas hasta el 26 de enero de 2027.",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41349"
     },
     {
       "titulo": "La Junta licitará en 2027 el tramo María Auxiliadora–Menéndez Pelayo de la L3 de Sevilla",

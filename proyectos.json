@@ -1,5 +1,5 @@
 {
-  "lastUpdate": "2026-12-21",
+  "lastUpdate": "2026-12-28",
   "nota": "Lista curada de proyectos de túneles y obra subterránea en curso en España, revisada cada lunes. 'keywords' son los términos distintivos que usa el scraper del BOE para encontrar licitaciones relacionadas con cada proyecto.",
   "categorias": [
     {
@@ -92,11 +92,11 @@
           "ubicacion": "A Coruña",
           "promotor": "Autoridad Portuaria de A Coruña / ADIF",
           "escala": "6,7 km (≈5,3 km en túnel) · túnel principal 3.739 m · caverna de bifurcación",
-          "estado": "obra",
-          "descripcion": "Nuevo acceso ferroviario con cerca del 80% del trazado en túnel. El túnel principal (3,7 km) caló en febrero de 2025 e incluye una caverna de bifurcación que amplía la sección hasta 25 m. El tendido de vía de los 6,7 km se completó en abril de 2026; restaban entonces el revestimiento de los túneles y las instalaciones. Puesta en servicio prevista en 2027.",
+          "estado": "finalizando",
+          "descripcion": "Nuevo acceso ferroviario con cerca del 80% del trazado en túnel. El túnel principal (3,7 km) caló en febrero de 2025 e incluye una caverna de bifurcación que amplía la sección hasta 25 m. La obra quedó terminada en 2026; la entrada en servicio para mercancías depende de las pruebas y trabajos de seguridad de Adif en el eje atlántico y en la estación de San Cristóbal, y el Puerto confía en que llegue en la primavera de 2027.",
           "fuente": {
-            "titulo": "El Español · Tendido de vías completado",
-            "url": "https://www.elespanol.com/quincemil/a-coruna/20260421/obra-tren-puerto-exterior-coruna-completa-tendido-vias-trazado/1003744215497_0.html"
+            "titulo": "El Español · El tren al puerto exterior depende de la seguridad en la intermodal",
+            "url": "https://www.elespanol.com/quincemil/a-coruna/20261221/tren-puerto-exterior-coruna-depende-obra-seguridad-intermodal/1003744501851_0.html"
           },
           "origen": "lista",
           "keywords": [
@@ -523,11 +523,11 @@
           "ubicacion": "Madrid (Paseo de Extremadura)",
           "promotor": "Ayuntamiento de Madrid",
           "escala": "≈3,2 km · 3 carriles por sentido · ≈400 M€",
-          "estado": "finalizando",
-          "descripcion": "Soterramiento de la A-5 para crear el Paseo Verde del Suroeste. La excavación del túnel finalizó en mayo de 2026 y la apertura al tráfico está anunciada para el 23 de diciembre de 2026, tras completar la cubierta y las pruebas de instalaciones. La urbanización en superficie continuará en 2027.",
+          "estado": "inaugurado",
+          "descripcion": "Soterramiento de la A-5 para crear el Paseo Verde del Suroeste. Tras 803 días de obras y más de 400 M€ de inversión, el túnel abrió al tráfico el 23 de diciembre de 2026, lo que permitió devolver 28 líneas interurbanas a Príncipe Pío. El bulevar de superficie del Paseo Verde del Suroeste sigue en obras.",
           "fuente": {
-            "titulo": "El Diario de Madrid · Apertura el 23 de diciembre",
-            "url": "https://www.eldiariodemadrid.es/sociedad/movilidad/soterramiento-a5-ultimas-vigas-apertura-tunel-23-diciembre-m30/20261125163756147970.html"
+            "titulo": "Moncloa.com · El túnel de la A-5 abre al tráfico",
+            "url": "https://www.moncloa.com/2026/12/23/tunel-a-5-apertura-principe-pio-3492697/"
           },
           "origen": "lista",
           "keywords": [
@@ -640,27 +640,28 @@
           "promotor": "ADIF / Mitms",
           "escala": "Plan de modernización ≈1.350 M€",
           "estado": "obra",
-          "descripcion": "Plan integral de renovación de la C-5 (Móstoles-El Soto / Fuenlabrada–Humanes), que incluye actuaciones en sus túneles. Presentado en marzo de 2026 y escalonado para no coincidir con el soterramiento de la A-5.",
+          "descripcion": "Plan integral de renovación de la C-5 (Móstoles-El Soto / Fuenlabrada–Humanes). En diciembre de 2026 Adif adjudicó por 89,75 M€ y 40 meses de plazo la adaptación de cuatro túneles (Atocha–Las Águilas, de 9,8 km, Méndez Álvaro, Doce de Octubre y Puente Alcocer), con 17 nuevas salidas de emergencia y 24 zonas seguras, compatible con la circulación de trenes.",
           "fuente": {
-            "titulo": "Mitms · Plan de la C-5",
-            "url": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/transportes-movilidad-sostenible/paginas/2026/040326-puente-inversion-c5-cercanias-madrid.aspx"
+            "titulo": "Madrid Actual · Transportes adjudica la mejora de cuatro túneles de la C-5",
+            "url": "https://www.madridactual.es/noticias-regionales/transportes/transportes-adjudica-mejora-tuneles-c-5-20261224-8135885.html"
           },
           "origen": "lista",
           "keywords": [
             "linea c 5",
             "linea c5",
-            "tunel de atocha mostoles"
+            "tunel de atocha mostoles",
+            "atocha las aguilas"
           ],
           "coords": [
             40.39,
             -3.74
           ],
           "licitacion": "cerrada",
+          "adjudicatario": "Copasa",
           "adjudicatarioFuente": {
-            "titulo": "BOE-B-2026-18586",
-            "url": "https://boe.es/boe/dias/2026/06/04/pdfs/BOE-B-2026-18586.pdf"
-          },
-          "licitacionNota": "Obra civil de adaptación de túneles licitada por ADIF en junio de 2026; adjudicación aún no publicada"
+            "titulo": "Madrid Actual",
+            "url": "https://www.madridactual.es/noticias-regionales/transportes/transportes-adjudica-mejora-tuneles-c-5-20261224-8135885.html"
+          }
         },
         {
           "nombre": "Rehabilitación integral de los túneles de Artxanda (Bilbao)",
