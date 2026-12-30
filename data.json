@@ -1,5 +1,5 @@
 {
-  "lastUpdate": "2026-12-28T20:24:32+00:00",
+  "lastUpdate": "2026-12-30T21:18:23+01:00",
   "tenders": [
     {
       "id": "placsp-per-21211660",
@@ -31,14 +31,14 @@
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=4TdTnU%2FZWomzz8fXU2i3eQ%3D%3D",
       "clase": "obra",
-      "grupo": "54.1283/26 Proyecto de reparación de la clave afectada por el desprendimiento y comprobación y…",
-      "grupoAuto": true,
+      "grupo": "Túnel de Piqueras (N-111): reparación de la clave y de la galería de evacuación",
+      "grupoAuto": false,
       "geo": [
-        42.321,
-        -2.763
+        42.06,
+        -2.55
       ],
-      "geoPrec": "provincia",
-      "geoLabel": "La Rioja"
+      "geoPrec": "proyecto",
+      "geoLabel": "Puerto de Piqueras (La Rioja–Soria)"
     },
     {
       "id": "placsp-per-21193779",
@@ -70,14 +70,14 @@
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=VZM%2FJNmM9vd9Zh%2FyRJgM8w%3D%3D",
       "clase": "obra",
-      "grupo": "54.1423/26 Adecuación al Real Decreto 635/2006 de los túneles de Alongos, provincia de…",
-      "grupoAuto": true,
+      "grupo": "Túneles de Alongos, Bouzas, Valladares e Isaac Peral (adecuación al RD 635/2006)",
+      "grupoAuto": false,
       "geo": [
-        42.14,
-        -7.587
+        42.22,
+        -8.72
       ],
-      "geoPrec": "provincia",
-      "geoLabel": "Ourense"
+      "geoPrec": "proyecto",
+      "geoLabel": "Vigo (Pontevedra) y Ourense"
     },
     {
       "id": "placsp-agr-21158507",
@@ -148,13 +148,13 @@
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=77Op5LpD2ylVkTabT%2FRM8A%3D%3D",
       "clase": "obra",
-      "grupo": "Saneamiento y depuración de la ciudad de Cáceres",
-      "grupoAuto": true,
+      "grupo": "Saneamiento y depuración de Cáceres (túnel bypass del colector)",
+      "grupoAuto": false,
       "geo": [
-        39.299,
-        -6.475
+        39.47,
+        -6.37
       ],
-      "geoPrec": "municipio",
+      "geoPrec": "proyecto",
       "geoLabel": "Cáceres"
     },
     {
@@ -421,14 +421,14 @@
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/07633aad-d5d9-4de2-9961-b819d84dfeee/300981728",
       "clase": "obra",
-      "grupo": "Execució dels treballs descrits en el projecte d'obres de millora de l’accessibilitat amb…",
-      "grupoAuto": true,
+      "grupo": "Paso soterrado del carrer Àngel Guimerà (Calella)",
+      "grupoAuto": false,
       "geo": [
-        41.623,
-        2.646
+        41.613,
+        2.656
       ],
-      "geoPrec": "municipio",
-      "geoLabel": "Calella"
+      "geoPrec": "proyecto",
+      "geoLabel": "Calella (Barcelona)"
     },
     {
       "id": "placsp-agr-20881310",
@@ -499,13 +499,13 @@
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/4af108b1-cc42-4429-b333-edd72fcbb2c0/300979390",
       "clase": "ingenieria",
-      "grupo": "Inspecció prèvia a la consolidació estructural dels túnels de l’FMB, contemplada dins del pla…",
-      "grupoAuto": true,
+      "grupo": "Consolidación estructural de los túneles del Metro de Barcelona (TMB)",
+      "grupoAuto": false,
       "geo": [
-        41.731,
-        1.984
+        41.39,
+        2.17
       ],
-      "geoPrec": "provincia",
+      "geoPrec": "proyecto",
       "geoLabel": "Barcelona"
     },
     {
@@ -805,14 +805,14 @@
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Xew6YsrEAIbVGIpKDxgsAQ%3D%3D",
       "clase": "obra",
-      "grupo": "Nuevo cruce a distinto nivel entre andenes y mejora de la accesibilidad en la estación de…",
-      "grupoAuto": true,
+      "grupo": "Paso inferior entre andenes de la estación de Nanclares-Langraiz",
+      "grupoAuto": false,
       "geo": [
-        42.83,
-        -2.452
+        42.82,
+        -2.8
       ],
-      "geoPrec": "provincia",
-      "geoLabel": "Araba"
+      "geoPrec": "proyecto",
+      "geoLabel": "Nanclares de la Oca (Álava)"
     },
     {
       "id": "placsp-per-20571104",
@@ -1078,14 +1078,14 @@
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/6e7bf126-22b2-4a5a-83ce-d660e3ac9a31/300978425",
       "clase": "ingenieria",
-      "grupo": "Contracte de serveis per a l’assistència tècnica per a la redacció del document ambiental",
-      "grupoAuto": true,
+      "grupo": "Túnel del Eix Pirinenc (N-260) en El Pont de Suert",
+      "grupoAuto": false,
       "geo": [
-        42.415,
-        0.788
+        42.41,
+        0.74
       ],
-      "geoPrec": "municipio",
-      "geoLabel": "El Pont de Suert"
+      "geoPrec": "proyecto",
+      "geoLabel": "El Pont de Suert (Lleida)"
     },
     {
       "id": "placsp-per-20705750",
@@ -1156,11 +1156,11 @@
       "boeUrl": null,
       "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso742777/es_doc/index.html",
       "clase": "obra",
-      "grupo": "Variante Sur Ferroviaria de Bilbao (fase 1)",
+      "grupo": "Variante Sur Ferroviaria de Bilbao",
       "grupoAuto": false,
       "geo": [
-        43.265,
-        -2.975
+        43.255,
+        -2.965
       ],
       "geoPrec": "proyecto",
       "geoLabel": "Bilbao–Barakaldo (Bizkaia)"
@@ -1195,11 +1195,11 @@
       "boeUrl": null,
       "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso742695/es_doc/index.html",
       "clase": "obra",
-      "grupo": "Variante Sur Ferroviaria de Bilbao (fase 1)",
+      "grupo": "Variante Sur Ferroviaria de Bilbao",
       "grupoAuto": false,
       "geo": [
-        43.265,
-        -2.975
+        43.255,
+        -2.965
       ],
       "geoPrec": "proyecto",
       "geoLabel": "Bilbao–Barakaldo (Bizkaia)"
@@ -1560,7 +1560,7 @@
       "fuente": "PLACSP",
       "type": "obra",
       "confidence": "media",
-      "proyecto": null,
+      "proyecto": "Metro de Madrid · Línea 11 (Gran Diagonal)",
       "title": "El objeto del contrato consiste en la construcción de la ampliación de la red de Metro de Madrid al barrio de Valdebebas.",
       "org": "Consejería de Vivienda, Transportes e Infraestructuras (Comunidad de Madrid)",
       "orgGroup": "",
@@ -1585,14 +1585,14 @@
       "boeUrl": null,
       "placspUrl": "https://contratos-publicos.comunidad.madrid/contrato-publico/obras-construccion-ampliacion-red-metro-madrid-barrio-valdebebas-tramos-1-2",
       "clase": "obra",
-      "grupo": "Ampliación del Metro de Madrid a Valdebebas",
+      "grupo": "Metro de Madrid · Línea 11 (Gran Diagonal)",
       "grupoAuto": false,
       "geo": [
-        40.48,
-        -3.615
+        40.395,
+        -3.69
       ],
       "geoPrec": "proyecto",
-      "geoLabel": "Valdebebas (Madrid)"
+      "geoLabel": "Madrid"
     },
     {
       "id": "placsp-agr-20529544",
@@ -1664,13 +1664,13 @@
       "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso733459/es_doc/index.html",
       "clase": "obra",
       "grupo": "Variante Sur Ferroviaria de Bilbao",
-      "grupoAuto": true,
+      "grupoAuto": false,
       "geo": [
-        43.254,
-        -2.939
+        43.255,
+        -2.965
       ],
-      "geoPrec": "municipio",
-      "geoLabel": "Bilbao"
+      "geoPrec": "proyecto",
+      "geoLabel": "Bilbao–Barakaldo (Bizkaia)"
     },
     {
       "id": "placsp-agr-20508689",
@@ -1741,14 +1741,14 @@
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/d941b120-eb2d-424c-b67f-c71b463bdfe4/300981088",
       "clase": "obra",
-      "grupo": "Renovación del carril de la L9 Sud de Metro de Barcelona (tramo I)",
+      "grupo": "Línea 9 Sud de Metro de Barcelona (renovación y reparación)",
       "grupoAuto": false,
       "geo": [
         41.345,
-        2.11
+        2.115
       ],
       "geoPrec": "proyecto",
-      "geoLabel": "L9 Sud (Barcelona)"
+      "geoLabel": "L'Hospitalet de Llobregat y El Prat (Barcelona)"
     },
     {
       "id": "placsp-agr-20154707",
@@ -1780,14 +1780,14 @@
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/b7138aad-5bef-4422-a3f9-ee6993c26563/300928161",
       "clase": "ingenieria",
-      "grupo": "Renovación del carril de la L9 Sud de Metro de Barcelona (tramo I)",
+      "grupo": "Línea 9 Sud de Metro de Barcelona (renovación y reparación)",
       "grupoAuto": false,
       "geo": [
         41.345,
-        2.11
+        2.115
       ],
       "geoPrec": "proyecto",
-      "geoLabel": "L9 Sud (Barcelona)"
+      "geoLabel": "L'Hospitalet de Llobregat y El Prat (Barcelona)"
     },
     {
       "id": "placsp-agr-20194197",
@@ -1969,14 +1969,14 @@
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/804f2449-85b2-4bb2-9709-de4d3ba5b70a/300930643",
       "clase": "ingenieria",
-      "grupo": "Renovación del carril de la L9 Sud de Metro de Barcelona (tramo I)",
+      "grupo": "Línea 9 Sud de Metro de Barcelona (renovación y reparación)",
       "grupoAuto": false,
       "geo": [
         41.345,
-        2.11
+        2.115
       ],
       "geoPrec": "proyecto",
-      "geoLabel": "L9 Sud (Barcelona)"
+      "geoLabel": "L'Hospitalet de Llobregat y El Prat (Barcelona)"
     },
     {
       "id": "placsp-agr-19896894",
@@ -2281,14 +2281,14 @@
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/33d7d344-1b1d-4413-9cc2-d90068848844/300928694",
       "clase": "ingenieria",
-      "grupo": "Túnel de la L9 Sud entre el pozo de bifurcación y Europa | Fira",
+      "grupo": "Línea 9 Sud de Metro de Barcelona (renovación y reparación)",
       "grupoAuto": false,
       "geo": [
-        41.356,
-        2.128
+        41.345,
+        2.115
       ],
       "geoPrec": "proyecto",
-      "geoLabel": "L'Hospitalet de Llobregat (Barcelona)"
+      "geoLabel": "L'Hospitalet de Llobregat y El Prat (Barcelona)"
     },
     {
       "id": "placsp-per-19550788",
@@ -2320,8 +2320,8 @@
       "boeUrl": null,
       "placspUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=P6KG412pLQq8ebB%2FXTwy0A%3D%3D",
       "clase": "ingenieria",
-      "grupo": "Proyectos de revestimiento de túneles en las líneas de Red de Ancho Métrico",
-      "grupoAuto": true
+      "grupo": "Revestimiento de túneles de la red de ancho métrico (ADIF)",
+      "grupoAuto": false
     },
     {
       "id": "placsp-agr-19326509",
@@ -3358,8 +3358,8 @@
       "boeUrl": null,
       "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expgebizkaia2134056/es_doc/index.html",
       "clase": "ingenieria",
-      "grupo": "Servicios de consultoría y asistencia técnica para el control y seguimiento de taludes,…",
-      "grupoAuto": true,
+      "grupo": "Control de taludes, muros y túneles de la red de carreteras de Bizkaia",
+      "grupoAuto": false,
       "geo": [
         43.26,
         -2.801
@@ -3450,7 +3450,7 @@
       "fuente": "PLACSP",
       "type": "revisar",
       "confidence": "baja",
-      "proyecto": null,
+      "proyecto": "Metro de Madrid · Línea 11 (Gran Diagonal)",
       "title": "El objeto del contrato consiste en la redacción del Proyecto Constructivo correspondiente a la ampliación sur de la línea 11 del Metro de Madrid, desde la estación de La Fortuna hasta la línea 10. El proyecto contemplará un máximo de 2 estaciones, nuevas o de intercambio. Se estudiarán las conexiones con la red de Metro existente, Cercanías y otros medios de transporte. \n\nLa ampliación de la red de Metro deberá materializarse a través de las líneas de Metro ya existentes. \n\nEl contrato incluye tanto la redacción del Proyecto Constructivo como la de los documentos necesarios para la tramitación ambiental, de acuerdo a la Ley 21/2013 de Evaluación de Impacto Ambiental, y la realización de todos los trabajos previos de diagnóstico de la situación actual, necesarios para la selección y definición de la solución constructiva a desarrollar mediante la redacción del proyecto Constructivo y la elaboración de los documentos que lo componen: Memoria junto con sus Anejos, Planos, Pliego, Mediciones y Presupuesto.",
       "org": "Consejería de Vivienda, Transportes e Infraestructuras (Comunidad de Madrid)",
       "orgGroup": "",
@@ -3475,14 +3475,14 @@
       "boeUrl": null,
       "placspUrl": "https://contratos-publicos.comunidad.madrid/contrato-publico/servicio-redaccion-proyecto-ampliacion-sur-linea-11-metro-madrid",
       "clase": "ingenieria",
-      "grupo": "Ampliación sur de la L11 de Metro de Madrid (La Fortuna–L10)",
+      "grupo": "Metro de Madrid · Línea 11 (Gran Diagonal)",
       "grupoAuto": false,
       "geo": [
-        40.355,
-        -3.775
+        40.395,
+        -3.69
       ],
       "geoPrec": "proyecto",
-      "geoLabel": "La Fortuna, Leganés (Madrid)"
+      "geoLabel": "Madrid"
     },
     {
       "id": "placsp-agr-9146606",
@@ -3528,7 +3528,7 @@
       "fuente": "PLACSP",
       "type": "obra",
       "confidence": "media",
-      "proyecto": null,
+      "proyecto": "Túnel pasante del Topo (Donostia / San Sebastián)",
       "title": "Obra del Proyecto Constructivo del tramo Miraconcha-Easo del Metro de Donostialdea. Fase 2",
       "org": "Euskal Trenbide Sarea-Secretaría General (Gobierno Vasco)",
       "orgGroup": "",
@@ -3553,14 +3553,14 @@
       "boeUrl": null,
       "placspUrl": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso35085/es_doc/index.html",
       "clase": "obra",
-      "grupo": "Tramo Miraconcha-Easo del Metro de Donostialdea",
-      "grupoAuto": true,
+      "grupo": "Túnel pasante del Topo (Donostia / San Sebastián)",
+      "grupoAuto": false,
       "geo": [
-        43.126,
-        -2.194
+        43.315,
+        -1.98
       ],
-      "geoPrec": "provincia",
-      "geoLabel": "Gipuzkoa"
+      "geoPrec": "proyecto",
+      "geoLabel": "San Sebastián (Gipuzkoa)"
     },
     {
       "id": "boe-b-2026-26826",
@@ -4137,7 +4137,7 @@
       "fuente": "PLACSP",
       "type": "ingenieria",
       "confidence": "alta",
-      "proyecto": null,
+      "proyecto": "Línea 9/10 de Barcelona · tramo central (TBM)",
       "title": "Contracte de serveis per a l'assistència tècnica ambiental de les obres d'emergència \"Actuacions complementàries de verificació i consolidació de la zona afectada per l’aparició d’una cavitat superficial a causa de l’execució del túnel de la L9. Clau: TM-00509.4F5",
       "org": "Infraestructures de la Generalitat de Catalunya, SAU",
       "orgGroup": "",
@@ -4162,13 +4162,13 @@
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/402f4c1b-c6d7-4382-a9e9-f08b040d103d/300936010",
       "clase": "ingenieria",
-      "grupo": "Consolidación de la cavidad del túnel de la L9 (Infraestructures.cat)",
+      "grupo": "Línea 9/10 de Barcelona · tramo central (TBM)",
       "grupoAuto": false,
       "geo": [
-        41.731,
-        1.984
+        41.405,
+        2.14
       ],
-      "geoPrec": "provincia",
+      "geoPrec": "proyecto",
       "geoLabel": "Barcelona"
     },
     {
@@ -4215,7 +4215,7 @@
       "fuente": "PLACSP",
       "type": "ingenieria",
       "confidence": "alta",
-      "proyecto": null,
+      "proyecto": "Línea 9/10 de Barcelona · tramo central (TBM)",
       "title": "Contracte de serveis per a l’assistència tècnica per al seguiment i control de les obres d'emergència. Actuacions complementàries de verificació i consolidació de la zona afectada per l’aparició d’una cavitat superficial a causa de l’execució del túnel de la L9. Clau: RSC-TM-00509.4F5",
       "org": "Infraestructures de la Generalitat de Catalunya, SAU",
       "orgGroup": "",
@@ -4240,13 +4240,13 @@
       "boeUrl": null,
       "placspUrl": "https://contractaciopublica.cat/ca/detall-publicacio/6ded6fb4-de89-43d0-8d72-70c0a9937f2d/300938100",
       "clase": "ingenieria",
-      "grupo": "Consolidación de la cavidad del túnel de la L9 (Infraestructures.cat)",
+      "grupo": "Línea 9/10 de Barcelona · tramo central (TBM)",
       "grupoAuto": false,
       "geo": [
-        41.731,
-        1.984
+        41.405,
+        2.14
       ],
-      "geoPrec": "provincia",
+      "geoPrec": "proyecto",
       "geoLabel": "Barcelona"
     },
     {

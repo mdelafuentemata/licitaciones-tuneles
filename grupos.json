@@ -19,8 +19,8 @@
     "placsp-per-20779759": "Túnel de la avenida Valencia en Puçol",
     "placsp-per-20603085": "Emisario del Bajo Iregua (La Rioja)",
     "placsp-per-20705750": "Túneles de Corbera y Barxeta (conducción Júcar–Vinalopó)",
-    "placsp-agr-20463742": "Variante Sur Ferroviaria de Bilbao (fase 1)",
-    "placsp-agr-20463684": "Variante Sur Ferroviaria de Bilbao (fase 1)",
+    "placsp-agr-20463742": "Variante Sur Ferroviaria de Bilbao",
+    "placsp-agr-20463684": "Variante Sur Ferroviaria de Bilbao",
     "placsp-per-21009396": "Túneles de la M-30 · salida de emergencia (Madrid Calle 30)",
     "placsp-per-20824282": "Túnel de l'Olleria (autovía A-7)",
     "boe-b-2026-33217": "Túnel de l'Olleria (autovía A-7)",
@@ -30,7 +30,7 @@
     "placsp-agr-19896894": "Túneles 9 y 11 de la línea Donostia–Hendaia y entorno de Pasaia",
     "placsp-per-20836571": "Galería de instalaciones de la Base Naval de Rota",
     "placsp-per-20480084": "Hinca bajo el canal de Lodosa (regadío de Ribaforada)",
-    "placsp-agr-20096028": "Ampliación del Metro de Madrid a Valdebebas",
+    "placsp-agr-20096028": "Metro de Madrid · Línea 11 (Gran Diagonal)",
     "placsp-agr-20508689": "Inspección de túneles de carreteras de la Generalitat de Catalunya",
     "placsp-agr-20194197": "Conexión de la estación de Azbarren con la línea 2 de Metro Bilbao",
     "placsp-agr-19983286": "Túneles de Zudugarai, San Esteban, Bizkarre y Txikierdi (Aia–Usurbil)",
@@ -42,7 +42,7 @@
     "placsp-per-19706008": "Túnel de Calabazos (carretera AS-15)",
     "placsp-agr-19684018": "Túneles de la línea Lleida–La Pobla de Segur (FGC)",
     "placsp-agr-19574846": "Túneles de la línea Lleida–La Pobla de Segur (FGC)",
-    "placsp-agr-19727804": "Túnel de la L9 Sud entre el pozo de bifurcación y Europa | Fira",
+    "placsp-agr-19727804": "Línea 9 Sud de Metro de Barcelona (renovación y reparación)",
     "boe-2026-13571": "Revestimiento de túneles de la red de ancho métrico (ADIF)",
     "placsp-agr-19326509": "Metro de Sevilla · Línea 3 Norte (Pino Montano–Prado de San Sebastián)",
     "placsp-per-19403772": "Túneles de Guadarrama y San Pedro (LAV Madrid–Valladolid)",
@@ -76,20 +76,31 @@
     "placsp-per-20934774": "Túnel de la Atlántida (Lanzarote)",
     "placsp-per-18309398": "Túnel este de Abdalajís (LAV Córdoba–Málaga)",
     "placsp-per-18309396": "Túnel este de Abdalajís (LAV Córdoba–Málaga)",
-    "placsp-agr-20891281": "Consolidación de la cavidad del túnel de la L9 (Infraestructures.cat)",
-    "placsp-agr-20909933": "Consolidación de la cavidad del túnel de la L9 (Infraestructures.cat)",
+    "placsp-agr-20891281": "Línea 9/10 de Barcelona · tramo central (TBM)",
+    "placsp-agr-20909933": "Línea 9/10 de Barcelona · tramo central (TBM)",
     "placsp-agr-20891299": "Inyecciones en la losa de Artigues (L2 de Metro de Barcelona)",
-    "placsp-agr-20133141": "Renovación del carril de la L9 Sud de Metro de Barcelona (tramo I)",
-    "placsp-agr-20154707": "Renovación del carril de la L9 Sud de Metro de Barcelona (tramo I)",
-    "placsp-agr-20132382": "Renovación del carril de la L9 Sud de Metro de Barcelona (tramo I)",
+    "placsp-agr-20133141": "Línea 9 Sud de Metro de Barcelona (renovación y reparación)",
+    "placsp-agr-20154707": "Línea 9 Sud de Metro de Barcelona (renovación y reparación)",
+    "placsp-agr-20132382": "Línea 9 Sud de Metro de Barcelona (renovación y reparación)",
     "placsp-agr-19701118": "Línea 9/10 de Barcelona · tramo central (TBM)",
     "placsp-agr-18912370": "Nueva estación de la L9 de Metro de Madrid en Los Ahijones–Los Berrocales",
     "placsp-per-14334432": "Duplicación de vía al norte de Valladolid Campo Grande (variante este)",
-    "placsp-agr-11946583": "Ampliación sur de la L11 de Metro de Madrid (La Fortuna–L10)",
+    "placsp-agr-11946583": "Metro de Madrid · Línea 11 (Gran Diagonal)",
     "placsp-per-20934349": "Viaducto de Vilavella (línea Medina–Taboadela)",
     "placsp-agr-21158507": "Inventario de túneles de la red de Euskal Trenbide Sarea (ETS)",
     "placsp-agr-21158503": "Duplicación de vía del túnel de Arriagas (línea Lutxana–Sondika)",
-    "boe-b-2026-41462": "Túnel de l'Olleria (autovía A-7)"
+    "boe-b-2026-41462": "Túnel de l'Olleria (autovía A-7)",
+    "placsp-agr-6844220": "Túnel pasante del Topo (Donostia / San Sebastián)",
+    "placsp-agr-20194196": "Variante Sur Ferroviaria de Bilbao",
+    "placsp-per-21211660": "Túnel de Piqueras (N-111): reparación de la clave y de la galería de evacuación",
+    "placsp-per-21193779": "Túneles de Alongos, Bouzas, Valladares e Isaac Peral (adecuación al RD 635/2006)",
+    "placsp-per-21204424": "Saneamiento y depuración de Cáceres (túnel bypass del colector)",
+    "placsp-agr-21191633": "Paso soterrado del carrer Àngel Guimerà (Calella)",
+    "placsp-agr-21186672": "Consolidación estructural de los túneles del Metro de Barcelona (TMB)",
+    "placsp-per-20767697": "Paso inferior entre andenes de la estación de Nanclares-Langraiz",
+    "placsp-agr-21171516": "Túnel del Eix Pirinenc (N-260) en El Pont de Suert",
+    "placsp-per-19550788": "Revestimiento de túneles de la red de ancho métrico (ADIF)",
+    "placsp-agr-12981311": "Control de taludes, muros y túneles de la red de carreteras de Bizkaia"
   },
   "proyectos": {
     "Túnel de Otzaurte (línea Madrid–Hendaya)": {
@@ -162,13 +173,6 @@
       ],
       "ubicacion": "Corbera y Barxeta (Valencia)"
     },
-    "Variante Sur Ferroviaria de Bilbao (fase 1)": {
-      "coords": [
-        43.265,
-        -2.975
-      ],
-      "ubicacion": "Bilbao–Barakaldo (Bizkaia)"
-    },
     "Túneles de la M-30 · salida de emergencia (Madrid Calle 30)": {
       "coords": [
         40.4,
@@ -197,13 +201,6 @@
       ],
       "ubicacion": "Rota (Cádiz)"
     },
-    "Ampliación del Metro de Madrid a Valdebebas": {
-      "coords": [
-        40.48,
-        -3.615
-      ],
-      "ubicacion": "Valdebebas (Madrid)"
-    },
     "Conexión de la estación de Azbarren con la línea 2 de Metro Bilbao": {
       "coords": [
         43.235,
@@ -231,13 +228,6 @@
         0.86
       ],
       "ubicacion": "Línea Lleida–La Pobla de Segur"
-    },
-    "Túnel de la L9 Sud entre el pozo de bifurcación y Europa | Fira": {
-      "coords": [
-        41.356,
-        2.128
-      ],
-      "ubicacion": "L'Hospitalet de Llobregat (Barcelona)"
     },
     "Túneles de Guadarrama y San Pedro (LAV Madrid–Valladolid)": {
       "coords": [
@@ -337,13 +327,6 @@
       ],
       "ubicacion": "Badalona (Barcelona)"
     },
-    "Renovación del carril de la L9 Sud de Metro de Barcelona (tramo I)": {
-      "coords": [
-        41.345,
-        2.11
-      ],
-      "ubicacion": "L9 Sud (Barcelona)"
-    },
     "Nueva estación de la L9 de Metro de Madrid en Los Ahijones–Los Berrocales": {
       "coords": [
         40.38,
@@ -357,13 +340,6 @@
         -4.71
       ],
       "ubicacion": "Valladolid"
-    },
-    "Ampliación sur de la L11 de Metro de Madrid (La Fortuna–L10)": {
-      "coords": [
-        40.355,
-        -3.775
-      ],
-      "ubicacion": "La Fortuna, Leganés (Madrid)"
     },
     "Viaducto de Vilavella (línea Medina–Taboadela)": {
       "coords": [
@@ -441,6 +417,69 @@
         -6.23
       ],
       "ubicacion": "Mirabel (Cáceres)"
+    },
+    "Variante Sur Ferroviaria de Bilbao": {
+      "coords": [
+        43.255,
+        -2.965
+      ],
+      "ubicacion": "Bilbao–Barakaldo (Bizkaia)"
+    },
+    "Línea 9 Sud de Metro de Barcelona (renovación y reparación)": {
+      "coords": [
+        41.345,
+        2.115
+      ],
+      "ubicacion": "L'Hospitalet de Llobregat y El Prat (Barcelona)"
+    },
+    "Túnel de Piqueras (N-111): reparación de la clave y de la galería de evacuación": {
+      "coords": [
+        42.06,
+        -2.55
+      ],
+      "ubicacion": "Puerto de Piqueras (La Rioja–Soria)"
+    },
+    "Túneles de Alongos, Bouzas, Valladares e Isaac Peral (adecuación al RD 635/2006)": {
+      "coords": [
+        42.22,
+        -8.72
+      ],
+      "ubicacion": "Vigo (Pontevedra) y Ourense"
+    },
+    "Saneamiento y depuración de Cáceres (túnel bypass del colector)": {
+      "coords": [
+        39.47,
+        -6.37
+      ],
+      "ubicacion": "Cáceres"
+    },
+    "Paso soterrado del carrer Àngel Guimerà (Calella)": {
+      "coords": [
+        41.613,
+        2.656
+      ],
+      "ubicacion": "Calella (Barcelona)"
+    },
+    "Consolidación estructural de los túneles del Metro de Barcelona (TMB)": {
+      "coords": [
+        41.39,
+        2.17
+      ],
+      "ubicacion": "Barcelona"
+    },
+    "Paso inferior entre andenes de la estación de Nanclares-Langraiz": {
+      "coords": [
+        42.82,
+        -2.8
+      ],
+      "ubicacion": "Nanclares de la Oca (Álava)"
+    },
+    "Túnel del Eix Pirinenc (N-260) en El Pont de Suert": {
+      "coords": [
+        42.41,
+        0.74
+      ],
+      "ubicacion": "El Pont de Suert (Lleida)"
     }
   }
 }
